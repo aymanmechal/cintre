@@ -13,7 +13,7 @@ Les décisions de la refonte (stack, git, docs, DA) sont dans `PLAN.md`. Ici : l
 
 - `src/shared/constants/features.ts` liste les fonctions de la V1 (`V1_FEATURES`). `isFeatureVisible` masque les autres : lien retiré, route renvoyée vers l'accueil (`FeatureRoute`). Le code reste en place.
 - `VITE_SHOW_ALL_FEATURES=true` montre tout. Vitest le fixe dans `vite.config.ts`, donc les tests couvrent aussi les fonctions masquées.
-- `SHOW_AVAILABILITY = false` (`wardrobe/constants/wardrobe.ts`) coupe l'affichage de la disponibilité. La donnée reste. 9 tests sont ignorés à cause de ça.
+- `SHOW_AVAILABILITY = false` (`entities/piece/constants/wardrobe.ts`) coupe l'affichage de la disponibilité. La donnée reste. 9 tests sont ignorés à cause de ça.
 
 ## Code
 
@@ -21,6 +21,9 @@ Les décisions de la refonte (stack, git, docs, DA) sont dans `PLAN.md`. Ici : l
 - Contextes en 5 fichiers : `XContext.ts`, `XProvider.tsx`, `xReducer.ts`, `createXActions.ts`, `useX.ts`.
 - Logique dans les hooks et `utils/`, composants pour l'affichage. Choix en enums, libellés en `Record<Enum, string>`. Presque aucun commentaire.
 - Pas de bibliothèque d'état ni de composants. Lint : oxlint. Format : Prettier.
+- Couches `app → features → entities → shared` depuis le lot 4. `entities` ne reçoit que les données partagées par plusieurs features (pièce, tenue, port). Le reste du code des pièces et des tenues reste dans ses features.
+- Pages chargées à la demande (`React.lazy`), sauf l'accueil.
+- Les liens entre features sont vérifiés par un test Vitest et non par le lint : les imports sont relatifs (`../../outfits/…`), une règle de lint par feature serait longue et fragile.
 
 ## Services
 

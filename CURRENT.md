@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lot 4 fait en local. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -8,7 +8,19 @@ Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan co
 - **Lot 1, sécurité des données : fait**, garde-robe d'Ayman reconstruite.
 - **Lot 2, docs : fait** (voir plus bas).
 - **Lot 3, maquette : faite et validée par Ayman.**
-- **Lots 4 à 8 : pas commencés.**
+- **Lot 4, architecture front : fait en local**, pas encore poussé (voir plus bas).
+- **Lots 5 à 8 : pas commencés.**
+
+## Lot 4 : ce qui est fait
+
+Aucun format stocké ni la synchro n'ont changé. Détail dans `docs/architecture/vue-ensemble.md`.
+
+- Couche `src/entities/` : `piece`, `outfit`, `worn-log` (modèles, lecture, contextes). Couches `app → features → entities → shared`.
+- Plus aucune boucle entre features. `piece-form` n'importe plus que `shops`.
+- Le lint refuse les imports interdits entre couches et les boucles d'imports. Un test Vitest (`src/test/architecture.test.ts`) refuse tout nouveau lien entre features hors liste.
+- Pages chargées à la demande, sauf l'accueil : JS principal de 463,6 kB à 312,5 kB (145,8 à 100,3 kB gzip).
+- Code mort retiré : `IconLink`, `scroll.ts`, `useDebouncedValue`, `colorOptions.ts`, `OWNERSHIP_STATUS_ICONS` ; des fonctions utilisées dans leur seul fichier ne sont plus exportées. Fonctions masquées en V1 gardées.
+- Paquet renommé `cintre`.
 
 ## Lot 1 : ce qui est fait
 

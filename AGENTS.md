@@ -73,12 +73,17 @@ La garde-robe d'Ayman a été vidée entre mi-novembre et mi-décembre 2026 (dé
 - Tout changement de la synchro (`src/features/sync/`) ou du format (`parseWardrobe`, `parseOutfits`, `parseBackupValue`) demande des tests sur des données anciennes.
 - Pour tester sur les vraies données, lire, jamais écrire.
 
+## Couches (vérifiées par le lint et Vitest)
+
+- `app → features → entities → shared`. Détail dans `docs/architecture/vue-ensemble.md`.
+- `shared` n'importe ni `app`, ni une feature, ni `entities`. `entities` n'importe ni `app` ni une feature. Une feature n'importe pas `app`. Pas de boucle d'imports. Le lint le vérifie (`.oxlintrc.json`).
+- Une feature n'importe une autre feature que si le lien est dans `ALLOWED_FEATURE_LINKS` (`src/test/architecture.test.ts`). Avant d'en ajouter un, se demander si le code va plutôt dans `entities` (données partagées : pièce, tenue, port) ou `shared`.
+- Nouvelle page : la déclarer avec `lazyPage` dans `src/app/AppRoutes.tsx` (chargée à la demande). Seul l'accueil est chargé tout de suite.
+
 ## Règles de code non vérifiées par le lint
 
-- `src/shared/` n'importe jamais `src/app/` ni une feature.
-- Ne pas créer de nouveau lien entre features sans raison. Les cycles connus sont listés dans `docs/architecture/vue-ensemble.md` (à casser au lot 4).
-- Dans une feature, ranger le code dans les sous-dossiers habituels (`pages`, `components`, `hooks`, `utils`, `constants`, `types`, `context`, `api` pour les appels réseau). Un dossier par composant, avec son CSS Module.
+- Dans une feature ou une entity, ranger le code dans les sous-dossiers habituels (`pages`, `components`, `hooks`, `utils`, `constants`, `types`, `context`, `api` pour les appels réseau). Un dossier par composant, avec son CSS Module.
 - Choix en enums, libellés en `Record<Enum, string>`. Logique dans les hooks et `utils`. Pas de commentaire qui répète le code.
-- Tests à côté du code : `*.test.ts` pour la logique, `*.integration.test.tsx` pour une page. Le client Supabase est mocké à `null` dans `src/test/setup.ts`.
+- Tests à côté du code : `*.test.ts` pour la logique, `*.integration.test.tsx` pour une page. Le client Supabase est mocké à `null` dans `src/test/setup.ts`, qui charge aussi toutes les pages avant les tests (pas d'attente du chargement à la demande).
 - Masquer une fonction en V1 : `src/shared/constants/features.ts`, pas de suppression de code.
 - Interface : suivre la DA Ay (skill `ma-da`), voir `docs/design/README.md`.

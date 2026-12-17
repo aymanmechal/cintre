@@ -18,4 +18,4 @@ Dossiers : `stats`, `wrapped`, `profile`. Visibles en V1, par la page Moi.
 
 ## À savoir
 
-- `stats` importe `calendar` et `wardrobe`. `piece-form` importe `stats` pour le coût par port.
+- `stats` n'importe aucune autre feature : pièces et nombre de ports viennent de `src/entities/` (`piece`, `worn-log`). `piece-form` lit aussi le nombre de ports pour le coût par port.

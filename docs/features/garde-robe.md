@@ -22,6 +22,6 @@ Dossiers : `wardrobe`, `piece-form`, `trash`, `archive`. Visible en V1.
 
 ## À savoir
 
-- `wardrobe` est la base : il n'importe aucune autre feature, presque toutes l'importent.
-- `piece-form` dépend de 5 features (voir `docs/architecture/vue-ensemble.md`).
+- Le modèle des pièces (types, lecture, contexte `WardrobeProvider`) est dans `src/entities/piece/`. La feature `wardrobe` ne garde que la page Garde-robe et ce qui lui est propre.
+- `piece-form` n'importe qu'une autre feature, `shops` (voir `docs/architecture/vue-ensemble.md`).
 - Lecture stricte des pièces et purge des photos orphelines : voir `docs/architecture/modele-donnees.md` et `synchro.md`.

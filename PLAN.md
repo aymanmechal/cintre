@@ -23,7 +23,7 @@ Remettre Cintré au propre de bout en bout : données sûres, architecture nette
 | 1. Sécurité des données | Copies avant écrasement, session perdue sans effacement, recherche des tenues en base, historique cloud                                             | source DB   | fait    |
 | 2. Cartographie et docs | Carte du projet, `AGENTS.md`, `docs/`, README exact                                                                                                 | lot 0       | fait    |
 | 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | fait    |
-| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | à faire |
+| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | fait    |
 | 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | à faire |
 | 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | à faire |
 | 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | à faire |
@@ -33,11 +33,9 @@ Ordre : 1, puis 2 et 3 en parallèle, puis 4, puis 5 et 6, puis 7, puis 8.
 
 ## Problèmes connus à traiter
 
-- **Cycles entre features :** `auth` et `sync`, `calendar` et `suitcase`, `outfits` et `sharing`. Ensemble ils forment une boucle de 8 features ; couper `outfits→sharing`, `auth→sync` et `calendar→suitcase` les supprime toutes. `piece-form` dépend de cinq autres features. (Lot 4)
 - **Fonctions Gemini** (`supabase/functions`) : appelables sans compte ni quota ; `recognize` ignore le type « vestes ». (Lot 6)
 - **Votes de partage :** `look_votes` accepte des insertions anonymes illimitées. (Lot 6)
 - **Pas de CI** ni de `.env.example`. (Lots 6 et 8)
-- **Nom du paquet :** `projet-dummy` dans `package.json`. (Lot 4)
 
 ## Cartographie
 
