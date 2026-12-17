@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lot 4 fait en local. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lot 4 fait et en production. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -8,7 +8,7 @@ Dernière mise à jour : 17 décembre 2026, lot 4 fait en local. Le plan complet
 - **Lot 1, sécurité des données : fait**, garde-robe d'Ayman reconstruite.
 - **Lot 2, docs : fait** (voir plus bas).
 - **Lot 3, maquette : faite et validée par Ayman.**
-- **Lot 4, architecture front : fait en local**, pas encore poussé (voir plus bas).
+- **Lot 4, architecture front : fait et en production** (commits `f8950d5` à `df142fd`).
 - **Lots 5 à 8 : pas commencés.**
 
 ## Lot 4 : ce qui est fait
@@ -21,6 +21,9 @@ Aucun format stocké ni la synchro n'ont changé. Détail dans `docs/architectur
 - Pages chargées à la demande, sauf l'accueil : JS principal de 463,6 kB à 312,5 kB (145,8 à 100,3 kB gzip).
 - Code mort retiré : `IconLink`, `scroll.ts`, `useDebouncedValue`, `colorOptions.ts`, `OWNERSHIP_STATUS_ICONS` ; des fonctions utilisées dans leur seul fichier ne sont plus exportées. Fonctions masquées en V1 gardées.
 - Paquet renommé `cintre`.
+
+- Production (avec Supabase) : JS principal 529,6 kB (156,2 kB gzip), environ 150 kB de moins qu'avant. Une app restée ouverte qui ne trouve plus une page d'une ancienne version se recharge une fois (`vite:preloadError`, `src/app/main.tsx`).
+- 6 tests E2E échouaient déjà avant le lot 4 (pages masquées en V1, journey, thème sombre, wrapped-lookbook) : lot 8.
 
 ## Lot 1 : ce qui est fait
 
@@ -39,7 +42,7 @@ En production depuis le 17 décembre 2026 (commit `5d868ab`, déploiement Vercel
 - Carte des liens entre features tirée de `scan.mjs` de Floorplan, lancé à la main hors du dépôt. Les étapes suivantes de Floorplan demandent un fichier écrit par une IA : pas utilisées.
 - Base relue en lecture seule : règles d'accès, tables, `get_shared_look` et bucket identiques à `supabase/schema.sql`. Aucun déclencheur. Bucket `photos` sans limite de taille ni de type.
 - Trouvé : les copies « Données mises de côté » ne gardent pas les photos, et `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket et reviennent à la récupération si elles y ont été envoyées.
-- À vérifier par Ayman : réglages Vercel (variables, déploiement auto), déploiement des fonctions Supabase et `verify_jwt`, sauvegardes Supabase (Database > Backups).
+- Vérifié le 17/12/2026 par l'API : Vercel (projet `cintre-app`, branche `main`, variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` en preview et production) ; fonctions Supabase `stylist` et `recognize` actives avec `verify_jwt` (projet `pdurljcnffavtqvgtqdj`).
 
 ## Lot 3 : ce qui est fait
 
@@ -89,7 +92,7 @@ Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Aym
 - 28 photos dans le bucket `photos` (du 25 octobre au 4 novembre).
 - Ligne réécrite le 17 décembre 2026 à 17 h 15 UTC par Safari sur l'iPhone (session rafraîchie à la même seconde), sans changement de contenu.
 - `auth.sessions` et `auth.refresh_tokens` donnent l'activité par appareil. Le journal d'audit est vide. `shared_looks` et `look_votes` sont vides.
-- Supabase : vérifier si le projet a des sauvegardes (Database > Backups). Non vérifié.
+- Supabase : aucune sauvegarde quotidienne visible (`backups: []`, pas de PITR, offre gratuite). Seuls filets : `user_data_history` (90 jours) et les copies locales. À traiter au lot 6.
 
 ## Ce qu'on savait avant
 
