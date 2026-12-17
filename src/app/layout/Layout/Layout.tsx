@@ -1,6 +1,8 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 import { useSyncWornOutfits } from '../../../features/calendar/hooks/useSyncWornOutfits';
 import { usePurgeOrphanPhotos } from '../../../features/wardrobe/hooks/usePurgeOrphanPhotos';
+import { PageLoading } from '../../pages/PageLoading';
 import { Footer } from '../Footer/Footer';
 import { Header } from '../Header/Header';
 import { SkipLink } from './SkipLink';
@@ -19,7 +21,9 @@ export function Layout() {
       <SkipLink targetId={MAIN_CONTENT_ID} />
       <Header />
       <main id={MAIN_CONTENT_ID} className={styles.main} tabIndex={-1}>
-        <Outlet />
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>
