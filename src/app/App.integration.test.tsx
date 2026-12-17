@@ -43,6 +43,18 @@ describe('Thème clair / sombre', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
+  it('suit le réglage de l’appareil tant que rien n’est choisi', () => {
+    const defaultMatchMedia = window.matchMedia;
+    window.matchMedia = (query: string) => ({ ...defaultMatchMedia(query), matches: true });
+    try {
+      renderApp('/');
+      expect(document.documentElement.dataset.theme).toBe('dark');
+      expect(localStorage.getItem('cintre.theme')).toBeNull();
+    } finally {
+      window.matchMedia = defaultMatchMedia;
+    }
+  });
+
   it('reprend le thème mémorisé', () => {
     localStorage.setItem('cintre.theme', '"dark"');
     renderApp('/');

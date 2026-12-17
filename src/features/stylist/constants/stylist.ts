@@ -22,7 +22,7 @@ export enum StylistStatus {
 
 export const STYLIST_STATUS_MESSAGES: Record<StylistStatus, string> = {
   [StylistStatus.Idle]: '',
-  [StylistStatus.Thinking]: '🪄 Le styliste fouille ton armoire…',
+  [StylistStatus.Thinking]: 'Le styliste fouille ton armoire…',
   [StylistStatus.Done]: '',
   [StylistStatus.NoMatch]: 'Le styliste n’a rien trouvé de portable. Reformule ton envie ?',
   [StylistStatus.Failed]: 'Le styliste est indisponible pour le moment. Réessaie dans un instant.',

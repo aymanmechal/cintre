@@ -47,8 +47,8 @@ export enum ShareStatus {
 export const SHARE_STATUS_MESSAGES: Record<ShareStatus, string> = {
   [ShareStatus.Idle]: '',
   [ShareStatus.Sharing]: 'Création du lien…',
-  [ShareStatus.Copied]: 'Lien copié, envoie-le à tes amis ✓',
-  [ShareStatus.Shared]: 'Lien envoyé ✓',
+  [ShareStatus.Copied]: 'Lien copié, envoie-le à tes amis.',
+  [ShareStatus.Shared]: 'Lien envoyé.',
   [ShareStatus.Failed]: 'Impossible de partager. Réessaie dans un instant.',
   [ShareStatus.TooMany]: 'Trop de liens actifs. Arrête-en un dans « Mes tenues partagées ».',
 };

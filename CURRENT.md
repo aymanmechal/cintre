@@ -10,7 +10,21 @@ Dernière mise à jour : 17 décembre 2026, lot 4 fait et en production. Le plan
 - **Lot 3, maquette : faite et validée par Ayman.**
 - **Lot 4, architecture front : fait et en production** (commits `f8950d5` à `df142fd`).
 - **Lot 6, backend : fait sur la branche `lot6`, pas encore fusionné.** La base et les fonctions sont déjà à jour en ligne (voir plus bas).
-- **Lots 5, 7 et 8 : pas commencés.**
+- **Lot 7, interface Ay : fait sur `main` en local, pas encore poussé** (voir plus bas).
+- **Lots 5 et 8 : pas commencés.**
+
+## Lot 7 : ce qui est fait
+
+Sur `main` en local, pas encore poussé. Toute l'interface suit la DA Ay et la maquette du lot 3 (`docs/design/README.md`).
+
+- **Fondations** : jetons Ay en clair et en sombre dans `tokens.css`. Le thème suit le réglage de l'appareil tant qu'Ayman n'a pas choisi (clé `cintre.theme` inchangée). Polices en local, icônes Phosphor, icônes de l'app et du manifeste refaites avec le logo.
+- **Coquille** : barre latérale sur ordinateur (≥ 900 px), onglets en bas sur téléphone, « Ajouter » en haut. « Enregistré sur cet appareil » dans le pied de page.
+- **Écrans** : accueil (chips « Par type » vers `/garde-robe?type=…`), garde-robe en une grille, nouvelle fiche pièce `/garde-robe/:id` (lecture, puis « Modifier »), ajout et modification, tenues et composeur, partage et vote, calendrier, Moi (listes, pastille « Connecté »), et toutes les pages cachées (chiffres, bilan, lookbook, associations, profil, styliste, valise, sauvegarde, archives, corbeille, catalogue).
+- **Retirés** : bordures noires épaisses, majuscules forcées (noms des pièces compris), italiques, couleurs « candy », emoji d'interface. Les emoji choisis par l'utilisateur et les réactions des votes restent.
+- **Aucun changement** de format stocké, de clé, de synchro ni de backend.
+- **Vérifié** : contraste AA calculé sur tous les couples texte/fond des jetons (le plus bas : 4,55:1) ; captures de 390 à 1440 px en clair et en sombre, sans débordement.
+
+À faire valider par Ayman : voir la liste « Écarts avec la maquette » dans `docs/design/README.md`.
 
 ## Lot 6 : ce qui est fait
 
