@@ -5,7 +5,7 @@
 ## État au 17/12/2026
 
 - La migration de schéma `20261217210000_synchro_v2.sql` est appliquée en ligne. Elle ajoute des tables, des fonctions et le déclencheur `import_legacy_user_data`, qui n'agit que pour un compte migré. L'app en production n'est pas touchée.
-- La migration des données n'est **pas** lancée. Elle a été essayée dans une transaction annulée (`BEGIN … ROLLBACK`) sur la vraie base : les 5 comptes, chaque pièce, tenue et jour identique au bloc, `user_data` inchangé, deuxième passage sans effet.
+- La migration des données est **faite** (17/12/2026, vers 22 h) : 5 comptes, 0 ligne ignorée, chaque pièce et tenue identique au bloc (45 éléments comparés), `user_data` inchangé. Copie juste avant : `%TEMP%\cintre-lot5\user_data-avant-migration-donnees.json`. L'app v2 est en ligne (commit `5577d7d`). Elle avait d'abord été essayée dans une transaction annulée (`BEGIN … ROLLBACK`) sur la vraie base : les 5 comptes, chaque pièce, tenue et jour identique au bloc, `user_data` inchangé, deuxième passage sans effet.
 - Copie de la base avant le lot 5 : `%TEMP%\cintre-lot5\` (`user_data-avant-lot5.json`, `etat-base-avant-lot5.json`, `test-migration-annulee.json`).
 
 ## Lancer la migration des données

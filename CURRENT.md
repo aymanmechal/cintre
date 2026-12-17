@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lots 6 et 7 en production, lot 5 fait sur la branche `lot5`. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -11,7 +11,7 @@ Dernière mise à jour : 17 décembre 2026, lots 6 et 7 en production, lot 5 fai
 - **Lot 4, architecture front : fait et en production** (commits `f8950d5` à `df142fd`).
 - **Lot 6, backend : fait et en production** (fusionné dans `main`, branche `lot6` supprimée).
 - **Lot 7, interface Ay : fait et en production** (commits `333acbe` à `db616a3`, déployé le 17/12/2026).
-- **Lot 5, synchro v2 : fait sur la branche locale `lot5`, pas poussé.** Schéma appliqué en ligne ; migration des données à lancer (`docs/runbooks/migrer-synchro-v2.md`) avant de pousser l'app.
+- **Lot 5, synchro v2 : fait et en production** (commits `b0fc3e2` à `5577d7d`). Données des 5 comptes migrées le 17/12/2026 et comparées élément par élément (`docs/runbooks/migrer-synchro-v2.md`).
 - **Lot 8 : pas commencé.**
 
 ## Lot 5 : ce qui est fait
