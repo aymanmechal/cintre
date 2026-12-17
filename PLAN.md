@@ -25,8 +25,8 @@ Remettre Cintré au propre de bout en bout : données sûres, architecture nette
 | 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | fait    |
 | 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | fait    |
 | 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | à faire |
-| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | à faire |
-| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | à faire |
+| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | fait    |
+| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | fait    |
 | 8. Performance et CI    | Poids du bundle avant/après, GitHub Actions, tests de synchro et de migration                                                                       | lots 4 à 7  | à faire |
 
 Ordre : 1, puis 2 et 3 en parallèle, puis 4, puis 5 et 6, puis 7, puis 8.

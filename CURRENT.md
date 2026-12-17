@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lot 4 fait et en production. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lots 6 et 7 faits et en production. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -9,13 +9,13 @@ Dernière mise à jour : 17 décembre 2026, lot 4 fait et en production. Le plan
 - **Lot 2, docs : fait** (voir plus bas).
 - **Lot 3, maquette : faite et validée par Ayman.**
 - **Lot 4, architecture front : fait et en production** (commits `f8950d5` à `df142fd`).
-- **Lot 6, backend : fait sur la branche `lot6`, pas encore fusionné.** La base et les fonctions sont déjà à jour en ligne (voir plus bas).
-- **Lot 7, interface Ay : fait sur `main` en local, pas encore poussé** (voir plus bas).
+- **Lot 6, backend : fait et en production** (fusionné dans `main`, branche `lot6` supprimée).
+- **Lot 7, interface Ay : fait et en production** (commits `333acbe` à `db616a3`, déployé le 17/12/2026).
 - **Lots 5 et 8 : pas commencés.**
 
 ## Lot 7 : ce qui est fait
 
-Sur `main` en local, pas encore poussé. Toute l'interface suit la DA Ay et la maquette du lot 3 (`docs/design/README.md`).
+En production depuis le 17/12/2026. Toute l'interface suit la DA Ay et la maquette du lot 3 (`docs/design/README.md`).
 
 - **Fondations** : jetons Ay en clair et en sombre dans `tokens.css`. Le thème suit le réglage de l'appareil tant qu'Ayman n'a pas choisi (clé `cintre.theme` inchangée). Polices en local, icônes Phosphor, icônes de l'app et du manifeste refaites avec le logo.
 - **Coquille** : barre latérale sur ordinateur (≥ 900 px), onglets en bas sur téléphone, « Ajouter » en haut. « Enregistré sur cet appareil » dans le pied de page.
@@ -28,15 +28,14 @@ Sur `main` en local, pas encore poussé. Toute l'interface suit la DA Ay et la m
 
 ## Lot 6 : ce qui est fait
 
-Branche `lot6`. Copie de la base avant changement : `%TEMP%\cintre-lot6\` (état, fonctions déployées).
+Fusionné dans `main`. Copie de la base avant changement : `%TEMP%\cintre-lot6\` (état, fonctions déployées).
 
-- **Sauvegarde** : `scripts/sauvegarde-supabase.mjs`, lancé chaque jour à 13 h par la tâche Windows « Cintre - sauvegarde Supabase ». Copies dans `Documents\Cintré-sauvegardes\`. La tâche lance le script du dossier principal : elle ne marche qu'après fusion de `lot6` et `git pull`. Détail : `docs/runbooks/sauvegarder.md`.
+- **Sauvegarde** : `scripts/sauvegarde-supabase.mjs`, lancé chaque jour à 13 h par la tâche Windows « Cintre - sauvegarde Supabase ». Copies dans `Documents\Cintré-sauvegardes\`. La tâche lance le script du dossier principal (`main`). Détail : `docs/runbooks/sauvegarder.md`.
 - **Migrations** : `supabase/migrations/`. L'état initial est marqué « appliqué » ; les trois migrations du lot 6 sont poussées en ligne le 17/12/2026.
 - **Règles d'accès** : `anon` n'a plus de droit sur les tables ; plus de `TRUNCATE` ; tailles et nombre de partages limités (50 par compte) ; bucket `photos` à 5 Mo, images seulement.
 - **Votes** : par `vote_shared_look` seulement, un par navigateur et par partage, 500 par partage.
 - **Fonctions Gemini** : comptes connectés seulement, quota par jour (`recognize` 30, `stylist` 20), redéployées (`recognize` v9, `stylist` v11). `recognize` connaît le type `vestes`.
 - **Front** : « Remplir avec la photo » caché hors connexion ; page Styliste réservée aux comptes ; messages pour session expirée, limite du jour, trop de partages.
-- **Attention** : jusqu'à la fusion de `lot6`, l'app en ligne ne peut plus enregistrer de vote (le vote échoue sans message), et l'IA refuse les visiteurs non connectés.
 
 ## Lot 4 : ce qui est fait
 
