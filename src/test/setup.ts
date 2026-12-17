@@ -4,7 +4,10 @@ import { cleanup } from '@testing-library/react';
 import { createElement, type ComponentType } from 'react';
 import { afterEach, beforeAll, vi } from 'vitest';
 
-vi.mock('../shared/supabase/supabaseClient', () => ({ supabase: null }));
+vi.mock('../shared/supabase/supabaseClient', () => ({
+  isSupabaseConfigured: false,
+  getSupabase: vi.fn(async () => null),
+}));
 
 // Les pages sont chargées à la demande. Ici on les charge toutes avant les tests,
 // pour que le premier rendu de l'app soit complet, comme avant le découpage.

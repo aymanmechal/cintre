@@ -1,5 +1,4 @@
-import { FunctionsHttpError } from '@supabase/supabase-js';
-import { supabase } from './supabaseClient';
+import { getSupabase } from './supabaseClient';
 
 // Refus des fonctions Gemini (recognize, stylist) : compte non connecté ou quota du jour atteint.
 export enum AiRefusal {
@@ -25,7 +24,9 @@ export async function invokeAiFunction(
   name: string,
   body: Record<string, unknown>,
 ): Promise<unknown> {
+  const supabase = await getSupabase();
   if (!supabase) throw new Error('Supabase indisponible');
+  const { FunctionsHttpError } = await import('@supabase/supabase-js');
   const { data, error } = await supabase.functions.invoke(name, { body });
   if (error instanceof FunctionsHttpError) {
     const refusal = REFUSAL_BY_STATUS[(error.context as Response).status];

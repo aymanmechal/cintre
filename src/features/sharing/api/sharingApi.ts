@@ -1,4 +1,4 @@
-import { supabase } from '../../../shared/supabase/supabaseClient';
+import { getSupabase } from '../../../shared/supabase/supabaseClient';
 import {
   GET_SHARED_LOOK_FUNCTION,
   SHARED_LOOKS_TABLE,
@@ -8,13 +8,15 @@ import {
 import type { SharedLook } from '../types/sharing';
 import { TooManySharesError } from '../utils/sharing';
 
-function requireSupabase() {
+async function requireSupabase() {
+  const supabase = await getSupabase();
   if (!supabase) throw new Error('Supabase indisponible');
   return supabase;
 }
 
 export async function createShare(title: string, looks: readonly SharedLook[]): Promise<string> {
-  const { data, error } = await requireSupabase()
+  const supabase = await requireSupabase();
+  const { data, error } = await supabase
     .from(SHARED_LOOKS_TABLE)
     .insert({ title, looks })
     .select('id')
@@ -25,7 +27,8 @@ export async function createShare(title: string, looks: readonly SharedLook[]): 
 }
 
 export async function fetchSharedOutfit(shareId: string): Promise<unknown> {
-  const { data, error } = await requireSupabase().rpc(GET_SHARED_LOOK_FUNCTION, {
+  const supabase = await requireSupabase();
+  const { data, error } = await supabase.rpc(GET_SHARED_LOOK_FUNCTION, {
     look_id: shareId,
   });
   if (error) throw error;
@@ -33,7 +36,8 @@ export async function fetchSharedOutfit(shareId: string): Promise<unknown> {
 }
 
 export async function sendVote(shareId: string, voterId: string, choice: string): Promise<void> {
-  const { error } = await requireSupabase().rpc(VOTE_SHARED_LOOK_FUNCTION, {
+  const supabase = await requireSupabase();
+  const { error } = await supabase.rpc(VOTE_SHARED_LOOK_FUNCTION, {
     look_id: shareId,
     voter_id: voterId,
     vote_choice: choice,
@@ -42,7 +46,8 @@ export async function sendVote(shareId: string, voterId: string, choice: string)
 }
 
 export async function fetchMyShares(): Promise<unknown> {
-  const { data, error } = await requireSupabase()
+  const supabase = await requireSupabase();
+  const { data, error } = await supabase
     .from(SHARED_LOOKS_TABLE)
     .select('id, title, look_votes(choice)')
     .order('created_at', { ascending: false });
@@ -51,6 +56,7 @@ export async function fetchMyShares(): Promise<unknown> {
 }
 
 export async function deleteShare(shareId: string): Promise<void> {
-  const { error } = await requireSupabase().from(SHARED_LOOKS_TABLE).delete().eq('id', shareId);
+  const supabase = await requireSupabase();
+  const { error } = await supabase.from(SHARED_LOOKS_TABLE).delete().eq('id', shareId);
   if (error) throw error;
 }

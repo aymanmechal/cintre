@@ -1,4 +1,4 @@
-import { supabase } from '../../../shared/supabase/supabaseClient';
+import { getSupabase } from '../../../shared/supabase/supabaseClient';
 import { ROWS_PAGE_SIZE, ROWS_PUSH_CHUNK_SIZE } from '../constants/sync';
 import { SyncTable, type RecordList, type ServerRow, type SyncRecord } from '../types/sync';
 
@@ -20,12 +20,14 @@ function chunk<Item>(items: readonly Item[]): Item[][] {
 
 // Copie le bloc user_data du compte dans les lignes. Sans effet si c'est déjà fait.
 export async function migrateMyUserData(): Promise<void> {
+  const supabase = await getSupabase();
   if (!supabase) return;
   const { error } = await supabase.rpc('migrate_my_user_data');
   if (error) throw error;
 }
 
 async function fetchTableRows(userId: string, table: SyncTable): Promise<ServerRow[]> {
+  const supabase = await getSupabase();
   if (!supabase) return [];
   const rows: ServerRow[] = [];
   for (let start = 0; ; start += ROWS_PAGE_SIZE) {
@@ -61,6 +63,7 @@ export async function fetchRows(userId: string): Promise<ServerRow[]> {
 }
 
 export async function upsertRecords(userId: string, records: readonly SyncRecord[]): Promise<void> {
+  const supabase = await getSupabase();
   if (!supabase) return;
   for (const table of Object.values(SyncTable)) {
     const rows = records
@@ -78,6 +81,7 @@ export async function markRecordsDeleted(
   userId: string,
   records: readonly SyncRecord[],
 ): Promise<void> {
+  const supabase = await getSupabase();
   if (!supabase) return;
   for (const table of Object.values(SyncTable)) {
     const ids = records.filter((record) => record.table === table).map((record) => record.id);

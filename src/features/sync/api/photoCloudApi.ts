@@ -1,4 +1,4 @@
-import { supabase } from '../../../shared/supabase/supabaseClient';
+import { getSupabase } from '../../../shared/supabase/supabaseClient';
 import { blobToDataUrl, dataUrlToBlob } from '../../../shared/photos/utils/photoDataUrl';
 import { CLOUD_PHOTO_BUCKET, CLOUD_PHOTO_LIST_LIMIT } from '../constants/sync';
 
@@ -7,6 +7,7 @@ function photoPath(userId: string, photoId: string): string {
 }
 
 export async function listCloudPhotoIds(userId: string): Promise<string[]> {
+  const supabase = await getSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase.storage
     .from(CLOUD_PHOTO_BUCKET)
@@ -20,6 +21,7 @@ export async function uploadCloudPhoto(
   photoId: string,
   photoDataUrl: string,
 ): Promise<void> {
+  const supabase = await getSupabase();
   if (!supabase) return;
   const blob = await dataUrlToBlob(photoDataUrl);
   const { error } = await supabase.storage
@@ -29,6 +31,7 @@ export async function uploadCloudPhoto(
 }
 
 export async function downloadCloudPhoto(userId: string, photoId: string): Promise<string> {
+  const supabase = await getSupabase();
   if (!supabase) throw new Error('Supabase indisponible');
   const { data, error } = await supabase.storage
     .from(CLOUD_PHOTO_BUCKET)
