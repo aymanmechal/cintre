@@ -47,7 +47,9 @@ describe('pullOrUploadContent', () => {
     expect(apply).not.toHaveBeenCalled();
     expect(pushCloudContent).toHaveBeenCalledWith(
       'user-1',
-      expect.objectContaining({ wardrobe: LOCAL.wardrobe }),
+      expect.objectContaining({
+        wardrobe: LOCAL.wardrobe.map((item) => expect.objectContaining(item)),
+      }),
     );
   });
 });

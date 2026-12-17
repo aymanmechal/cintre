@@ -90,7 +90,7 @@ describe('Mon compte', () => {
     await waitFor(() =>
       expect(pushCloudContent).toHaveBeenCalledWith(
         'user-1',
-        expect.objectContaining({ wardrobe: [LOCAL_ITEM] }),
+        expect.objectContaining({ wardrobe: [expect.objectContaining(LOCAL_ITEM)] }),
       ),
     );
     await user.click(screen.getByRole('button', { name: 'Me déconnecter' }));

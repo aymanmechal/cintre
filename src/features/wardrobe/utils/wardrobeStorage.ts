@@ -1,42 +1,33 @@
 import { isRecord } from '../../../shared/utils/isRecord';
-import { PIECE_TYPES } from '../../../shared/pieces/constants/categories';
 import { toPiece } from '../../../shared/pieces/utils/pieceMigration';
 import {
   ARCHIVE_REASONS,
   AVAILABILITIES,
   Availability,
   OWNERSHIP_STATUSES,
+  OwnershipStatus,
 } from '../constants/wardrobe';
 import type { ArchivedItem, TrashedItem, WardrobeItem } from '../types/wardrobe';
 import { readJsonFromStorage, writeJsonToStorage } from '../../../shared/utils/storage';
 
-type StoredWardrobeItem = Omit<WardrobeItem, 'piece' | 'availability'> & {
+type StoredWardrobeItem = Omit<WardrobeItem, 'piece' | 'status' | 'availability'> & {
   piece: Record<string, unknown>;
+  status?: unknown;
   availability?: unknown;
 };
 
 function isStoredPiece(value: unknown): value is Record<string, unknown> {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'number' &&
-    typeof value.title === 'string' &&
-    typeof value.price === 'number' &&
-    PIECE_TYPES.some((pieceType) => pieceType === value.pieceType)
-  );
+  return isRecord(value) && typeof value.id === 'number';
 }
 
 function isStoredWardrobeItem(value: unknown): value is StoredWardrobeItem {
-  return (
-    isRecord(value) &&
-    isStoredPiece(value.piece) &&
-    OWNERSHIP_STATUSES.some((status) => status === value.status)
-  );
+  return isRecord(value) && isStoredPiece(value.piece);
 }
 
 function toWardrobeItem(stored: StoredWardrobeItem): WardrobeItem {
   return {
     piece: toPiece(stored.piece),
-    status: stored.status,
+    status: OWNERSHIP_STATUSES.find((status) => status === stored.status) ?? OwnershipStatus.Owned,
     availability:
       AVAILABILITIES.find((value) => value === stored.availability) ?? Availability.Available,
     lastWornOn: typeof stored.lastWornOn === 'string' ? stored.lastWornOn : null,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Availability } from '../constants/wardrobe';
+import { DEFAULT_PIECE_TYPE } from '../../../shared/pieces/constants/categories';
+import { Availability, OwnershipStatus } from '../constants/wardrobe';
 import { makeWardrobeItem } from '../../../test/factories';
 import { loadStoredTrash, loadStoredWardrobe, saveTrash, saveWardrobe } from './wardrobeStorage';
 
@@ -19,6 +20,13 @@ describe('wardrobeStorage', () => {
   it('ignore les éléments invalides', () => {
     saveWardrobe(KEY, [makeWardrobeItem({ id: 1 }), { n: 'importe quoi' }, null] as never);
     expect(loadStoredWardrobe(KEY)).toHaveLength(1);
+  });
+
+  it('garde une pièce à qui il manque des champs, avec des valeurs par défaut', () => {
+    localStorage.setItem(KEY, JSON.stringify([{ piece: { id: 7, pieceType: 'inconnu' } }]));
+    const [item] = loadStoredWardrobe(KEY);
+    expect(item.piece).toMatchObject({ id: 7, title: '', price: 0, pieceType: DEFAULT_PIECE_TYPE });
+    expect(item.status).toBe(OwnershipStatus.Owned);
   });
 
   it("ajoute lastWornOn: null aux anciennes données qui ne l'avaient pas", () => {
