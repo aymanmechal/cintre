@@ -37,7 +37,7 @@ Chrome garde `localStorage` et IndexedDB dans `%LOCALAPPDATA%\Google\Chrome\User
 
 ## 4. Reconstruire et réécrire en base
 
-Seulement avec l'accord d'Ayman.
+Garder une copie de la ligne avant d'écrire.
 
 1. Préparer le nouveau `content` hors du dépôt. Il doit passer `parseBackup` (version 1 ou 2 ; chaque pièce avec `id` et `price` nombres, `title`, un `pieceType` et un `status` connus). Garder les `id` d'origine pour que les tenues retrouvent leurs pièces.
 2. Garder une copie de la ligne actuelle pour pouvoir revenir en arrière.

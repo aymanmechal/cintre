@@ -58,7 +58,7 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 
 ## Base de données (Supabase)
 
-- Lecture libre, en lecture seule. **Toute écriture demande l'accord d'Ayman** : données, schéma, règles d'accès, bucket, fonctions.
+- Ayman laisse carte blanche (17/12/2026) : lecture et écriture permises. Avant d'écrire, garder une copie de ce qui change et vérifier après. Lire avec `SET default_transaction_read_only = on`.
 - Accès : voir `CURRENT.md`, section « Accès à la base ». La chaîne de connexion est dans `C:\Users\ayman\cintre-db.txt`, hors dépôt. Ne jamais l'afficher, la copier ni la commiter.
 - `Projets/Archives/Cintré/Cintré.txt` contient un ancien mot de passe en clair : ne pas l'utiliser, ne pas l'afficher.
 - `supabase/schema.sql` est la seule trace versionnée du schéma. Le garder identique à la base.

@@ -25,5 +25,5 @@ Le service worker (`public/sw.js`) charge la page par le réseau d'abord (le cac
 
 ## La base et les fonctions (Supabase)
 
-- Schéma : `supabase/schema.sql`, à rejouer dans l'éditeur SQL de Supabase. C'est une écriture en base : accord d'Ayman obligatoire.
+- Schéma : `supabase/schema.sql`, à rejouer dans l'éditeur SQL de Supabase. C'est une écriture en base : garder une copie avant.
 - Fonctions : `supabase functions deploy recognize` et `stylist` avec la Supabase CLI (pas installée ici), secret `GEMINI_API_KEY`. Méthode réelle et réglage `verify_jwt` non vérifiés.

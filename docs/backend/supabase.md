@@ -26,4 +26,4 @@ Bucket privé `photos`. Chemin `<user_id>/<photoId>`. Chacun lit, ajoute, modifi
 
 ## Lire la base
 
-Accès en lecture seule : voir `CURRENT.md`, section « Accès à la base ». Toute écriture demande l'accord d'Ayman.
+Accès : voir `CURRENT.md`, section « Accès à la base ». Écriture permise (carte blanche d'Ayman), avec une copie avant.

@@ -11,23 +11,23 @@ Remettre Cintré au propre de bout en bout : données sûres, architecture nette
 - **Stack gardée :** React 19, TypeScript, Vite, CSS Modules, Supabase. Pas de Tailwind, pas de bibliothèque d'état en plus.
 - **Git :** une seule branche, `main`, petits commits. Pousser déploie en production : ne pousser qu'avec lint, types, tests et build au vert. Ne pas demander confirmation à Ayman pour les commits et les pushs.
 - **Docs :** `AGENTS.md` de moins de 200 lignes, avec seulement ce que le code ne dit pas, et un `CLAUDE.md` d'une ligne qui l'importe. Le reste dans `docs/`, un fichier court par périmètre.
-- **DA :** skill `ma-da` (dossier `Projets/ma-da`), plus le skill `impeccable` pour l'audit. Maquette validée par Ayman avant de toucher à l'interface réelle.
-- **Base :** accès par la source de base de données de l'app. Lecture libre, chaque écriture demande l'accord d'Ayman.
+- **DA :** skill `ma-da` (dossier `Projets/ma-da`), plus le skill `impeccable` pour l'audit. Maquette `maquette/cintre-ay.html` validée par Ayman le 17/12/2026.
+- **Base :** accès par la source de base de données de l'app. Depuis le 17/12/2026, Ayman laisse carte blanche : écriture autorisée, toujours avec une copie de la ligne avant et l'historique `user_data_history`.
 - **Liberté sur les features :** proposer des ajouts ou des changements est permis.
 
 ## Lots
 
-| Lot                     | Contenu                                                                                                                                             | Dépend de   | État     |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------- |
-| 0. Dépôt unique         | Un seul dépôt, ancien archivé                                                                                                                       | rien        | fait     |
-| 1. Sécurité des données | Copies avant écrasement, session perdue sans effacement, recherche des tenues en base, historique cloud                                             | source DB   | en cours |
-| 2. Cartographie et docs | Carte du projet, `AGENTS.md`, `docs/`, README exact                                                                                                 | lot 0       | à faire  |
-| 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | à faire  |
-| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | à faire  |
-| 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | à faire  |
-| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | à faire  |
-| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | à faire  |
-| 8. Performance et CI    | Poids du bundle avant/après, GitHub Actions, tests de synchro et de migration                                                                       | lots 4 à 7  | à faire  |
+| Lot                     | Contenu                                                                                                                                             | Dépend de   | État    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------- |
+| 0. Dépôt unique         | Un seul dépôt, ancien archivé                                                                                                                       | rien        | fait    |
+| 1. Sécurité des données | Copies avant écrasement, session perdue sans effacement, recherche des tenues en base, historique cloud                                             | source DB   | fait    |
+| 2. Cartographie et docs | Carte du projet, `AGENTS.md`, `docs/`, README exact                                                                                                 | lot 0       | fait    |
+| 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | fait    |
+| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | à faire |
+| 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | à faire |
+| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | à faire |
+| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | à faire |
+| 8. Performance et CI    | Poids du bundle avant/après, GitHub Actions, tests de synchro et de migration                                                                       | lots 4 à 7  | à faire |
 
 Ordre : 1, puis 2 et 3 en parallèle, puis 4, puis 5 et 6, puis 7, puis 8.
 
