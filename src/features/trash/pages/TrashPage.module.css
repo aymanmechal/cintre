@@ -1,0 +1,8 @@
+.section + .section {
+  margin-top: var(--s-6);
+}
+
+.title {
+  margin-bottom: var(--s-3);
+  font-size: var(--title-sm);
+}

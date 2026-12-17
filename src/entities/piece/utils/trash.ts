@@ -3,16 +3,23 @@ import { TRASH_RETENTION_DAYS } from '../constants/wardrobe';
 import type { TrashedItem } from '../types/wardrobe';
 import { countDaysSince } from './wornDates';
 
-export function countDaysBeforePurge(trashedItem: TrashedItem, today: Date): number {
-  return Math.max(0, TRASH_RETENTION_DAYS - countDaysSince(trashedItem.deletedOn, today));
+interface Trashed {
+  deletedOn: string;
 }
 
-function isExpired(trashedItem: TrashedItem, today: Date): boolean {
-  return countDaysSince(trashedItem.deletedOn, today) >= TRASH_RETENTION_DAYS;
+export function countDaysBeforePurge(trashed: Trashed, today: Date): number {
+  return Math.max(0, TRASH_RETENTION_DAYS - countDaysSince(trashed.deletedOn, today));
 }
 
-export function removeExpiredItems(trash: readonly TrashedItem[], today: Date): TrashedItem[] {
-  return trash.filter((trashedItem) => !isExpired(trashedItem, today));
+function isExpired(trashed: Trashed, today: Date): boolean {
+  return countDaysSince(trashed.deletedOn, today) >= TRASH_RETENTION_DAYS;
+}
+
+export function removeExpiredItems<Item extends Trashed>(
+  trash: readonly Item[],
+  today: Date,
+): Item[] {
+  return trash.filter((trashed) => !isExpired(trashed, today));
 }
 
 export function formatDaysBeforePurge(days: number): string {

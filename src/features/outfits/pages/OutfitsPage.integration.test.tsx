@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { openMyOutfitsTab, openOutfitMenu } from '../../../test/outfitsNavigation';
-import { readStoredOutfits, renderApp } from '../../../test/renderApp';
+import { readStoredOutfitTrash, readStoredOutfits, renderApp } from '../../../test/renderApp';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import { MAX_ACCESSORIES_PER_OUTFIT } from '../../../entities/outfit/constants/outfits';
 
@@ -213,6 +214,7 @@ describe('Tenues : liste', () => {
     await user.click(screen.getByRole('button', { name: 'Supprimer la tenue Ancienne' }));
     expect(screen.getByText(/Aucune tenue pour l.instant/)).toBeInTheDocument();
     expect(readStoredOutfits()).toEqual([]);
+    expect(readStoredOutfitTrash()).toEqual([{ outfit, deletedOn: toIsoDate(new Date()) }]);
   });
 
   it('ignore les pièces qui ne sont plus dans la garde-robe', async () => {

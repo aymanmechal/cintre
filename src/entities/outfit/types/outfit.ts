@@ -11,6 +11,16 @@ export interface Outfit {
   occasion: Occasion | null;
 }
 
+export interface TrashedOutfit {
+  outfit: Outfit;
+  deletedOn: string;
+}
+
+export interface OutfitsState {
+  outfits: Outfit[];
+  trash: TrashedOutfit[];
+}
+
 export type OutfitSelection = Record<OutfitSlot, number[]>;
 
 export interface OutfitIdea {

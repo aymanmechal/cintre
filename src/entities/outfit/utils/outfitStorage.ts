@@ -1,6 +1,6 @@
 import { isRecord } from '../../../shared/utils/isRecord';
 import { MAX_OUTFIT_SCORE, NO_SCORE } from '../constants/outfits';
-import type { Outfit } from '../types/outfit';
+import type { Outfit, TrashedOutfit } from '../types/outfit';
 import { toOccasion } from './occasions';
 import { readJsonFromStorage, writeJsonToStorage } from '../../../shared/utils/storage';
 
@@ -52,4 +52,25 @@ export function loadStoredOutfits(storageKey: string): Outfit[] {
 
 export function saveOutfits(storageKey: string, outfits: readonly Outfit[]): void {
   writeJsonToStorage(storageKey, outfits);
+}
+
+function isStoredTrashedOutfit(
+  value: unknown,
+): value is { outfit: StoredOutfit; deletedOn: string } {
+  return isRecord(value) && typeof value.deletedOn === 'string' && isStoredOutfit(value.outfit);
+}
+
+export function parseOutfitTrash(value: unknown): TrashedOutfit[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(isStoredTrashedOutfit)
+    .map((stored) => ({ outfit: toOutfit(stored.outfit), deletedOn: stored.deletedOn }));
+}
+
+export function loadStoredOutfitTrash(storageKey: string): TrashedOutfit[] {
+  return parseOutfitTrash(readJsonFromStorage(storageKey));
+}
+
+export function saveOutfitTrash(storageKey: string, trash: readonly TrashedOutfit[]): void {
+  writeJsonToStorage(storageKey, trash);
 }

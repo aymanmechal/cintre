@@ -73,6 +73,8 @@ export const SCORE_VALUES = [1, 2, 3, 4, 5];
 
 export const OUTFITS_STORAGE_KEY = 'cintre.outfits';
 
+export const OUTFIT_TRASH_STORAGE_KEY = 'cintre.outfitTrash';
+
 export const IDEA_SLOTS = [OutfitSlot.Top, OutfitSlot.Bottom, OutfitSlot.Shoes];
 
 export const OUTFIT_IDEAS_PAGE_SIZE = 6;

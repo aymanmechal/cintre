@@ -25,7 +25,7 @@ export function EmptyTrashSection({
       <ConfirmDialog
         isOpen={isDialogOpen}
         title="Vider la corbeille ?"
-        message="Les pièces de la corbeille seront supprimées pour de bon. Cette action est définitive."
+        message="Les pièces et les tenues de la corbeille seront supprimées pour de bon. Cette action est définitive."
         confirmLabel="Vider"
         isConfirming={false}
         onConfirm={onConfirm}

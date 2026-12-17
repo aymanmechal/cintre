@@ -24,7 +24,7 @@ export function TrashedItemCard({ trashedItem, today, onRestore }: TrashedItemCa
         <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
       </div>
       <div className={styles.body}>
-        <h2 className={styles.title}>{piece.title}</h2>
+        <h3 className={styles.title}>{piece.title}</h3>
         <p className={styles.delay}>
           {formatDaysBeforePurge(countDaysBeforePurge(trashedItem, today))}
         </p>
