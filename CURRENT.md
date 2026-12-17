@@ -1,26 +1,45 @@
 # État courant
 
-Dernière mise à jour : fin de la première session de refonte. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
 - **Lot 0, dépôt unique : fait.** Ce dépôt (`aymanmechal/cintre`, ex `cintre-app`) est le seul actif. L'ancien dépôt est archivé sous `aymanmechal/cintre-archive`, son site GitHub Pages est coupé. Une seule branche : `main`.
-- **Lot 1, sécurité des données : partie appareil faite, partie base en attente.**
-- **Lots 2 à 8 : pas commencés.** `AGENTS.md`, `docs/` et la maquette n'existent pas encore.
+- **Lot 1, sécurité des données : partie appareil en ligne, reconstruction en attente de l'accord d'Ayman.**
+- **Lots 2 à 8 : pas commencés.**
 
 ## Lot 1 : ce qui est fait
 
-Commité en local, **pas poussé**.
+En production depuis le 17 décembre 2026 (commit `5d868ab`, déploiement Vercel vérifié : le code des copies est dans le JS en ligne). Avant le push : lint 0 erreur, types OK, Prettier OK, Vitest 835 verts et 9 ignorés, build OK.
 
 - Avant qu'une version en ligne remplace les données de l'appareil, ce qui disparaîtrait est copié dans `localStorage` (`cintre.snapshots`, 8 copies max, rangées par compte).
 - La page Mon compte affiche « Données mises de côté » avec un bouton Récupérer, qui ajoute ce qui manque sans rien enlever.
 - Une session perdue toute seule ne vide plus l'appareil. Seul le bouton « Me déconnecter » le fait, et les copies restent.
 - Code : `src/features/sync/` (`utils/snapshots.ts`, `utils/snapshotStore.ts`, `hooks/useSnapshotRecovery.ts`, `components/SnapshotRecovery/`, `hooks/useCloudSync.ts`) et `src/features/auth/context/authReducer.ts` (`hasSignedOut`).
 
+## Pourquoi la garde-robe s'est vidée
+
+Cause la plus probable, vérifiée dans le code mais pas datée :
+
+- Jusqu'au 29 octobre (commit `2fd60a9`, « rangement retiré »), une pièce n'était lue que si elle avait un `location` valide. Depuis, la nouvelle version ne l'écrit plus, et elle le retire de toutes les pièces à leur prochain envoi.
+- Une page ouverte avant le 29 octobre et jamais rechargée (app sur l'écran d'accueil de l'iPhone, ou onglet resté ouvert) garde l'ancien code. Quand elle relit le cloud, elle écarte toutes les pièces sans `location`, donc toutes, puis renvoie une garde-robe vide. Les tenues et le calendrier passent, car leur format n'a pas changé. C'est exactement l'état trouvé : 0 pièce, 0 corbeille, 0 archive, 9 tenues, 9 jours.
+- Preuve : test lancé sur le code d'avant `2fd60a9` : une pièce écrite par la version actuelle donne `wardrobe: 0, trash: 0, outfits: 1`.
+- Date : après le 13 novembre (les tenues n°8 et n°9, créées sur l'iPhone les 11 et 13 novembre, utilisent des pièces qui existaient encore). Sessions actives ensuite : app iPhone (15 et 24 novembre), Safari iPhone (20 novembre, 17 décembre), Chrome Windows (15 décembre). Sans historique, impossible de dire laquelle.
+- Le défaut de fond reste : `parseWardrobe` écarte sans bruit ce qu'il ne comprend pas, puis la liste réduite est renvoyée en ligne.
+
+## Reconstruction proposée (rien d'écrit en base)
+
+- Les 17 pièces citées par les tenues correspondent chacune à une photo envoyée 1 à 3 s après leur création (identifiant = `-Date.now()`).
+- 23 des 28 photos sont encore dans l'IndexedDB de Chrome sur ce PC (profil Default), identiques octet pour octet à celles du cloud. Les 5 autres (4 JPEG et `6c25694c`) ne sont qu'en ligne : sans doute d'anciennes versions de photos remplacées par une version détourée.
+- Brouillon : 24 pièces (17 avec leur identifiant d'origine, donc les 9 tenues redeviennent complètes ; 6 maillots du Barça ajoutés le 4 novembre ; 1 pièce « Photos à trier » qui porte les 3 JPEG jamais vus). Noms, types et couleurs lus sur les photos. Chaque pièce garde aussi `location: "armoire"` pour qu'une ancienne version encore ouverte ne la rejette pas. Le brouillon passe `parseBackup` (24 pièces, 9 tenues, 9 jours).
+- Fichiers hors dépôt, dans `%LOCALAPPDATA%\Temp\cintre-recup\` : `planche.png` (les 23 photos), `pieces-proposees.md`, `user_data-ayman-2026-12-17.json` (copie de la ligne actuelle, pour revenir en arrière), `user_data-ayman-propose.json` (contenu à écrire), `cintre-reconstruction-2026-12-17.json` (même chose au format sauvegarde, avec les photos).
+- Écriture : un seul `UPDATE public.user_data` sur le compte `e5358cdd…`, avec la copie actuelle gardée pour revenir en arrière. Les appareils récupèrent les pièces et téléchargent les photos à l'ouverture. L'import de sauvegarde de l'app est masqué en V1 (`AppFeature.Backup`), donc il ne sert pas ici sans changer le code.
+- Avant d'écrire : fermer de force l'app Cintré de l'écran d'accueil de l'iPhone et les vieux onglets, pour que chaque appareil charge la version en ligne.
+
 ## Lot 1 : ce qui reste
 
-1. **Vérifier puis pousser, en priorité.** Après la dernière retouche, seuls le lint, les types et les tests de `sync`, `auth` et `shared/utils` ont tourné (67 tests verts). Relancer la suite complète et `npm run build`, puis pousser. Pousser `main` déploie en production sur Vercel (`cintre-app.vercel.app`). Tant que ce n'est pas en ligne, ouvrir l'app sur un appareil y efface la garde-robe locale (voir plus bas).
-2. **Reconstruire la garde-robe d'Ayman.** La recherche en base est faite, résultat dans la section suivante. Reste à retrouver les pièces : appareil qui les aurait encore en local, sinon reconstruction à partir des 28 photos en ligne.
+1. **Accord d'Ayman sur la reconstruction**, puis écriture et vérification sur un appareil.
+2. **Lecture tolérante (proposé).** Ne plus écarter une pièce pour un champ inconnu ou manquant, et ne jamais renvoyer en ligne une liste dont on a écarté des pièces. Code seulement, sans écriture en base.
 3. **Historique côté cloud.** Garder les versions précédentes de `user_data` avant chaque écrasement (table d'historique + déclencheur). Demande une écriture en base, donc l'accord d'Ayman.
 
 ## Accès à la base
@@ -32,16 +51,11 @@ Commité en local, **pas poussé**.
 
 Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Ayman ») :
 
-- **Les tenues ne sont pas perdues : 9 tenues en ligne**, de 4 pièces chacune, qui citent 17 pièces différentes. 9 jours de calendrier, du 26 octobre au 13 novembre 2026.
-- **C'est la garde-robe qui est vide : 0 pièce**, 0 en corbeille, 0 en archives. Les tenues pointent donc vers des pièces qui n'existent plus, ce qui les rend vides à l'écran.
-- **28 photos** du compte sont toujours dans le bucket `photos` (du 25 octobre au 4 novembre).
-- La ligne a été réécrite le 17 décembre 2026 à 17 h 15 UTC, sans doute par une simple ouverture de l'app. La date où la garde-robe s'est vidée est inconnue : il n'y a aucun historique.
-- La cause n'est pas établie. À vérifier dans le code : `parseWardrobe` (`wardrobe/utils/wardrobeStorage.ts`) écarte sans bruit toute pièce qui ne passe pas sa validation, puis la liste réduite est réenregistrée et envoyée en ligne.
-
-Conséquences :
-
-- La version en production remplace le local par le contenu en ligne dès que celui-ci contient une tenue. Tout appareil qui a encore les pièces les perd à l'ouverture. Avec le lot 1 en ligne, elles seraient mises de côté.
-- Piste de reconstruction : les identifiants de pièce sont des `-Date.now()` et les photos ont une date de création, donc on peut tenter d'apparier pièces et photos par horodatage, puis redemander nom, type et couleur à la fonction `recognize`. Non testé.
+- 9 tenues de 4 pièces, qui citent 17 pièces différentes. 9 jours de calendrier, du 26 octobre au 13 novembre 2026.
+- Garde-robe vide : 0 pièce, 0 en corbeille, 0 en archives.
+- 28 photos dans le bucket `photos` (du 25 octobre au 4 novembre).
+- Ligne réécrite le 17 décembre 2026 à 17 h 15 UTC par Safari sur l'iPhone (session rafraîchie à la même seconde), sans changement de contenu.
+- `auth.sessions` et `auth.refresh_tokens` donnent l'activité par appareil. Le journal d'audit est vide. `shared_looks` et `look_votes` sont vides.
 - Supabase : vérifier si le projet a des sauvegardes (Database > Backups). Non vérifié.
 
 ## Ce qu'on savait avant
@@ -55,6 +69,7 @@ Conséquences :
 - `gh` n'est pas dans le PATH : `C:\Program Files\GitHub CLI\gh.exe`, connecté au compte `aymanmechal`.
 - Sortie Python en cp1252 : commencer par `sys.stdout.reconfigure(encoding='utf-8')`.
 - Les tests supposent `VITE_SHOW_ALL_FEATURES=true`, fixé dans `vite.config.ts`.
+- Les données locales de Chrome sont lisibles hors navigateur : `localStorage` et IndexedDB dans `%LOCALAPPDATA%\Google\Chrome\User Data\Default\`. Copier le dossier avant lecture. Lecteur LevelDB écrit pour le lot 1 : `%LOCALAPPDATA%\Temp\cintre-recup\ldb_dump.py` (dépend de `cramjam`).
 - `Projets/Archives/Cintré/Cintré.txt` contient un mot de passe Supabase en clair. Ne pas l'utiliser ; Ayman doit le changer.
 
 ## Chiffres de référence
