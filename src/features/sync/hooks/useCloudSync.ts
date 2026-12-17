@@ -3,6 +3,9 @@ import { useAuth } from '../../auth/context/useAuth';
 import { SYNC_DELAY_MS, SyncStatus } from '../constants/sync';
 import { fetchCloudUpdatedAt } from '../api/cloudApi';
 import { pullChangedContent, pullOrUploadContent, uploadLocalContent } from '../utils/cloudSync';
+import type { CloudContent } from '../types/sync';
+import { keepSnapshot } from '../utils/snapshotStore';
+import { losesRecords } from '../utils/snapshots';
 import { getSyncStatus, reportSyncStatus } from '../utils/syncStatusStore';
 import { EMPTY_CONTENT, useLocalContent } from './useLocalContent';
 
@@ -17,9 +20,11 @@ function runSync(task: Promise<void>, onDone: () => void = () => {}): void {
 }
 
 export function useCloudSync(): void {
-  const userId = useAuth().user?.id ?? null;
+  const { user, hasSignedOut } = useAuth();
+  const userId = user?.id ?? null;
   const { content, applyCloudContent } = useLocalContent();
   const contentRef = useRef(content);
+  const hasSignedOutRef = useRef(hasSignedOut);
   const signedInUserIdRef = useRef<string | null>(null);
   const readyUserIdRef = useRef<string | null>(null);
   const knownVersionRef = useRef<string | null>(null);
@@ -33,31 +38,44 @@ export function useCloudSync(): void {
       .catch(() => {});
   }, []);
 
+  const replaceLocalContent = useCallback(
+    (ownerId: string, incoming: CloudContent) => {
+      const local = contentRef.current;
+      if (losesRecords(local, incoming)) keepSnapshot(ownerId, local, new Date());
+      applyCloudContent(incoming);
+    },
+    [applyCloudContent],
+  );
+
   useEffect(() => {
     contentRef.current = content;
-  }, [content]);
+    hasSignedOutRef.current = hasSignedOut;
+  }, [content, hasSignedOut]);
 
   useEffect(() => {
     readyUserIdRef.current = null;
     if (userId === null) {
       const isSavedOnline = getSyncStatus() === SyncStatus.Synced;
-      if (signedInUserIdRef.current !== null && isSavedOnline) applyCloudContent(EMPTY_CONTENT);
+      const wasSignedIn = signedInUserIdRef.current !== null;
+      if (wasSignedIn && hasSignedOutRef.current && isSavedOnline) applyCloudContent(EMPTY_CONTENT);
       signedInUserIdRef.current = null;
       reportSyncStatus(SyncStatus.Off);
       return;
     }
     signedInUserIdRef.current = userId;
-    runSync(pullOrUploadContent(userId, contentRef.current, applyCloudContent), () => {
+    const replaceWithCloud = (incoming: CloudContent) => replaceLocalContent(userId, incoming);
+    runSync(pullOrUploadContent(userId, contentRef.current, replaceWithCloud), () => {
       readyUserIdRef.current = userId;
       rememberCloudVersion(userId);
     });
-  }, [userId, applyCloudContent, rememberCloudVersion]);
+  }, [userId, applyCloudContent, replaceLocalContent, rememberCloudVersion]);
 
   useEffect(() => {
     if (userId === null) return;
+    const replaceWithCloud = (incoming: CloudContent) => replaceLocalContent(userId, incoming);
     const pullWhenBack = () => {
       if (document.visibilityState !== 'visible' || readyUserIdRef.current !== userId) return;
-      runSync(pullChangedContent(userId, knownVersionRef.current, applyCloudContent), () =>
+      runSync(pullChangedContent(userId, knownVersionRef.current, replaceWithCloud), () =>
         rememberCloudVersion(userId),
       );
     };
@@ -67,7 +85,7 @@ export function useCloudSync(): void {
       document.removeEventListener('visibilitychange', pullWhenBack);
       window.removeEventListener('focus', pullWhenBack);
     };
-  }, [userId, applyCloudContent, rememberCloudVersion]);
+  }, [userId, replaceLocalContent, rememberCloudVersion]);
 
   useEffect(() => {
     if (userId === null || readyUserIdRef.current !== userId) return;

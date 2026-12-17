@@ -15,6 +15,7 @@ export function createAuthActions(dispatch: Dispatch<AuthAction>): AuthActions {
     signUp: (values: AccountFormValues) => runAndRemember(authApi.signUp(values)),
     signIn: (values: AccountFormValues) => runAndRemember(authApi.signIn(values)),
     signOut: async () => {
+      dispatch({ type: AuthActionType.SignOutRequested });
       try {
         await authApi.signOut();
       } finally {

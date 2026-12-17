@@ -1,3 +1,4 @@
+import { SnapshotRecovery } from '../../sync/components/SnapshotRecovery/SnapshotRecovery';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
 import { AccountForm } from '../components/AccountForm/AccountForm';
@@ -23,6 +24,7 @@ export function AccountPage() {
         subtitle="Connecte-toi une fois et retrouve ta garde-robe sur tous tes appareils."
       />
       <AccountContent />
+      <SnapshotRecovery />
     </section>
   );
 }
