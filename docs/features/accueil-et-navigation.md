@@ -16,7 +16,7 @@ Dossiers : `home`, `me`, `shops`, `demo`, `theme`, plus `src/app/layout/` et `sr
 - Catalogue (`shops`) : 18 boutiques qui ouvrent le site de l'enseigne. Icônes par le service de favicons de Google, lettre en secours.
 - Démo (`demo`, masquée) : 9 pièces fictives (id négatifs) et des tenues `demo-outfit-*`, retirables en un clic.
 - Thème clair ou sombre (`theme`), gardé dans `cintre.theme`.
-- PWA : `public/manifest.webmanifest` et `public/sw.js`, enregistré en production seulement. Changer `CACHE_NAME` dans `sw.js` force une purge du cache.
+- PWA : `public/manifest.webmanifest` et le service worker (gabarit `src/app/sw.js`, écrit au build), enregistré en production seulement. Chaque build a son propre cache. Détail : `docs/architecture/performance.md`.
 
 ## Fonctions visibles en V1
 

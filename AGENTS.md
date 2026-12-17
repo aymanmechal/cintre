@@ -17,14 +17,15 @@ Guide pour les agents qui travaillent sur Cintré. Il ne contient que ce que le 
 | Une fonction de l'app                    | `docs/features/*.md`                  |
 | Tables, bucket, fonctions, sécurité      | `docs/backend/`                       |
 | DA et maquette                           | `docs/design/README.md`               |
-| Déployer, restaurer des données          | `docs/runbooks/`                      |
+| Poids du JS, service worker              | `docs/architecture/performance.md`    |
+| Déployer, CI, restaurer des données      | `docs/runbooks/`                      |
 
 ## Commandes
 
 ```bash
 npm install
 npm run dev              # http://localhost:5173
-npm run lint             # oxlint, 1 avertissement connu (ButtonVariant)
+npm run lint             # oxlint, 0 avertissement
 npx tsc -b               # types
 npm run format:check     # Prettier ; npx prettier --write <fichiers> pour corriger
 npx vitest run --reporter=dot   # environ 70 s
@@ -35,7 +36,8 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 - `npm run check` enchaîne lint, format, types et Vitest (sans build).
 - Sans `.env.local`, l'app tourne sans Supabase : pas de compte, pas de synchro, tout reste local. Pour tester le compte, copier `.env.example` en `.env.local` (ignoré par git) et le remplir. Ne jamais commiter de clé.
 - `VITE_SHOW_ALL_FEATURES=true` montre les fonctions masquées en V1. Vitest le fixe déjà dans `vite.config.ts`.
-- Playwright lance deux serveurs : port 4173 sans Supabase, port 4174 avec un faux Supabase (pour `sharing-vote.spec.ts`).
+- Playwright lance trois serveurs : 4173 sans Supabase, 4174 avec un faux Supabase (`sharing-vote.spec.ts`), 4175 avec toutes les fonctions (pages cachées en V1). Voir `docs/runbooks/ci.md`.
+- Supabase n'est pas dans le JS principal : passer par `getSupabase()` (`src/shared/supabase/supabaseClient.ts`), jamais par un import direct de `@supabase/supabase-js` hors type.
 - `build:pages`, `scripts/createSpaFallback.mjs` et `VITE_BASE_PATH` servaient à GitHub Pages, qui est coupé.
 
 ## Pièges de Windows (machine d'Ayman)
@@ -50,7 +52,7 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 
 ## Git et production
 
-- Une seule branche : `main`. Pas de CI.
+- Une seule branche : `main`. CI GitHub Actions sur chaque push (`docs/runbooks/ci.md`) ; elle ne bloque pas Vercel.
 - **Pousser sur `main` publie en production** sur Vercel (`cintre-app.vercel.app`), l'app qu'Ayman utilise.
 - Pousser seulement si lint, types, Prettier, Vitest et build sont au vert. Détail : `docs/runbooks/deployer.md`.
 - Petits commits. Messages au format `type(portée): texte court`, en français sans accents (`feat`, `fix`, `docs`, `test`, `style`, `chore`).

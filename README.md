@@ -66,7 +66,7 @@ Côté Supabase, les fonctions lisent le secret `GEMINI_API_KEY`.
 
 ## Déploiement
 
-Chaque push sur `main` est publié en production par Vercel. Il n'y a pas de CI : lint, types, tests et build se lancent en local avant de pousser. Détail dans `docs/runbooks/deployer.md`.
+Chaque push sur `main` est publié en production par Vercel. Lancer lint, types, tests et build en local avant de pousser. La CI GitHub Actions refait ces vérifications et les tests Playwright à chaque push, sans bloquer Vercel. Détail dans `docs/runbooks/deployer.md` et `docs/runbooks/ci.md`.
 
 ## Documentation
 

@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production, lot 8 fait sur la branche locale `lot8`. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -12,7 +12,19 @@ Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production. Le pla
 - **Lot 6, backend : fait et en production** (fusionné dans `main`, branche `lot6` supprimée).
 - **Lot 7, interface Ay : fait et en production** (commits `333acbe` à `db616a3`, déployé le 17/12/2026).
 - **Lot 5, synchro v2 : fait et en production** (commits `b0fc3e2` à `5577d7d`). Données des 5 comptes migrées le 17/12/2026 et comparées élément par élément (`docs/runbooks/migrer-synchro-v2.md`).
-- **Lot 8 : pas commencé.**
+- **Lot 8, performance et CI : fait sur la branche locale `lot8`, pas encore poussé.**
+
+## Lot 8 : ce qui est fait
+
+Branche locale `lot8` (depuis `b457724`), pas encore poussée. Détail : `docs/architecture/performance.md` et `docs/runbooks/ci.md`.
+
+- **Poids** : supabase-js chargé à part (`getSupabase()`). JS principal de 606,5 kB à 392,0 kB (176,8 à 121,8 kB gzip) ; supabase-js fait 214,4 kB (55,2 kB gzip) à part. Avec un compte, il est quand même chargé au démarrage : le total ne baisse pas, mais le premier affichage a 35 % de JS en moins à lire.
+- **Service worker** : écrit au build depuis `src/app/sw.js`, un cache par version. Il met en cache tous les fichiers du build à l'installation (sauf le moteur de détourage) et efface les caches des anciennes versions. Avant, `cintre-v1` gardait les fichiers de toutes les versions. Vérifié dans Chromium : 111 fichiers en cache, l'app s'ouvre hors ligne.
+- **CI** : `.github/workflows/ci.yml`, sur push et pull request vers `main`. Lint, types, Prettier, Vitest, build, et Playwright dans un second job. Aucun secret.
+- **E2E** : 39 sur 39 verts. Les pages cachées en V1 (associations, valise) sont testées sur un troisième serveur avec toutes les fonctions. Le lien « Mes associations » est dans Moi depuis le lot 7 : test corrigé.
+- **Base** : nouveau test, les migrations rejouées dans l'ordre donnent le même état que `schema.sql` (Postgres en mémoire).
+
+À faire valider par Ayman : pousser `lot8` ; regarder le premier passage de la CI dans l'onglet Actions.
 
 ## Lot 5 : ce qui est fait
 
@@ -62,7 +74,7 @@ Aucun format stocké ni la synchro n'ont changé. Détail dans `docs/architectur
 - Paquet renommé `cintre`.
 
 - Production (avec Supabase) : JS principal 529,6 kB (156,2 kB gzip), environ 150 kB de moins qu'avant. Une app restée ouverte qui ne trouve plus une page d'une ancienne version se recharge une fois (`vite:preloadError`, `src/app/main.tsx`).
-- 6 tests E2E échouaient déjà avant le lot 4 (pages masquées en V1, journey, thème sombre, wrapped-lookbook) : lot 8.
+- 6 tests E2E échouaient déjà avant le lot 4 (pages masquées en V1, journey, thème sombre, wrapped-lookbook). Tous verts au lot 8.
 
 ## Lot 1 : ce qui est fait
 
@@ -150,7 +162,8 @@ Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Aym
 
 ## Chiffres de référence
 
-- Vitest : 130 fichiers, 842 tests verts, 9 ignorés (disponibilité masquée par `SHOW_AVAILABILITY`).
-- Lint : 0 erreur, 1 avertissement connu (`ButtonVariant` dans `Button.tsx`).
+- Vitest : 137 fichiers, 887 tests verts, 9 ignorés (disponibilité masquée par `SHOW_AVAILABILITY`).
+- Lint : 0 erreur, 0 avertissement.
 - Build avant refonte : `index.js` 459 ko (144 ko gzip), `index.css` 78 ko, plus le moteur de détourage (wasm de 24 Mo, chargé à la demande).
-- Playwright : pas encore lancé sur cette machine.
+- Playwright : 39 tests verts, environ 40 s (Chromium installé avec `npx playwright install chromium`).
+- JS principal : 392,0 kB (121,8 kB gzip) après le lot 8.

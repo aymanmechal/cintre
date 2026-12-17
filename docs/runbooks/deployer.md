@@ -2,16 +2,17 @@
 
 ## L'app (Vercel)
 
-Pousser sur `main` publie en production sur `https://cintre-app.vercel.app`. Il n'y a ni CI ni branche de préproduction.
+Pousser sur `main` publie en production sur `https://cintre-app.vercel.app`. Il n'y a pas de branche de préproduction. La CI (`docs/runbooks/ci.md`) tourne après le push et ne bloque pas Vercel : vérifier en local avant.
 
 1. Vérifier en local, tout au vert :
-   - `npm run lint` (0 erreur ; 1 avertissement connu sur `ButtonVariant`)
+   - `npm run lint` (0 erreur, 0 avertissement)
    - `npx tsc -b`
    - `npm run format:check`
    - `npx vitest run --reporter=dot`
    - `npm run build`
 2. Commit sur `main`, puis `git push`.
-3. Vérifier le déploiement : ouvrir le site, ou chercher dans le JS en ligne (`/assets/index-*.js`) un texte du changement.
+3. Regarder la CI (onglet Actions du dépôt).
+4. Vérifier le déploiement : ouvrir le site, ou chercher dans le JS en ligne (`/assets/index-*.js`) un texte du changement.
 
 Réglages Vercel (pas dans le dépôt, à vérifier dans la console) :
 
@@ -21,7 +22,7 @@ Réglages Vercel (pas dans le dépôt, à vérifier dans la console) :
 
 ## Les anciennes versions restent ouvertes
 
-Le service worker (`public/sw.js`) charge la page par le réseau d'abord (le cache ne sert que hors ligne), et les fichiers JS ont un nom unique par version : un rechargement suffit pour avoir la nouvelle version. Mais une app jamais rechargée (écran d'accueil de l'iPhone, onglet resté ouvert) garde l'ancien code en mémoire. Après un changement du format des données, demander de fermer l'app de force et de recharger les onglets. Changer `CACHE_NAME` force une purge du cache.
+Le service worker (gabarit `src/app/sw.js`, voir `docs/architecture/performance.md`) charge la page par le réseau d'abord (le cache ne sert que hors ligne), et les fichiers JS ont un nom unique par version : un rechargement suffit pour avoir la nouvelle version. Mais une app jamais rechargée (écran d'accueil de l'iPhone, onglet resté ouvert) garde l'ancien code en mémoire. Après un changement du format des données, demander de fermer l'app de force et de recharger les onglets. Chaque build a son propre cache : celui de la version précédente est effacé tout seul.
 
 ## La base et les fonctions (Supabase)
 

@@ -4,7 +4,7 @@ Les décisions de la refonte (stack, git, docs, DA) sont dans `PLAN.md`. Ici : l
 
 ## Données
 
-- **L'appareil d'abord.** Les données vivent dans `localStorage` et IndexedDB. Sans variables Supabase, l'app s'ouvre sans compte et reste 100 % locale : c'est le mode des tests Vitest (client mocké à `null` dans `src/test/setup.ts`) et Playwright (variables vides dans `playwright.config.ts`).
+- **L'appareil d'abord.** Les données vivent dans `localStorage` et IndexedDB. Sans variables Supabase, l'app s'ouvre sans compte et reste 100 % locale : c'est le mode des tests Vitest (`getSupabase()` rend `null` dans `src/test/setup.ts`) et Playwright (variables vides dans `playwright.config.ts`).
 - **Compte obligatoire en ligne.** Avec Supabase configuré, `AuthGate` affiche l'écran de bienvenue tant qu'on n'est pas connecté. Seule la page `/partage/:id` reste publique (`AppGate`).
 - **Un bloc JSON par compte**, au format de la sauvegarde. Simple, mais sans fusion. Historique de 90 jours dans `user_data_history` depuis le lot 1. Remplacement prévu au lot 5.
 - **Photos à part** : IndexedDB sur l'appareil, bucket privé `photos` en ligne. Les identifiants de photo ne changent jamais, d'où une synchro par simple comparaison de listes.
