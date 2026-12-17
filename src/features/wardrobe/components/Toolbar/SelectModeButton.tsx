@@ -9,7 +9,7 @@ interface SelectModeButtonProps {
 export function SelectModeButton({ isSelecting, onToggle }: SelectModeButtonProps) {
   return (
     <Button
-      variant={isSelecting ? ButtonVariant.Primary : ButtonVariant.Quiet}
+      variant={isSelecting ? ButtonVariant.Soft : ButtonVariant.Quiet}
       aria-pressed={isSelecting}
       onClick={onToggle}
     >

@@ -1,15 +1,13 @@
 import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
-import { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
-import { formatBrand, formatPrice } from '../../../../shared/utils/format';
+import { formatBrand } from '../../../../shared/utils/format';
 import { Badge } from '../../../../shared/ui/Badge/Badge';
+import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import { FavoriteButton } from '../FavoriteButton/FavoriteButton';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
-import { WornStatus } from '../WornStatus/WornStatus';
-import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
-import { AvailabilityTag } from './AvailabilityTag';
 import { ItemSelectBox } from './ItemSelectBox';
 import { WardrobeItemColors } from './WardrobeItemColors';
+import { WardrobeItemFoot } from './WardrobeItemFoot';
 import { WardrobeItemTags } from './WardrobeItemTags';
 import { WardrobeItemTitle } from './WardrobeItemTitle';
 import styles from './WardrobeItemCard.module.css';
@@ -26,11 +24,9 @@ export function WardrobeItemCard({ item, selection }: WardrobeItemCardProps) {
     <article className={styles.card} data-piece-type={piece.pieceType}>
       <div className={styles.media}>
         <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
-        <div className={styles.badgePosition}>
-          <Badge label={PIECE_TYPE_LABELS[piece.pieceType]} />
-        </div>
-        <div className={styles.favoritePosition}>
-          <FavoriteButton piece={piece} />
+        <Badge label={PIECE_TYPE_LABELS[piece.pieceType]} className={styles.typeBadge} />
+        <div className={styles.favorite}>
+          <FavoriteButton piece={piece} isSmall />
         </div>
         {selection.isSelecting && (
           <ItemSelectBox
@@ -42,18 +38,14 @@ export function WardrobeItemCard({ item, selection }: WardrobeItemCardProps) {
         )}
       </div>
       <div className={styles.body}>
-        <div className={styles.text}>
-          <div className={styles.meta}>
-            <p className={styles.brand}>{formatBrand(piece.brand)}</p>
-            <WardrobeItemColors piece={piece} />
-          </div>
-          <WardrobeItemTitle piece={piece} isLinked={!selection.isSelecting} />
-          <WardrobeItemTags piece={piece} />
+        <div className={styles.meta}>
+          <p className={styles.brand}>{formatBrand(piece.brand)}</p>
+          <WardrobeItemColors piece={piece} />
         </div>
-        <p className={styles.price}>{formatPrice(piece.price)}</p>
+        <WardrobeItemTitle piece={piece} isLinked={!selection.isSelecting} />
+        <WardrobeItemTags piece={piece} />
+        <WardrobeItemFoot item={item} />
       </div>
-      <AvailabilityTag item={item} />
-      {item.status === OwnershipStatus.Owned && <WornStatus item={item} />}
     </article>
   );
 }

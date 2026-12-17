@@ -4,19 +4,13 @@ import { Season } from '../../../entities/piece/constants/seasons';
 import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeWardrobeItem } from '../../../test/factories';
 import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
-import {
-  INITIAL_WARDROBE_VIEW,
-  UNGROUPED_ID,
-  WardrobeGrouping,
-  WardrobeSortOrder,
-} from '../constants/wardrobeView';
+import { INITIAL_WARDROBE_VIEW, WardrobeSortOrder } from '../constants/wardrobeView';
 import type { WardrobeView } from '../types/wardrobeView';
 import {
-  buildWardrobeGroups,
   countActiveFilters,
   hasActiveFilters,
-  resolveGrouping,
-  toWardrobeGrouping,
+  initialWardrobeView,
+  selectWardrobeItems,
   toWardrobeSortOrder,
 } from './wardrobeView';
 import { matchesSearch } from '../../../entities/piece/utils/pieceSearch';
@@ -34,21 +28,17 @@ const WISH = makeWardrobeItem({ id: 4 }, { status: OwnershipStatus.Wanted });
 const ITEMS = [SHIRT, SHOES, BAG, WISH];
 
 function view(changes: Partial<WardrobeView>): WardrobeView {
-  return { ...INITIAL_WARDROBE_VIEW, grouping: WardrobeGrouping.None, ...changes };
+  return { ...INITIAL_WARDROBE_VIEW, ...changes };
 }
 
 function titles(view: WardrobeView): string[] {
-  return buildWardrobeGroups(ITEMS, view).flatMap((group) =>
-    group.items.map((item) => item.piece.title),
-  );
+  return selectWardrobeItems(ITEMS, view).map((item) => item.piece.title);
 }
 
-describe('buildWardrobeGroups', () => {
+describe('selectWardrobeItems', () => {
   it('ne garde que les pièces du statut demandé', () => {
     expect(titles(view({ status: OwnershipStatus.Owned }))).not.toContain(WISH.piece.title);
-    expect(buildWardrobeGroups(ITEMS, view({ status: OwnershipStatus.Wanted }))[0].items).toEqual([
-      WISH,
-    ]);
+    expect(selectWardrobeItems(ITEMS, view({ status: OwnershipStatus.Wanted }))).toEqual([WISH]);
   });
 
   it('filtre par type', () => {
@@ -100,58 +90,26 @@ describe('buildWardrobeGroups', () => {
     ]);
   });
 
-  it('regroupe par type', () => {
-    const groups = buildWardrobeGroups(ITEMS, view({ grouping: WardrobeGrouping.PieceType }));
-    expect(groups.map((group) => group.id)).toEqual([
-      PieceType.Shirts,
-      PieceType.Shoes,
-      PieceType.Bags,
-    ]);
-  });
-
-  it('renvoie un seul groupe sans titre quand on ne regroupe pas', () => {
-    const [group] = buildWardrobeGroups(ITEMS, view({}));
-    expect(group).toMatchObject({ id: UNGROUPED_ID, title: null });
-  });
-
-  it('renvoie aucun groupe quand rien ne correspond', () => {
-    expect(buildWardrobeGroups([], view({}))).toEqual([]);
+  it('renvoie une liste vide quand rien ne correspond', () => {
+    expect(selectWardrobeItems([], view({}))).toEqual([]);
   });
 });
 
-describe('resolveGrouping', () => {
-  it('garde un regroupement autorisé', () => {
-    expect(resolveGrouping(OwnershipStatus.Owned, WardrobeGrouping.None)).toBe(
-      WardrobeGrouping.None,
-    );
-    expect(resolveGrouping(OwnershipStatus.Wanted, WardrobeGrouping.PieceType)).toBe(
-      WardrobeGrouping.PieceType,
-    );
-  });
-
-  it('regroupe par type par défaut', () => {
-    expect(INITIAL_WARDROBE_VIEW.grouping).toBe(WardrobeGrouping.PieceType);
-  });
-
-  it('ne propose plus le rangement', () => {
-    expect(Object.values(WardrobeGrouping)).toEqual([
-      WardrobeGrouping.PieceType,
-      WardrobeGrouping.None,
-    ]);
+describe('vue par défaut', () => {
+  it('trie par ajout récent, sans filtre', () => {
+    expect(INITIAL_WARDROBE_VIEW.sortOrder).toBe(WardrobeSortOrder.Recent);
+    expect(hasActiveFilters(INITIAL_WARDROBE_VIEW)).toBe(false);
   });
 });
 
 describe('conversion de valeurs de select', () => {
-  it('reconnaît les tris et regroupements valides, sinon valeur de secours', () => {
+  it('reconnaît les tris valides, sinon valeur de secours', () => {
     expect(toWardrobeSortOrder('nom')).toBe(WardrobeSortOrder.NameAscending);
     expect(toWardrobeSortOrder('?')).toBe(WardrobeSortOrder.Recent);
-    expect(toWardrobeGrouping('type')).toBe(WardrobeGrouping.PieceType);
-    expect(toWardrobeGrouping('?')).toBe(WardrobeGrouping.None);
-    expect(toWardrobeGrouping('rangement')).toBe(WardrobeGrouping.None);
   });
 });
 
-describe('buildWardrobeGroups : recherche et filtres', () => {
+describe('selectWardrobeItems : recherche et filtres', () => {
   const RED_SCARF = makeWardrobeItem({
     id: 10,
     title: 'Écharpe',
@@ -170,9 +128,7 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
   const PIECES = [RED_SCARF, BLUE_TEE];
 
   function titlesOf(changes: Partial<WardrobeView>): string[] {
-    return buildWardrobeGroups(PIECES, view(changes)).flatMap((group) =>
-      group.items.map((item) => item.piece.title),
-    );
+    return selectWardrobeItems(PIECES, view(changes)).map((item) => item.piece.title);
   }
 
   it('cherche dans le nom, la marque et les tags sans tenir compte des accents', () => {
@@ -191,10 +147,8 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
 
   it('ne garde que les pièces disponibles', () => {
     const dirty = makeWardrobeItem({ id: 12, title: 'Sale' }, { availability: Availability.Dirty });
-    const groups = buildWardrobeGroups([dirty, BLUE_TEE], view({ onlyAvailable: true }));
-    expect(groups.flatMap((group) => group.items.map((item) => item.piece.title))).toEqual([
-      'T-shirt',
-    ]);
+    const visibleItems = selectWardrobeItems([dirty, BLUE_TEE], view({ onlyAvailable: true }));
+    expect(visibleItems.map((item) => item.piece.title)).toEqual(['T-shirt']);
   });
 
   it('combine plusieurs filtres', () => {
@@ -215,10 +169,11 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
       color: PieceColor.White,
       secondaryColor: PieceColor.Blue,
     });
-    const groups = buildWardrobeGroups([striped, RED_SCARF], view({ colors: [PieceColor.Blue] }));
-    expect(groups.flatMap((group) => group.items.map((item) => item.piece.title))).toEqual([
-      'Rayé',
-    ]);
+    const visibleItems = selectWardrobeItems(
+      [striped, RED_SCARF],
+      view({ colors: [PieceColor.Blue] }),
+    );
+    expect(visibleItems.map((item) => item.piece.title)).toEqual(['Rayé']);
   });
 
   it('garde une pièce dont la principale OU la secondaire est cochée', () => {
@@ -228,10 +183,10 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
       color: PieceColor.White,
       secondaryColor: PieceColor.Blue,
     });
-    const titles = buildWardrobeGroups(
+    const titles = selectWardrobeItems(
       [striped, RED_SCARF, BLUE_TEE],
       view({ colors: [PieceColor.White, PieceColor.Red] }),
-    ).flatMap((group) => group.items.map((item) => item.piece.title));
+    ).map((item) => item.piece.title);
     expect(titles.sort()).toEqual(['Rayé', 'Écharpe']);
   });
 
@@ -242,8 +197,8 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
       color: PieceColor.White,
       secondaryColor: PieceColor.Blue,
     });
-    const groups = buildWardrobeGroups([striped], view({ colors: [PieceColor.Green] }));
-    expect(groups).toEqual([]);
+    const visibleItems = selectWardrobeItems([striped], view({ colors: [PieceColor.Green] }));
+    expect(visibleItems).toEqual([]);
   });
 
   it('garde une pièce sans couleur principale mais avec une secondaire cochée', () => {
@@ -253,8 +208,8 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
       color: null,
       secondaryColor: PieceColor.Red,
     });
-    const groups = buildWardrobeGroups([onlySecondary], view({ colors: [PieceColor.Red] }));
-    expect(groups).toHaveLength(1);
+    const visibleItems = selectWardrobeItems([onlySecondary], view({ colors: [PieceColor.Red] }));
+    expect(visibleItems).toHaveLength(1);
   });
 
   it('ne filtre pas par couleur quand aucune couleur n’est cochée', () => {
@@ -263,10 +218,11 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
 
   it('ignore une pièce sans couleur dès qu’une couleur est cochée', () => {
     const plain = makeWardrobeItem({ id: 13, title: 'Neutre', color: null });
-    const groups = buildWardrobeGroups([plain, BLUE_TEE], view({ colors: [PieceColor.Blue] }));
-    expect(groups.flatMap((group) => group.items.map((item) => item.piece.title))).toEqual([
-      'T-shirt',
-    ]);
+    const visibleItems = selectWardrobeItems(
+      [plain, BLUE_TEE],
+      view({ colors: [PieceColor.Blue] }),
+    );
+    expect(visibleItems.map((item) => item.piece.title)).toEqual(['T-shirt']);
   });
 
   it('sait si un filtre est actif', () => {
@@ -281,7 +237,7 @@ describe('buildWardrobeGroups : recherche et filtres', () => {
   });
 });
 
-describe('buildWardrobeGroups : ET entre les filtres', () => {
+describe('selectWardrobeItems : ET entre les filtres', () => {
   const BLUE_SHIRT = makeWardrobeItem({ id: 20, title: 'Chemise bleue', color: PieceColor.Blue });
   const RED_SHIRT = makeWardrobeItem({ id: 21, title: 'Chemise rouge', color: PieceColor.Red });
   const BLUE_SHOES = makeWardrobeItem({
@@ -299,8 +255,8 @@ describe('buildWardrobeGroups : ET entre les filtres', () => {
   const PIECES = [BLUE_SHIRT, RED_SHIRT, BLUE_SHOES, GREEN_SHOES];
 
   function titlesOf(changes: Partial<WardrobeView>): string[] {
-    return buildWardrobeGroups(PIECES, view(changes))
-      .flatMap((group) => group.items.map((item) => item.piece.title))
+    return selectWardrobeItems(PIECES, view(changes))
+      .map((item) => item.piece.title)
       .sort();
   }
 
@@ -440,5 +396,16 @@ describe('matchesSearch', () => {
 
   it('ne plante pas pour une pièce sans couleur', () => {
     expect(matchesSearch(PLAIN, 'bleu')).toBe(false);
+  });
+});
+
+describe('initialWardrobeView', () => {
+  it('préselectionne le type lu dans l’URL', () => {
+    expect(initialWardrobeView('chaussures').pieceTypes).toEqual([PieceType.Shoes]);
+  });
+
+  it('ignore un type absent ou inconnu', () => {
+    expect(initialWardrobeView(null)).toEqual(INITIAL_WARDROBE_VIEW);
+    expect(initialWardrobeView('inconnu')).toEqual(INITIAL_WARDROBE_VIEW);
   });
 });

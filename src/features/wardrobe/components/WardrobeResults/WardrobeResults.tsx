@@ -8,7 +8,8 @@ import { countForgottenItems } from '../../../../entities/piece/utils/wornDates'
 import { ForgottenReminder } from '../ForgottenReminder/ForgottenReminder';
 import { EmptyStatusTab } from '../EmptyWardrobe/EmptyStatusTab';
 import { NoMatchingWardrobeItems } from '../EmptyWardrobe/NoMatchingWardrobeItems';
-import { WardrobeGroupList } from '../Groups/WardrobeGroupList';
+import { WardrobeItemGrid } from '../ItemCard/WardrobeItemGrid';
+import { WardrobeResultsHeading } from './WardrobeResultsHeading';
 
 interface WardrobeResultsProps {
   viewState: WardrobeViewState;
@@ -16,7 +17,7 @@ interface WardrobeResultsProps {
 }
 
 export function WardrobeResults({ viewState, selection }: WardrobeResultsProps) {
-  const { view, groups } = viewState;
+  const { view, visibleItems } = viewState;
   const { items } = useWardrobe();
   const today = useToday();
   const forgottenCount = countForgottenItems(items, today);
@@ -29,7 +30,7 @@ export function WardrobeResults({ viewState, selection }: WardrobeResultsProps) 
     return <EmptyStatusTab status={view.status} />;
   }
 
-  if (groups.length === 0) {
+  if (visibleItems.length === 0) {
     return <NoMatchingWardrobeItems onResetFilters={viewState.resetFilters} />;
   }
 
@@ -41,7 +42,8 @@ export function WardrobeResults({ viewState, selection }: WardrobeResultsProps) 
           onShowForgotten={viewState.changeSortOrder}
         />
       )}
-      <WardrobeGroupList groups={groups} selection={selection} />
+      <WardrobeResultsHeading view={view} itemCount={visibleItems.length} />
+      <WardrobeItemGrid items={visibleItems} selection={selection} />
     </>
   );
 }

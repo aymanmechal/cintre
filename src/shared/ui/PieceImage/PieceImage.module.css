@@ -3,7 +3,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  padding: var(--s-4);
+  padding: 8%;
   object-fit: contain;
 }
 

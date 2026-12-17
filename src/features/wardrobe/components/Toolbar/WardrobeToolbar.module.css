@@ -1,17 +1,48 @@
 .toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  margin-bottom: var(--s-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--s-2);
 }
 
-.actions > button {
-  min-height: 2.75rem;
+@media (min-width: 900px) {
+  .toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'status . actions'
+      'search search search'
+      'chips chips chips';
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+  }
+
+  .status {
+    grid-area: status;
+  }
+
+  .search {
+    grid-area: search;
+  }
+
+  .actions {
+    grid-area: actions;
+  }
+
+  .chips {
+    grid-area: chips;
+  }
+}
+
+@media (min-width: 1200px) {
+  .toolbar {
+    grid-template-areas:
+      'status search actions'
+      'chips chips chips';
+  }
 }

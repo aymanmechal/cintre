@@ -159,7 +159,7 @@ describe('Barre d’outils : panneau « Filtres »', () => {
   });
 
   it.skipIf(!SHOW_AVAILABILITY)(
-    'contient couleurs, saison, tag, favoris, disponibles, tri, regroupement',
+    'contient couleurs, saison, tag, favoris, disponibles et tri',
     () => {
       renderApp('/garde-robe', { wardrobe: WARDROBE });
       const panel = within(filtersPanel());
@@ -169,7 +169,6 @@ describe('Barre d’outils : panneau « Filtres »', () => {
       expect(panel.getByLabelText('Mes favoris seulement')).toBeInTheDocument();
       expect(panel.getByLabelText('Disponibles seulement')).toBeInTheDocument();
       expect(panel.getByLabelText('Trier par')).toBeInTheDocument();
-      expect(panel.getByLabelText('Regrouper')).toBeInTheDocument();
     },
   );
 
@@ -318,45 +317,28 @@ describe('Barre d’outils : panneau « Filtres »', () => {
   });
 });
 
-describe('Barre d’outils : tri et regroupement', () => {
-  it('regroupe par type par défaut, sans regroupement par rangement', () => {
+describe('Barre d’outils : tri, une seule grille', () => {
+  it('montre une seule grille, sans regroupement par type ni par rangement', () => {
     renderApp('/garde-robe', { wardrobe: WARDROBE });
-    expect(screen.getByLabelText('Regrouper')).toHaveValue('type');
-    expect(screen.getByRole('heading', { name: 'Chaussures' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Sacs' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Armoire' })).not.toBeInTheDocument();
-    expect(screen.queryByText('Par rangement')).not.toBeInTheDocument();
-  });
-
-  it('propose seulement « Par type » et « Sans regroupement »', () => {
-    renderApp('/garde-robe', { wardrobe: WARDROBE });
-    expect(optionLabels(screen.getByLabelText('Regrouper'))).toEqual([
-      'Par type',
-      'Sans regroupement',
-    ]);
-  });
-
-  it('supprime les titres de groupe avec « Sans regroupement »', async () => {
-    const { user } = renderApp('/garde-robe', { wardrobe: WARDROBE });
-    await user.selectOptions(screen.getByLabelText('Regrouper'), 'Sans regroupement');
+    expect(screen.queryByLabelText('Regrouper')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Chaussures' })).not.toBeInTheDocument();
-    expect(isShown('Baskets')).toBe(true);
+    expect(screen.queryByRole('heading', { name: 'Sacs' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Armoire' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tout' })).toBeInTheDocument();
+    expect(screen.getByText('4 pièces · ajout récent')).toBeInTheDocument();
   });
 
-  it('limite les regroupements des envies à « Par type » et « Sans regroupement »', async () => {
+  it('montre aussi les envies dans une seule grille', async () => {
     const { user } = renderApp('/garde-robe', { wardrobe: [...WARDROBE, WISH_WATCH, WISH_RING] });
     await user.click(screen.getByRole('button', { name: /Mes envies/ }));
-    expect(optionLabels(screen.getByLabelText('Regrouper'))).toEqual([
-      'Par type',
-      'Sans regroupement',
-    ]);
+    expect(screen.queryByRole('heading', { name: 'Montres' })).not.toBeInTheDocument();
     expect(isShown('Montre dorée')).toBe(true);
+    expect(isShown('Bague argent')).toBe(true);
     expect(isShown('Écharpe')).toBe(false);
   });
 
   it('trie les pièces avec « Trier par »', async () => {
     const { user } = renderApp('/garde-robe', { wardrobe: WARDROBE });
-    await user.selectOptions(screen.getByLabelText('Regrouper'), 'Sans regroupement');
     await user.selectOptions(screen.getByLabelText('Trier par'), 'Nom (A → Z)');
     const titles = screen
       .getAllByRole('heading', { level: 3 })
@@ -370,9 +352,10 @@ describe('Barre d’outils : recherche façon Vinted', () => {
     renderApp('/garde-robe', { wardrobe: WARDROBE });
     expect(screen.getByLabelText('Rechercher')).toHaveAttribute(
       'placeholder',
-      'Rechercher un article, une marque, une couleur…',
+      'Rechercher une pièce, une marque…',
     );
-    expect(screen.getByText('🔍')).toBeInTheDocument();
+    const field = screen.getByLabelText('Rechercher').parentElement as HTMLElement;
+    expect(field.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
   });
 
   it('trouve une pièce par le nom de sa couleur', async () => {
@@ -440,8 +423,7 @@ describe('Barre d’outils : mode « Sélectionner » unique', () => {
   it('ouvre toujours la fiche en cliquant sur le titre de la carte', async () => {
     const { user } = renderApp('/garde-robe', { wardrobe: WARDROBE });
     await user.click(screen.getByRole('link', { name: 'Écharpe' }));
-    expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeInTheDocument();
-    expect(screen.getByDisplayValue('Écharpe')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Écharpe' })).toBeInTheDocument();
   });
 
   it('propose l’action « Statut » avec « Choisir… » en première option', async () => {
@@ -499,14 +481,14 @@ describe('Barre d’outils : mode « Sélectionner » unique', () => {
 });
 
 describe('Barre d’outils : disposition', () => {
-  it('place onglets, recherche, pastilles puis « Filtres » et « Sélectionner » dans cet ordre', () => {
+  it('place onglets, recherche, « Filtres » et « Sélectionner » puis les pastilles, dans cet ordre', () => {
     renderApp('/garde-robe', { wardrobe: WARDROBE });
     const tabs = screen.getByRole('button', { name: /Mes pièces/ });
     const search = screen.getByLabelText('Rechercher');
-    const chips = typeChips();
     const filters = filtersSummary();
     const select = screen.getByRole('button', { name: 'Sélectionner' });
-    const inDocumentOrder = [tabs, search, chips, filters, select];
+    const chips = typeChips();
+    const inDocumentOrder = [tabs, search, filters, select, chips];
 
     inDocumentOrder.slice(1).forEach((element, index) => {
       const previous = inDocumentOrder[index];

@@ -1,23 +1,7 @@
-.button {
+.favorite {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 1.25rem;
-  cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.button:hover {
-  transform: scale(1.12);
-}
-
-.button[aria-pressed='true'] {
-  background: var(--danger);
-  color: var(--surface);
+.favorite[data-favorite='true'] button {
+  color: var(--accent-ink);
 }

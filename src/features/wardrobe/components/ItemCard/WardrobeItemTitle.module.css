@@ -1,6 +1,9 @@
 .title {
-  font-size: 1.125rem;
-  line-height: 1.15;
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 .title a {
@@ -11,19 +14,9 @@
 .title a::after {
   position: absolute;
   inset: 0;
-  border-radius: var(--r-card);
   content: '';
-}
-
-.title a:hover {
-  text-decoration: underline;
 }
 
 .title a:focus-visible {
   outline: none;
-}
-
-.title a:focus-visible::after {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
 }

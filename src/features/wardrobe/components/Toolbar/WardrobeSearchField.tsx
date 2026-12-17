@@ -1,3 +1,5 @@
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
+import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
 import styles from './WardrobeSearchField.module.css';
 
 interface WardrobeSearchFieldProps {
@@ -11,27 +13,25 @@ export function WardrobeSearchField({ value, onChange }: WardrobeSearchFieldProp
       <label className="visually-hidden" htmlFor="wardrobe-search">
         Rechercher
       </label>
-      <span className={styles.icon} aria-hidden="true">
-        🔍
-      </span>
+      <MagnifyingGlassIcon className={styles.icon} aria-hidden="true" />
       <input
         id="wardrobe-search"
         data-testid="wardrobe-search"
         className={styles.input}
         type="text"
-        placeholder="Rechercher un article, une marque, une couleur…"
+        placeholder="Rechercher une pièce, une marque…"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
       {value !== '' && (
-        <button
-          type="button"
-          className={styles.clear}
-          aria-label="Effacer la recherche"
-          onClick={() => onChange('')}
-        >
-          ✕
-        </button>
+        <span className={styles.clear}>
+          <IconButton
+            icon={XIcon}
+            label="Effacer la recherche"
+            isSmall
+            onClick={() => onChange('')}
+          />
+        </span>
       )}
     </div>
   );

@@ -16,7 +16,7 @@ export function WardrobeItemColors({ piece }: WardrobeItemColorsProps) {
   return (
     <span className={styles.colors}>
       <span
-        className={styles.primary}
+        className={styles.swatch}
         style={{ background: PIECE_COLOR_SWATCHES[color] }}
         role="img"
         aria-label={PIECE_COLOR_LABELS[color]}
@@ -24,7 +24,7 @@ export function WardrobeItemColors({ piece }: WardrobeItemColorsProps) {
       />
       {secondaryColor !== null && (
         <span
-          className={styles.secondary}
+          className={styles.swatch}
           style={{ background: PIECE_COLOR_SWATCHES[secondaryColor] }}
           role="img"
           aria-label={PIECE_COLOR_LABELS[secondaryColor]}

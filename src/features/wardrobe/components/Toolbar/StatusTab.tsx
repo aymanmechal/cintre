@@ -15,7 +15,7 @@ export function StatusTab({ status, count, isSelected, onSelect }: StatusTabProp
   return (
     <button
       type="button"
-      className={`${styles.tab} ${styles[status]}`}
+      className={styles.tab}
       aria-pressed={isSelected}
       onClick={() => onSelect(status)}
     >

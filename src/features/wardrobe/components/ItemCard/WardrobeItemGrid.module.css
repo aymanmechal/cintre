@@ -1,25 +1,31 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s-6) var(--s-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
   padding: 0;
   list-style: none;
 }
 
-@media (max-width: 1024px) {
+.grid > li {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 600px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
   }
 }
 
-@media (max-width: 720px) {
+@media (min-width: 900px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+@media (min-width: 1200px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

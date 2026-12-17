@@ -3,6 +3,7 @@ export const ROUTES = {
   catalog: '/catalogue',
   wardrobe: '/garde-robe',
   addPiece: '/ajouter',
+  piece: '/garde-robe/:id',
   editPiece: '/garde-robe/:id/modifier',
   outfits: '/tenues',
   outfitIdeas: '/tenues/idees/:ids',
@@ -29,6 +30,14 @@ export function buildOutfitIdeasUrl(...pieceIds: number[]): string {
 
 export function buildColorIdeasUrl(color: string): string {
   return `/tenues/couleur/${color}`;
+}
+
+export function buildWardrobeTypeUrl(pieceType: string): string {
+  return `/garde-robe?type=${pieceType}`;
+}
+
+export function buildPieceUrl(pieceId: number): string {
+  return `/garde-robe/${pieceId}`;
 }
 
 export function buildEditPieceUrl(pieceId: number): string {

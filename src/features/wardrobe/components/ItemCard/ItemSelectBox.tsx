@@ -1,4 +1,3 @@
-import { CheckboxField } from '../../../../shared/ui/Form/CheckboxField';
 import styles from './ItemSelectBox.module.css';
 
 interface ItemSelectBoxProps {
@@ -10,13 +9,15 @@ interface ItemSelectBoxProps {
 
 export function ItemSelectBox({ pieceId, pieceTitle, isSelected, onToggle }: ItemSelectBoxProps) {
   return (
-    <div className={styles.box}>
-      <CheckboxField
+    <span className={styles.box}>
+      <input
         id={`select-piece-${pieceId}`}
-        label={`Sélectionner ${pieceTitle}`}
-        isChecked={isSelected}
+        className={styles.input}
+        type="checkbox"
+        aria-label={`Sélectionner ${pieceTitle}`}
+        checked={isSelected}
         onChange={onToggle}
       />
-    </div>
+    </span>
   );
 }

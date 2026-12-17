@@ -1,7 +1,9 @@
+import { FunnelSimpleIcon } from '@phosphor-icons/react';
 import { SEASON_OPTIONS } from '../../../../entities/piece/constants/seasonOptions';
 import { toSeason } from '../../../../entities/piece/utils/seasons';
 import { Button } from '../../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { CheckboxField } from '../../../../shared/ui/Form/CheckboxField';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import type { SelectOption } from '../../../../shared/ui/Form/selectOption';
@@ -9,7 +11,6 @@ import type { WardrobeViewState } from '../../hooks/useWardrobeView';
 import { SHOW_AVAILABILITY } from '../../../../entities/piece/constants/wardrobe';
 import { countActiveFilters, hasActiveFilters } from '../../utils/wardrobeView';
 import { WardrobeColorFilter } from '../ColorFilter/WardrobeColorFilter';
-import { WardrobeGroupingSelect } from './WardrobeGroupingSelect';
 import { WardrobeSortSelect } from './WardrobeSortSelect';
 import styles from './WardrobeMoreFilters.module.css';
 
@@ -35,7 +36,9 @@ export function WardrobeMoreFilters({ viewState }: WardrobeMoreFiltersProps) {
   return (
     <details className={styles.details}>
       <summary className={styles.summary}>
-        Filtres {activeFilterCount > 0 && <span className={styles.badge}>{activeFilterCount}</span>}
+        <FunnelSimpleIcon className={styles.icon} aria-hidden="true" />
+        Filtres
+        {activeFilterCount > 0 && <span className={styles.badge}>{activeFilterCount}</span>}
       </summary>
       <div className={styles.fields}>
         <WardrobeColorFilter selectedColors={view.colors} onToggle={viewState.toggleColor} />
@@ -44,6 +47,7 @@ export function WardrobeMoreFilters({ viewState }: WardrobeMoreFiltersProps) {
           label="Saison"
           value={view.season ?? ALL}
           options={SEASON_FILTER_OPTIONS}
+          layout={FieldLayout.Stacked}
           onChange={(value) => viewState.changeSeason(toSeason(value))}
         />
         {tags.length > 0 && (
@@ -52,6 +56,7 @@ export function WardrobeMoreFilters({ viewState }: WardrobeMoreFiltersProps) {
             label="Tag"
             value={view.tag ?? ALL}
             options={tagOptions}
+            layout={FieldLayout.Stacked}
             onChange={(value) => viewState.changeTag(value === ALL ? null : value)}
           />
         )}
@@ -70,11 +75,6 @@ export function WardrobeMoreFilters({ viewState }: WardrobeMoreFiltersProps) {
           />
         )}
         <WardrobeSortSelect value={view.sortOrder} onChange={viewState.changeSortOrder} />
-        <WardrobeGroupingSelect
-          status={view.status}
-          value={view.grouping}
-          onChange={viewState.changeGrouping}
-        />
         {hasActiveFilters(view) && (
           <Button variant={ButtonVariant.Quiet} onClick={viewState.resetFilters}>
             Effacer les filtres

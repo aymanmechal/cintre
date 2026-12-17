@@ -1,22 +1,19 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import type { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
-import {
-  INITIAL_WARDROBE_VIEW,
-  NO_FILTERS,
-  type WardrobeGrouping,
-  type WardrobeSortOrder,
-} from '../constants/wardrobeView';
+import { NO_FILTERS, type WardrobeSortOrder } from '../constants/wardrobeView';
 import type { PieceType } from '../../../entities/piece/constants/categories';
 import type { PieceColor } from '../../../entities/piece/constants/colors';
 import type { Season } from '../../../entities/piece/constants/seasons';
 import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
-import type { WardrobeGroup, WardrobeView } from '../types/wardrobeView';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import type { WardrobeView } from '../types/wardrobeView';
 import { collectTags, countItemsByStatus } from '../../../entities/piece/utils/wardrobe';
-import { buildWardrobeGroups, resolveGrouping, toggleValue } from '../utils/wardrobeView';
+import { initialWardrobeView, selectWardrobeItems, toggleValue } from '../utils/wardrobeView';
 
 export interface WardrobeViewState {
   view: WardrobeView;
-  groups: WardrobeGroup[];
+  visibleItems: WardrobeItem[];
   tags: string[];
   countOfStatus: (status: OwnershipStatus) => number;
   changeStatus: (status: OwnershipStatus) => void;
@@ -31,20 +28,20 @@ export interface WardrobeViewState {
   toggleOnlyAvailable: () => void;
   resetFilters: () => void;
   changeSortOrder: (sortOrder: WardrobeSortOrder) => void;
-  changeGrouping: (grouping: WardrobeGrouping) => void;
 }
 
 export function useWardrobeView(): WardrobeViewState {
   const { items } = useWardrobe();
-  const [view, setView] = useState(INITIAL_WARDROBE_VIEW);
+  const [searchParams] = useSearchParams();
+  const [view, setView] = useState(() => initialWardrobeView(searchParams.get('type')));
 
   function updateView(changes: Partial<WardrobeView>) {
     setView((currentView) => ({ ...currentView, ...changes }));
   }
 
   return {
-    view: { ...view, grouping: resolveGrouping(view.status, view.grouping) },
-    groups: buildWardrobeGroups(items, view),
+    view,
+    visibleItems: selectWardrobeItems(items, view),
     tags: collectTags(items),
     countOfStatus: (status) => countItemsByStatus(items, status),
     changeStatus: (status) => updateView({ status }),
@@ -69,6 +66,5 @@ export function useWardrobeView(): WardrobeViewState {
       setView((currentView) => ({ ...currentView, onlyAvailable: !currentView.onlyAvailable })),
     resetFilters: () => updateView(NO_FILTERS),
     changeSortOrder: (sortOrder) => updateView({ sortOrder }),
-    changeGrouping: (grouping) => updateView({ grouping }),
   };
 }

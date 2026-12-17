@@ -48,6 +48,9 @@ test.describe('Garde-robe', () => {
     await page.getByRole('button', { name: 'Ajouter Chemise lin aux favoris' }).click();
     await expect(page).toHaveURL(/\/garde-robe$/);
     await page.getByRole('link', { name: 'Chemise lin', exact: true }).click();
+    await expect(page).toHaveURL(/\/garde-robe\/1$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Chemise lin' })).toBeVisible();
+    await page.getByRole('link', { name: 'Modifier' }).click();
     await expect(page).toHaveURL(/\/garde-robe\/1\/modifier$/);
     await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeVisible();
   });
@@ -74,6 +77,7 @@ test.describe('Garde-robe', () => {
   }) => {
     await page.goto('/garde-robe');
     await page.getByRole('link', { name: 'Chemise lin', exact: true }).click();
+    await page.getByRole('link', { name: 'Modifier' }).click();
     await page.locator('summary', { hasText: /Plus d.actions/ }).click();
     await page.getByRole('button', { name: 'Supprimer', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Supprimer' }).click();
@@ -94,8 +98,18 @@ test.describe('Garde-robe', () => {
     await expect(page.getByRole('button', { name: 'Retirer Baskets des favoris' })).toBeVisible();
   });
 
-  test('regroupe par type par défaut', async ({ page }) => {
+  test('montre une seule grille, avec le type sur chaque carte', async ({ page }) => {
     await page.goto('/garde-robe');
-    await expect(page.getByRole('heading', { name: 'Chaussures' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tout' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Chaussures' })).toHaveCount(0);
+    await expect(page.getByRole('article').filter({ hasText: 'Baskets' })).toContainText(
+      'Chaussures',
+    );
+  });
+
+  test('préselectionne le type passé dans l’URL', async ({ page }) => {
+    await page.goto('/garde-robe?type=chaussures');
+    await expect(page.getByRole('button', { name: 'Chaussures', pressed: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Chemise lin' })).toHaveCount(0);
   });
 });

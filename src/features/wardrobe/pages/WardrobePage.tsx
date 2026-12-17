@@ -11,7 +11,7 @@ import { formatPageTitle } from '../../../shared/utils/format';
 export function WardrobePage() {
   const { items } = useWardrobe();
   const viewState = useWardrobeView();
-  const selection = useWardrobeSelection(viewState.groups.flatMap((group) => group.items));
+  const selection = useWardrobeSelection(viewState.visibleItems);
 
   return (
     <section>

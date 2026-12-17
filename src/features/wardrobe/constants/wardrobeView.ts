@@ -19,25 +19,6 @@ export const WARDROBE_SORT_ORDER_LABELS: Record<WardrobeSortOrder, string> = {
 
 export const WARDROBE_SORT_ORDERS = Object.values(WardrobeSortOrder);
 
-export enum WardrobeGrouping {
-  PieceType = 'type',
-  None = 'aucun',
-}
-
-export const WARDROBE_GROUPING_LABELS: Record<WardrobeGrouping, string> = {
-  [WardrobeGrouping.PieceType]: 'Par type',
-  [WardrobeGrouping.None]: 'Sans regroupement',
-};
-
-export const WARDROBE_GROUPINGS = Object.values(WardrobeGrouping);
-
-export const GROUPINGS_BY_STATUS: Record<OwnershipStatus, readonly WardrobeGrouping[]> = {
-  [OwnershipStatus.Owned]: WARDROBE_GROUPINGS,
-  [OwnershipStatus.Wanted]: [WardrobeGrouping.PieceType, WardrobeGrouping.None],
-};
-
-export const UNGROUPED_ID = 'toutes';
-
 export const NO_FILTERS: Pick<
   WardrobeView,
   'search' | 'pieceTypes' | 'colors' | 'season' | 'tag' | 'onlyFavorites' | 'onlyAvailable'
@@ -55,5 +36,4 @@ export const INITIAL_WARDROBE_VIEW: WardrobeView = {
   status: OwnershipStatus.Owned,
   ...NO_FILTERS,
   sortOrder: WardrobeSortOrder.Recent,
-  grouping: WardrobeGrouping.PieceType,
 };

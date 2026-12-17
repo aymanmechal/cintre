@@ -1,5 +1,9 @@
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
 }

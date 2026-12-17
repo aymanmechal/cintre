@@ -1,0 +1,31 @@
+.panel {
+  margin-bottom: var(--s-6);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.title {
+  margin-bottom: var(--s-3);
+  font-size: var(--text-lg);
+}
+
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-4);
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.detail {
+  color: var(--muted);
+  font-size: 14px;
+}

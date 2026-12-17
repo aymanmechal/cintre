@@ -17,22 +17,28 @@ export function WardrobeToolbar({ viewState, selection }: WardrobeToolbarProps) 
 
   return (
     <div className={styles.toolbar}>
-      <StatusTabs
-        selectedStatus={view.status}
-        countOfStatus={viewState.countOfStatus}
-        onSelect={viewState.changeStatus}
-      />
-      <WardrobeSearchField value={view.search} onChange={viewState.changeSearch} />
-      <WardrobeTypeChips
-        selectedTypes={view.pieceTypes}
-        onToggle={viewState.togglePieceType}
-        onClear={viewState.clearPieceTypes}
-      />
+      <div className={styles.status}>
+        <StatusTabs
+          selectedStatus={view.status}
+          countOfStatus={viewState.countOfStatus}
+          onSelect={viewState.changeStatus}
+        />
+      </div>
+      <div className={styles.search}>
+        <WardrobeSearchField value={view.search} onChange={viewState.changeSearch} />
+      </div>
       <div className={styles.actions}>
         <WardrobeMoreFilters viewState={viewState} />
         <SelectModeButton
           isSelecting={selection.isSelecting}
           onToggle={selection.toggleSelecting}
+        />
+      </div>
+      <div className={styles.chips}>
+        <WardrobeTypeChips
+          selectedTypes={view.pieceTypes}
+          onToggle={viewState.togglePieceType}
+          onClear={viewState.clearPieceTypes}
         />
       </div>
     </div>

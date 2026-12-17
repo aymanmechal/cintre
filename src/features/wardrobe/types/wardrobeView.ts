@@ -1,9 +1,8 @@
 import type { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
-import type { WardrobeGrouping, WardrobeSortOrder } from '../constants/wardrobeView';
+import type { WardrobeSortOrder } from '../constants/wardrobeView';
 import type { PieceType } from '../../../entities/piece/constants/categories';
 import type { PieceColor } from '../../../entities/piece/constants/colors';
 import type { Season } from '../../../entities/piece/constants/seasons';
-import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface WardrobeView {
   status: OwnershipStatus;
@@ -15,11 +14,4 @@ export interface WardrobeView {
   onlyFavorites: boolean;
   onlyAvailable: boolean;
   sortOrder: WardrobeSortOrder;
-  grouping: WardrobeGrouping;
-}
-
-export interface WardrobeGroup {
-  id: string;
-  title: string | null;
-  items: WardrobeItem[];
 }

@@ -42,11 +42,22 @@ describe('Garde-robe : affichage', () => {
     expect(screen.getByText('Ta garde-robe est vide')).toBeInTheDocument();
   });
 
-  it('range les pièces possédées par type, sans les envies', () => {
+  it('montre une seule grille par ajout récent, avec le type sur chaque carte, sans les envies', () => {
     renderApp('/garde-robe', { wardrobe: ITEMS });
-    expect(screen.getByRole('heading', { name: 'Chemises' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Chaussures' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tout' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Chemises' })).not.toBeInTheDocument();
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((title) => title.textContent);
+    expect(titles).toEqual(['Baskets', 'Chemise lin']);
+    expect(within(cardOf('Chemise lin')).getByText('Chemises')).toBeInTheDocument();
+    expect(within(cardOf('Baskets')).getByText('Chaussures')).toBeInTheDocument();
     expect(screen.queryByText('Montre dorée')).not.toBeInTheDocument();
+  });
+
+  it('préselectionne le type passé dans l’URL', () => {
+    renderApp('/garde-robe?type=chaussures', { wardrobe: ITEMS });
+    expect(screen.getByRole('button', { name: 'Chaussures', pressed: true })).toBeInTheDocument();
+    expect(screen.getByText('Baskets')).toBeInTheDocument();
+    expect(screen.queryByText('Chemise lin')).not.toBeInTheDocument();
   });
 
   it('affiche les compteurs des deux onglets', () => {
@@ -73,18 +84,21 @@ describe('Garde-robe : affichage', () => {
     expect(screen.queryByText('Chemise lin')).not.toBeInTheDocument();
   });
 
-  it('retire le regroupement à la demande', async () => {
+  it('ne propose plus de regroupement', () => {
+    renderApp('/garde-robe', { wardrobe: ITEMS });
+    expect(screen.queryByLabelText('Regrouper')).not.toBeInTheDocument();
+  });
+
+  it('marque les envies d’un badge « Envie »', async () => {
     const { user } = renderApp('/garde-robe', { wardrobe: ITEMS });
-    await user.selectOptions(screen.getByLabelText('Regrouper'), 'aucun');
-    expect(screen.queryByRole('heading', { name: 'Chemises' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Baskets' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Mes envies/ }));
+    expect(within(cardOf('Montre dorée')).getByText('Envie')).toBeInTheDocument();
   });
 });
 
 describe('Garde-robe : pièces oubliées', () => {
-  it('affiche la date de dernier port et le badge « À ressortir »', () => {
+  it('affiche la date de dernier port, ou le badge « À ressortir » pour une pièce oubliée', () => {
     renderApp('/garde-robe', { wardrobe: ITEMS });
-    expect(within(cardOf('Chemise lin')).getByText('Jamais portée')).toBeInTheDocument();
     expect(within(cardOf('Chemise lin')).getByText('À ressortir')).toBeInTheDocument();
     expect(within(cardOf('Baskets')).getByText('Portée il y a 2 jours')).toBeInTheDocument();
     expect(within(cardOf('Baskets')).queryByText('À ressortir')).not.toBeInTheDocument();
@@ -141,11 +155,13 @@ describe('Garde-robe : un seul mode « Sélectionner »', () => {
 });
 
 describe('Garde-robe : ouvrir une pièce', () => {
-  it('ouvre la fiche de modification en cliquant sur la carte', async () => {
+  it('ouvre la fiche de la pièce en cliquant sur la carte', async () => {
     const { user } = renderApp('/garde-robe', { wardrobe: ITEMS });
     await user.click(screen.getByRole('link', { name: 'Chemise lin' }));
-    expect(screen.getByRole('button', { name: 'Enregistrer' })).toBeInTheDocument();
-    expect(screen.getByDisplayValue('Chemise lin')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Chemise lin' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Modifier' })).toBeInTheDocument();
   });
 
   it('ne fait pas de lien pendant la sélection', async () => {

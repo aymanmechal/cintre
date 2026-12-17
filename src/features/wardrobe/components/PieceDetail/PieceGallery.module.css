@@ -1,0 +1,46 @@
+.main {
+  overflow: hidden;
+  border-radius: var(--r-win);
+  background: var(--pedestal);
+  aspect-ratio: 4 / 5;
+}
+
+.main > img,
+.main > div {
+  height: 100%;
+  padding: var(--s-6);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--r-ctl);
+  background: var(--pedestal);
+  cursor: pointer;
+}
+
+.thumb > img,
+.thumb > div {
+  padding: var(--s-1);
+}
+
+.thumb[aria-current='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+@media (min-width: 900px) {
+  .gallery {
+    position: sticky;
+    top: var(--s-6);
+  }
+}

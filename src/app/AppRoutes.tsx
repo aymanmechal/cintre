@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppFeature } from '../shared/constants/features';
 import { FeatureRoute } from './FeatureRoute';
+import { AccountStatusBadge } from '../features/auth/components/AccountStatusBadge/AccountStatusBadge';
 import { HomePage } from '../features/home/pages/HomePage';
 import { SnapshotRecovery } from '../features/sync/components/SnapshotRecovery/SnapshotRecovery';
 import { SyncStatusText } from '../features/sync/components/SyncStatusText/SyncStatusText';
@@ -61,6 +62,10 @@ const SuitcasePage = lazyPage(
 const StatsPage = lazyPage(() => import('../features/stats/pages/StatsPage'), 'StatsPage');
 const TrashPage = lazyPage(() => import('../features/trash/pages/TrashPage'), 'TrashPage');
 const WrappedPage = lazyPage(() => import('../features/wrapped/pages/WrappedPage'), 'WrappedPage');
+const PieceDetailPage = lazyPage(
+  () => import('../features/wardrobe/pages/PieceDetailPage'),
+  'PieceDetailPage',
+);
 const WardrobePage = lazyPage(
   () => import('../features/wardrobe/pages/WardrobePage'),
   'WardrobePage',
@@ -76,6 +81,7 @@ export function AppRoutes() {
           <Route path={ROUTES.catalog} element={<ShopsPage />} />
           <Route path={ROUTES.wardrobe} element={<WardrobePage />} />
           <Route path={ROUTES.addPiece} element={<AddPiecePage />} />
+          <Route path={ROUTES.piece} element={<PieceDetailPage />} />
           <Route path={ROUTES.editPiece} element={<EditPiecePage />} />
           <Route path={ROUTES.outfits} element={<OutfitsPage />} />
           <Route path={ROUTES.outfitIdeas} element={<OutfitIdeasPage />} />
@@ -128,7 +134,7 @@ export function AppRoutes() {
               />
             }
           />
-          <Route path={ROUTES.me} element={<MePage />} />
+          <Route path={ROUTES.me} element={<MePage accountStatus={<AccountStatusBadge />} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

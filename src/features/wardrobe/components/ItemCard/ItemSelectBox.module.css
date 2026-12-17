@@ -1,14 +1,19 @@
 .box {
   position: absolute;
-  top: var(--s-4);
-  right: var(--s-4);
-  padding: var(--s-2);
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  font-size: 0;
+  z-index: 1;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  padding: 6px;
+  border-radius: var(--r-ctl);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(8px);
 }
 
-.box input {
-  width: 28px;
-  height: 28px;
+.input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }

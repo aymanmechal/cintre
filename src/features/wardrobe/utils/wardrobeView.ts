@@ -1,20 +1,14 @@
-import {
-  PIECE_TYPE_LABELS,
-  PIECE_TYPES,
-  type PieceType,
-} from '../../../entities/piece/constants/categories';
+import { ALL_PIECE_TYPES, type PieceType } from '../../../entities/piece/constants/categories';
 import type { PieceColor } from '../../../entities/piece/constants/colors';
-import { Availability, type OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
 import {
-  GROUPINGS_BY_STATUS,
-  UNGROUPED_ID,
-  WARDROBE_GROUPINGS,
+  INITIAL_WARDROBE_VIEW,
   WARDROBE_SORT_ORDERS,
-  WardrobeGrouping,
   WardrobeSortOrder,
 } from '../constants/wardrobeView';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
-import type { WardrobeGroup, WardrobeView } from '../types/wardrobeView';
+import type { WardrobeView } from '../types/wardrobeView';
+import { toPieceTypeFilter } from '../../../entities/piece/utils/categories';
 import { listPieceColors, matchesSearch } from '../../../entities/piece/utils/pieceSearch';
 import { selectItemsByStatus } from '../../../entities/piece/utils/wardrobe';
 import { compareByLeastRecentlyWorn } from '../../../entities/piece/utils/wornDates';
@@ -99,55 +93,22 @@ export function countActiveFilters(view: WardrobeView): number {
   return activeFilters.filter(Boolean).length;
 }
 
-function buildGroups<Key extends string>(
-  keys: readonly Key[],
-  labels: Record<Key, string>,
-  getKey: (item: WardrobeItem) => Key,
-  items: readonly WardrobeItem[],
-): WardrobeGroup[] {
-  return keys
-    .map((key) => ({
-      id: key,
-      title: labels[key],
-      items: items.filter((item) => getKey(item) === key),
-    }))
-    .filter((group) => group.items.length > 0);
-}
-
-function groupWardrobeItems(
-  items: readonly WardrobeItem[],
-  grouping: WardrobeGrouping,
-): WardrobeGroup[] {
-  switch (grouping) {
-    case WardrobeGrouping.PieceType:
-      return buildGroups(PIECE_TYPES, PIECE_TYPE_LABELS, (item) => item.piece.pieceType, items);
-    case WardrobeGrouping.None:
-      return items.length > 0 ? [{ id: UNGROUPED_ID, title: null, items: [...items] }] : [];
-  }
-}
-
-export function resolveGrouping(
-  status: OwnershipStatus,
-  grouping: WardrobeGrouping,
-): WardrobeGrouping {
-  const allowedGroupings = GROUPINGS_BY_STATUS[status];
-  return allowedGroupings.includes(grouping) ? grouping : allowedGroupings[0];
-}
-
-export function buildWardrobeGroups(
+export function selectWardrobeItems(
   items: readonly WardrobeItem[],
   view: WardrobeView,
-): WardrobeGroup[] {
+): WardrobeItem[] {
   const itemsOfStatus = selectItemsByStatus(items, view.status);
   const matchingItems = itemsOfStatus.filter((item) => matchesView(item, view));
-  const sortedItems = sortWardrobeItems(matchingItems, view.sortOrder);
-  return groupWardrobeItems(sortedItems, resolveGrouping(view.status, view.grouping));
+  return sortWardrobeItems(matchingItems, view.sortOrder);
 }
 
 export function toWardrobeSortOrder(value: string): WardrobeSortOrder {
   return WARDROBE_SORT_ORDERS.find((sortOrder) => sortOrder === value) ?? WardrobeSortOrder.Recent;
 }
 
-export function toWardrobeGrouping(value: string): WardrobeGrouping {
-  return WARDROBE_GROUPINGS.find((grouping) => grouping === value) ?? WardrobeGrouping.None;
+export function initialWardrobeView(typeParam: string | null): WardrobeView {
+  const pieceType = toPieceTypeFilter(typeParam ?? '');
+  return pieceType === ALL_PIECE_TYPES
+    ? INITIAL_WARDROBE_VIEW
+    : { ...INITIAL_WARDROBE_VIEW, pieceTypes: [pieceType] };
 }
