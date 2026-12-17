@@ -24,8 +24,24 @@ Lu dans le build (taille avant minification, par paquet) :
 
 - `react-dom` : environ 60 %. Incompressible.
 - `react-router` : environ 10 %.
-- `@phosphor-icons/react` : environ 9 %, 46 icônes. Chaque icône contient ses 6 graisses ; l'app en utilise 4 (normale, `bold`, `fill`, `duotone`). Les imports sont déjà nommés, donc seules les icônes utilisées sont gardées.
+- `@phosphor-icons/react` : 46 icônes dans le JS principal. Chaque icône contient 6 graisses ; l'app en utilise 4 (normale, `bold`, `fill`, `duotone`). Depuis le 18/12/2026, `thin` et `light` sont retirées au build (voir plus bas). Les imports sont déjà nommés, donc seules les icônes utilisées sont gardées.
 - Le code de l'app : synchro, météo, accueil, compte, entités. Les autres pages sont déjà chargées à la demande (lot 4).
+
+## Icônes : graisses retirées (18/12/2026)
+
+Le plugin `phosphorWeights` de `vite.config.ts` retire les graisses `thin` et `light` de chaque icône Phosphor au build. Aucune n'est utilisée dans l'app. Si une icône était demandée dans une graisse retirée, elle ne s'afficherait pas : il faut alors retirer cette graisse de `UNUSED_ICON_WEIGHTS`. Si une mise à jour de Phosphor change le format de ses fichiers, le build s'arrête avec un message.
+
+Mesure (build de production, variables Supabase factices) :
+
+| Fichier                                            | Avant (`79e7d1c`)   | Après               |
+| -------------------------------------------------- | ------------------- | ------------------- |
+| JS principal (`index-*.js`)                        | 392,5 kB (122,0 kB) | 372,7 kB (116,0 kB) |
+| Tout le JS de l'app, sans supabase-js ni détourage | 738,3 kB            | 670,8 kB            |
+| Idem, gzip (mesuré à part, niveau 9)               | 244,8 kB            | 223,2 kB            |
+
+Rendu vérifié : 15 captures (accueil, garde-robe, tenues, Moi, calendrier ; téléphone clair, ordinateur clair, téléphone sombre) identiques octet pour octet avant et après.
+
+On ne retire pas plus : les icônes passent de composant en composant (menus, listes, états vides), donc on ne peut pas savoir sans risque quelles graisses chaque icône utilise.
 
 ## Déjà à la demande
 

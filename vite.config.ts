@@ -30,9 +30,33 @@ function serviceWorker(): Plugin {
   };
 }
 
+// Phosphor met 6 graisses dans chaque icône. L'app n'utilise jamais thin ni light :
+// on les retire du build. Une icône demandée dans une graisse retirée ne s'afficherait pas.
+const UNUSED_ICON_WEIGHTS = ['thin', 'light'];
+const PHOSPHOR_ICON_DEFS = /[\\/]@phosphor-icons[\\/]react[\\/]dist[\\/]defs[\\/][^\\/]+\.es\.js$/;
+
+function phosphorWeights(): Plugin {
+  return {
+    name: 'cintre-phosphor-weights',
+    apply: 'build',
+    transform(code, id) {
+      if (!PHOSPHOR_ICON_DEFS.test(id)) return null;
+      let result = code;
+      for (const weight of UNUSED_ICON_WEIGHTS) {
+        const start = result.indexOf(`  [\n    "${weight}",`);
+        const end = result.indexOf('\n  ]', start);
+        if (start === -1 || end === -1) this.error(`Graisse ${weight} introuvable : ${id}`);
+        const after = end + '\n  ]'.length;
+        result = result.slice(0, start) + result.slice(result[after] === ',' ? after + 2 : after);
+      }
+      return { code: result, map: null };
+    },
+  };
+}
+
 export default defineConfig({
   base: process.env.VITE_BASE_PATH ?? '/',
-  plugins: [react(), serviceWorker()],
+  plugins: [react(), phosphorWeights(), serviceWorker()],
   test: {
     environment: 'jsdom',
     env: { VITE_SHOW_ALL_FEATURES: 'true' },
