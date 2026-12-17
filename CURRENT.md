@@ -19,15 +19,35 @@ Commité en local, **pas poussé**.
 
 ## Lot 1 : ce qui reste
 
-1. **Vérifier avant de pousser.** Après la dernière retouche, seuls le lint, les types et les tests de `sync`, `auth` et `shared/utils` ont tourné (67 tests verts). Relancer la suite complète et `npm run build`, puis pousser. Pousser `main` déploie en production sur Vercel (`cintre-app.vercel.app`).
-2. **Chercher les tenues perdues en base.** La source `Cintre` (Postgres, lecture seule, projet Supabase `pdurljcnffavtqvgtqdj`, connexion Session pooler) est connectée et `database_describe_schema` fonctionne. En revanche `database_execute_query` ne renvoie aucun résultat : « query succeeded but activity logging failed: unable to save database activity » (défaut de l'app, vu deux fois de suite). Les tenues n'ont donc pas encore été comptées. Dès que les requêtes rendent leurs lignes, lire `public.user_data` (une ligne par compte, colonne `content` en JSON) et regarder si `content.outfits` contient encore des tenues. Solution de repli : Ayman lance la requête dans l'éditeur SQL de Supabase.
-3. **Historique côté cloud.** Garder les versions précédentes de `user_data` avant chaque écrasement (table d'historique + déclencheur). Dépend aussi de la source.
+1. **Vérifier puis pousser, en priorité.** Après la dernière retouche, seuls le lint, les types et les tests de `sync`, `auth` et `shared/utils` ont tourné (67 tests verts). Relancer la suite complète et `npm run build`, puis pousser. Pousser `main` déploie en production sur Vercel (`cintre-app.vercel.app`). Tant que ce n'est pas en ligne, ouvrir l'app sur un appareil y efface la garde-robe locale (voir plus bas).
+2. **Reconstruire la garde-robe d'Ayman.** La recherche en base est faite, résultat dans la section suivante. Reste à retrouver les pièces : appareil qui les aurait encore en local, sinon reconstruction à partir des 28 photos en ligne.
+3. **Historique côté cloud.** Garder les versions précédentes de `user_data` avant chaque écrasement (table d'historique + déclencheur). Demande une écriture en base, donc l'accord d'Ayman.
 
-## Tenues perdues : ce qu'on sait
+## Accès à la base
+
+- Projet Supabase `pdurljcnffavtqvgtqdj`. La source `Cintre` de l'app (Postgres, lecture seule, Session pooler) se connecte et `database_describe_schema` fonctionne, mais `database_execute_query` ne rend aucune ligne : « query succeeded but activity logging failed ». Défaut de l'app, pas de la base.
+- Contournement autorisé par Ayman : la chaîne de connexion est dans `C:\Users\ayman\cintre-db.txt`, hors du dépôt. Ne jamais l'afficher ni la copier. S'y connecter en Python avec `pg8000` (installé dans `%TEMP%\cintre-pg`, à réinstaller si le dossier a disparu), TLS vérifié avec le certificat d'autorité Supabase (`prod-ca-2021.crt`), et commencer par `SET default_transaction_read_only = on`. Si Ayman a supprimé le fichier, lui redemander.
+
+## Données d'Ayman : ce que dit la base
+
+Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Ayman ») :
+
+- **Les tenues ne sont pas perdues : 9 tenues en ligne**, de 4 pièces chacune, qui citent 17 pièces différentes. 9 jours de calendrier, du 26 octobre au 13 novembre 2026.
+- **C'est la garde-robe qui est vide : 0 pièce**, 0 en corbeille, 0 en archives. Les tenues pointent donc vers des pièces qui n'existent plus, ce qui les rend vides à l'écran.
+- **28 photos** du compte sont toujours dans le bucket `photos` (du 25 octobre au 4 novembre).
+- La ligne a été réécrite le 17 décembre 2026 à 17 h 15 UTC, sans doute par une simple ouverture de l'app. La date où la garde-robe s'est vidée est inconnue : il n'y a aucun historique.
+- La cause n'est pas établie. À vérifier dans le code : `parseWardrobe` (`wardrobe/utils/wardrobeStorage.ts`) écarte sans bruit toute pièce qui ne passe pas sa validation, puis la liste réduite est réenregistrée et envoyée en ligne.
+
+Conséquences :
+
+- La version en production remplace le local par le contenu en ligne dès que celui-ci contient une tenue. Tout appareil qui a encore les pièces les perd à l'ouverture. Avec le lot 1 en ligne, elles seraient mises de côté.
+- Piste de reconstruction : les identifiants de pièce sont des `-Date.now()` et les photos ont une date de création, donc on peut tenter d'apparier pièces et photos par horodatage, puis redemander nom, type et couleur à la fonction `recognize`. Non testé.
+- Supabase : vérifier si le projet a des sauvegardes (Database > Backups). Non vérifié.
+
+## Ce qu'on savait avant
 
 - Ayman utilisait `cintre-app.vercel.app`, avec le même compte sur plusieurs appareils.
-- La cause exacte n'est pas établie. Trois défauts lus dans le code peuvent l'expliquer : le cloud stocke un seul bloc JSON sans historique et remplace tout le local dès qu'il contient une pièce ; une session perdue vidait l'appareil ; supprimer une tenue est définitif.
-- Une fois le lot 1 en production, ouvrir l'app sur un appareil pas rouvert depuis peut faire remonter les tenues dans « Données mises de côté ».
+- Trois défauts lus dans le code : le cloud stocke un seul bloc JSON sans historique et remplace tout le local dès qu'il contient une pièce ou une tenue ; une session perdue vidait l'appareil (corrigé en local) ; supprimer une tenue est définitif.
 
 ## Pièges de cette machine (Windows)
 
