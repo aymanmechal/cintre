@@ -1,4 +1,10 @@
+import { PlusIcon } from '@phosphor-icons/react';
 import { MAX_EXTRA_PHOTOS } from '../../../../entities/piece/constants/photos';
+import {
+  ButtonSize,
+  ButtonVariant,
+  buttonClassName,
+} from '../../../../shared/ui/Button/buttonStyle';
 import { FieldError } from '../../../../shared/ui/Form/FieldError';
 import { PhotoPickerStatus, usePhotoPicker } from '../../hooks/usePhotoPicker';
 import type { ChangePieceFormField, PieceFormValues } from '../../types/pieceForm';
@@ -48,8 +54,12 @@ export function ExtraPhotosField({ values, onChange }: ExtraPhotosFieldProps) {
         ))}
       </ul>
       {canAddExtraPhoto(extraPhotoIds) && (
-        <label className={styles.addButton} data-disabled={isProcessing}>
-          {isProcessing ? 'Préparation…' : '＋ Ajouter une photo'}
+        <label
+          className={buttonClassName(ButtonVariant.Soft, ButtonSize.Small, styles.addButton)}
+          data-disabled={isProcessing}
+        >
+          <PlusIcon aria-hidden="true" />
+          {isProcessing ? 'Préparation…' : 'Ajouter une photo'}
           <input
             className={styles.input}
             type="file"

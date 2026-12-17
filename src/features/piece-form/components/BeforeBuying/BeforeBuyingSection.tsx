@@ -1,3 +1,4 @@
+import { EyeIcon, SparkleIcon } from '@phosphor-icons/react';
 import { formatOutfitCount } from '../../../../entities/outfit/utils/outfits';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { useBeforeBuying } from '../../hooks/useBeforeBuying';
@@ -22,11 +23,19 @@ export function BeforeBuyingSection({ item }: BeforeBuyingSectionProps) {
 
   return (
     <section className={styles.section} aria-labelledby="before-buying-title">
-      <h2 id="before-buying-title" className={styles.title}>
-        🛍️ Avant d’acheter
-      </h2>
-      <p>✨ {describeOutfits(outfitCount)}</p>
-      <p className={styles.message}>👀 {describeSimilar(similarTitles)}</p>
+      <h3 id="before-buying-title" className={styles.title}>
+        Avant d’acheter
+      </h3>
+      <ul className={styles.facts}>
+        <li className={styles.fact}>
+          <SparkleIcon className={styles.icon} aria-hidden="true" />
+          {describeOutfits(outfitCount)}
+        </li>
+        <li className={styles.fact}>
+          <EyeIcon className={styles.icon} aria-hidden="true" />
+          {describeSimilar(similarTitles)}
+        </li>
+      </ul>
     </section>
   );
 }

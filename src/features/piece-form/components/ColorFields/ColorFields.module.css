@@ -1,10 +1,9 @@
 .fields {
-  display: flex;
-  flex-direction: column;
-  grid-column: 1 / -1;
-  gap: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
 }
 
 .action {
-  align-self: flex-start;
+  justify-self: start;
+  margin-left: -12px;
 }

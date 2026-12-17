@@ -11,9 +11,9 @@ export enum PhotoToolStatus {
 
 export const PHOTO_TOOL_MESSAGES: Record<PhotoToolStatus, string> = {
   [PhotoToolStatus.Idle]: '',
-  [PhotoToolStatus.CuttingOut]: '✂️ Détourage en cours… (plus long la première fois)',
-  [PhotoToolStatus.Recognizing]: '🔎 Je regarde ta photo…',
-  [PhotoToolStatus.Recognized]: '✨ Champs remplis d’après la photo, vérifie-les.',
+  [PhotoToolStatus.CuttingOut]: 'Détourage en cours… (plus long la première fois)',
+  [PhotoToolStatus.Recognizing]: 'Je regarde ta photo…',
+  [PhotoToolStatus.Recognized]: 'Champs remplis d’après la photo, vérifie-les.',
   [PhotoToolStatus.CutoutFailed]: 'Détourage impossible sur cette photo.',
   [PhotoToolStatus.RecognitionFailed]:
     'Je n’ai pas reconnu la pièce. Remplis les champs à la main.',

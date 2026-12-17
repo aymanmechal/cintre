@@ -21,9 +21,9 @@ export function PieceWearCostSection({ piece }: PieceWearCostSectionProps) {
 
   return (
     <section className={styles.section} aria-labelledby="piece-wear-cost-title">
-      <h2 id="piece-wear-cost-title" className={styles.title}>
+      <h3 id="piece-wear-cost-title" className={styles.title}>
         Coût par port
-      </h2>
+      </h3>
       <p className={styles.message}>
         {formatWearCount(wearCount)} · {describeCost(piece, wearCount)}
       </p>

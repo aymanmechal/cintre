@@ -6,6 +6,8 @@ import {
 } from '../../../../entities/piece/constants/colors';
 import styles from './ColorPicker.module.css';
 
+const NO_COLOR_LABEL = 'aucune';
+
 interface ColorPickerProps {
   label: string;
   value: PieceColor | null;
@@ -27,6 +29,8 @@ export function ColorPicker({ label, value, disabledColor = null, onChange }: Co
             key={color}
             type="button"
             className={styles.option}
+            aria-label={PIECE_COLOR_LABELS[color]}
+            title={PIECE_COLOR_LABELS[color]}
             aria-pressed={value === color}
             disabled={disabledColor === color}
             onClick={() => toggleColor(color)}
@@ -36,10 +40,12 @@ export function ColorPicker({ label, value, disabledColor = null, onChange }: Co
               style={{ background: PIECE_COLOR_SWATCHES[color] }}
               aria-hidden="true"
             />
-            <span className={styles.name}>{PIECE_COLOR_LABELS[color]}</span>
           </button>
         ))}
       </div>
+      <p className={styles.chosen}>
+        Choisie : {value ? PIECE_COLOR_LABELS[value] : NO_COLOR_LABEL}
+      </p>
     </div>
   );
 }

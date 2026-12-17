@@ -1,18 +1,15 @@
 .section {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-2);
-  margin-top: var(--s-6);
-  padding: var(--s-5) var(--s-6);
-  border: 2px dashed var(--danger);
-  border-radius: var(--r-card);
+  display: grid;
+  justify-items: start;
+  gap: 2px;
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
 .message {
+  margin-bottom: var(--s-3);
   color: var(--muted);
+  font-size: 14px;
 }

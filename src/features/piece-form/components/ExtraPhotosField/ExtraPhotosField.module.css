@@ -1,13 +1,10 @@
 .field {
-  display: flex;
-  flex-direction: column;
-  grid-column: 1 / -1;
+  display: grid;
   gap: var(--s-2);
 }
 
 .label {
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -28,9 +25,8 @@
   position: relative;
   width: 96px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  background: var(--bg);
+  border-radius: var(--r-ctl);
+  background: var(--pedestal);
 }
 
 .thumbnailActions {
@@ -45,33 +41,32 @@
   place-items: center;
   width: 32px;
   height: 32px;
+  padding: 0;
   border: none;
   border-radius: var(--r-pill);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(8px);
   color: var(--ink);
-  font-weight: 800;
+  font-size: 16px;
   cursor: pointer;
+  transition: background var(--dur-fast);
+}
+
+.thumbnailButton:hover {
+  background: var(--surface);
 }
 
 .thumbnailButton:focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .addButton {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  padding: var(--s-2) var(--s-5);
-  border: 2px dashed var(--line);
-  border-radius: var(--r-pill);
-  font-family: var(--font-display);
-  font-weight: 700;
-  cursor: pointer;
+  justify-self: start;
 }
 
 .addButton:focus-within {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

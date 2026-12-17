@@ -8,9 +8,9 @@ export enum PhotoCropStatus {
 
 export const PHOTO_CROP_MESSAGES: Record<PhotoCropStatus, string> = {
   [PhotoCropStatus.Closed]: '',
-  [PhotoCropStatus.Loading]: '🖼️ Je récupère la photo…',
+  [PhotoCropStatus.Loading]: 'Je récupère la photo…',
   [PhotoCropStatus.Editing]: 'Glisse les curseurs pour garder seulement ce que tu veux.',
-  [PhotoCropStatus.Saving]: '✂️ Découpe en cours…',
+  [PhotoCropStatus.Saving]: 'Découpe en cours…',
   [PhotoCropStatus.Failed]:
     'Impossible de récupérer cette photo (le site la bloque ?). Enregistre-la sur ton téléphone puis ajoute-la en photo.',
 };

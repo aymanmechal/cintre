@@ -1,7 +1,6 @@
 import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { countOutfitsWithWanted, findSimilarOwned } from '../utils/beforeBuying';
-import { formatPieceName } from '../../../shared/utils/format';
 
 export interface BeforeBuying {
   similarTitles: string[];
@@ -11,7 +10,7 @@ export interface BeforeBuying {
 export function useBeforeBuying(wanted: WardrobeItem): BeforeBuying {
   const { items } = useWardrobe();
   return {
-    similarTitles: findSimilarOwned(items, wanted).map((item) => formatPieceName(item.piece.title)),
+    similarTitles: findSimilarOwned(items, wanted).map((item) => item.piece.title),
     outfitCount: countOutfitsWithWanted(items, wanted),
   };
 }

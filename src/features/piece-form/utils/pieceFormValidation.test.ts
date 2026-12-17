@@ -41,6 +41,11 @@ describe('validatePieceForm', () => {
       VALIDATION_MESSAGES.invalidImageUrl,
     );
   });
+
+  it('accepte une image intégrée, comme celles de la démo', () => {
+    const imageUrl = 'data:image/svg+xml,%3Csvg%3E%3C/svg%3E';
+    expect(validatePieceForm(makeFormValues({ imageUrl })).imageUrl).toBeUndefined();
+  });
 });
 
 describe('validatePieceForm : lien de l’article', () => {

@@ -1,46 +1,48 @@
 .field {
-  display: flex;
-  flex-direction: column;
-  grid-column: 1 / -1;
-  gap: var(--s-2);
+  display: grid;
+  gap: 6px;
 }
 
 .label {
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 .choices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-2);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
 }
 
 .choice {
-  min-height: 3.5rem;
-  padding: var(--s-2) var(--s-4);
-  border: 2px solid var(--line);
-  border-radius: var(--r-card);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 800;
+  flex: 1;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast);
 }
 
 .choice:hover {
-  border-color: var(--ink);
-}
-
-.choice[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
   color: var(--ink);
 }
 
+.choice[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
 .choice:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }

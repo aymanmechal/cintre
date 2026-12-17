@@ -1,6 +1,7 @@
 import { SubmitStatus } from '../../constants/pieceForm';
 import type { PieceFormState } from '../../hooks/usePieceForm';
 import type { PieceFormLabels } from '../../types/pieceForm';
+import { PhotoField } from '../PhotoField/PhotoField';
 import { PieceDetailsFields } from './PieceDetailsFields';
 import { PieceFormSubmitButton } from './PieceFormSubmitButton';
 import { PieceIdentityFields } from './PieceIdentityFields';
@@ -17,18 +18,23 @@ export function PieceForm({ form, labels }: PieceFormProps) {
 
   return (
     <form className={styles.form} noValidate onSubmit={submit}>
-      <div className={styles.fields}>
-        <PieceIdentityFields
-          values={values}
-          errors={errors}
-          onChange={changeField}
+      <div className={styles.top}>
+        <PhotoField
+          photoId={values.photoId}
+          imageUrl={values.imageUrl}
+          imageUrlError={errors.imageUrl}
+          onChange={(photoId) => changeField('photoId', photoId)}
+          onImageUrlChange={(value) => changeField('imageUrl', value)}
           onRecognized={applyRecognition}
         />
-        <PieceStorageFields values={values} onChange={changeField} />
+        <div className={styles.fields}>
+          <PieceIdentityFields values={values} errors={errors} onChange={changeField} />
+          <PieceStorageFields values={values} onChange={changeField} />
+        </div>
       </div>
       <PieceDetailsFields values={values} errors={errors} onChange={changeField} />
-      <p className={styles.requiredHint}>* champ obligatoire</p>
       <div className={styles.footer}>
+        <p className={styles.requiredHint}>* champ obligatoire</p>
         <PieceFormSubmitButton
           isSubmitting={submitStatus === SubmitStatus.Submitting}
           labels={labels}

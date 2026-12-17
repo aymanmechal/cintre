@@ -20,7 +20,7 @@ interface PieceDetailsFieldsProps {
 
 export function PieceDetailsFields({ values, errors, onChange }: PieceDetailsFieldsProps) {
   return (
-    <Disclosure summary="Plus de détails (facultatif)" className={styles.details}>
+    <Disclosure summary="Plus de détails (facultatif)">
       <div className={styles.fields}>
         {SHOW_AVAILABILITY && values.status === OwnershipStatus.Owned && (
           <SelectField
@@ -32,7 +32,9 @@ export function PieceDetailsFields({ values, errors, onChange }: PieceDetailsFie
             onChange={(value) => onChange('availability', toAvailability(value))}
           />
         )}
-        <ExtraPhotosField values={values} onChange={onChange} />
+        <div className={styles.wide}>
+          <ExtraPhotosField values={values} onChange={onChange} />
+        </div>
         <SelectField
           id="piece-season"
           label="Saison"

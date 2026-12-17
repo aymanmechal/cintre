@@ -5,7 +5,6 @@ import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { toPieceFormValues } from '../../utils/pieceFormValues';
 import { Disclosure } from '../../../../shared/ui/Disclosure/Disclosure';
 import { PageHeader } from '../../../../shared/ui/PageHeader/PageHeader';
-import { formatPieceName } from '../../../../shared/utils/format';
 import { BeforeBuyingSection } from '../BeforeBuying/BeforeBuyingSection';
 import { ArchivePieceSection } from '../ArchivePiece/ArchivePieceSection';
 import { DeletePieceSection } from '../DeletePiece/DeletePieceSection';
@@ -23,7 +22,7 @@ export function EditPieceContent({ item }: EditPieceContentProps) {
 
   return (
     <>
-      <PageHeader title="Modifier la pièce" subtitle={formatPieceName(item.piece.title)} />
+      <PageHeader title="Modifier la pièce" subtitle={item.piece.title} />
       <PieceFormWorkspace
         initialValues={toPieceFormValues(item)}
         labels={EDIT_PIECE_FORM_LABELS}
@@ -34,13 +33,17 @@ export function EditPieceContent({ item }: EditPieceContentProps) {
         <h2 id="piece-infos-title" className={styles.infosTitle}>
           Infos
         </h2>
-        {item.status === OwnershipStatus.Owned && <PieceWearCostSection piece={item.piece} />}
-        {item.status === OwnershipStatus.Wanted && <BeforeBuyingSection item={item} />}
-        <PieceOutfitsSection item={item} />
+        <div className={styles.infosGrid}>
+          {item.status === OwnershipStatus.Owned && <PieceWearCostSection piece={item.piece} />}
+          {item.status === OwnershipStatus.Wanted && <BeforeBuyingSection item={item} />}
+          <PieceOutfitsSection item={item} />
+        </div>
       </section>
       <Disclosure summary="Plus d’actions" className={styles.moreActions}>
-        {item.status === OwnershipStatus.Owned && <ArchivePieceSection piece={item.piece} />}
-        <DeletePieceSection piece={item.piece} />
+        <div className={styles.dangerZone}>
+          {item.status === OwnershipStatus.Owned && <ArchivePieceSection piece={item.piece} />}
+          <DeletePieceSection piece={item.piece} />
+        </div>
       </Disclosure>
     </>
   );

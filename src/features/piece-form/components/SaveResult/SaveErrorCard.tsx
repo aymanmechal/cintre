@@ -1,3 +1,4 @@
+import { WarningCircleIcon } from '@phosphor-icons/react';
 import { useRevealOnMount } from '../../../../shared/hooks/useRevealOnMount';
 import styles from './SaveErrorCard.module.css';
 
@@ -10,6 +11,7 @@ export function SaveErrorCard({ message }: SaveErrorCardProps) {
 
   return (
     <p ref={cardRef} className={styles.card} role="alert">
+      <WarningCircleIcon className={styles.icon} weight="fill" aria-hidden="true" />
       {message}
     </p>
   );

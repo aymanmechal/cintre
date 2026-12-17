@@ -1,3 +1,4 @@
+import { StarIcon, XIcon } from '@phosphor-icons/react';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './ExtraPhotosField.module.css';
 
@@ -14,6 +15,9 @@ export function ExtraPhotoThumbnail({
   onMakeMain,
   onRemove,
 }: ExtraPhotoThumbnailProps) {
+  const makeMainLabel = `Mettre la photo ${position} en principale`;
+  const removeLabel = `Retirer la photo ${position}`;
+
   return (
     <li className={styles.thumbnail}>
       <PieceImage imageUrl="" photoId={photoId} />
@@ -21,18 +25,20 @@ export function ExtraPhotoThumbnail({
         <button
           type="button"
           className={styles.thumbnailButton}
-          aria-label={`Mettre la photo ${position} en principale`}
+          aria-label={makeMainLabel}
+          title={makeMainLabel}
           onClick={onMakeMain}
         >
-          ★
+          <StarIcon aria-hidden="true" />
         </button>
         <button
           type="button"
           className={styles.thumbnailButton}
-          aria-label={`Retirer la photo ${position}`}
+          aria-label={removeLabel}
+          title={removeLabel}
           onClick={onRemove}
         >
-          ✕
+          <XIcon aria-hidden="true" />
         </button>
       </div>
     </li>

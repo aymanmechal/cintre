@@ -1,18 +1,18 @@
+import { TrashIcon } from '@phosphor-icons/react';
 import { SubmitStatus } from '../../constants/pieceForm';
 import { useDeletePiece } from '../../hooks/useDeletePiece';
 import type { Piece } from '../../../../entities/piece/types/piece';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize, ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../../shared/ui/ConfirmDialog/ConfirmDialog';
 import { formatOutfitCount } from '../../../../entities/outfit/utils/outfits';
 import { TRASH_RETENTION_DAYS } from '../../../../entities/piece/constants/wardrobe';
-import { formatPieceName } from '../../../../shared/utils/format';
 import styles from './DeletePieceSection.module.css';
 
 const DELETE_ERROR_MESSAGE = 'Impossible de supprimer la pièce. Réessaie dans un instant.';
 
 function buildDeleteMessage(piece: Piece, outfitCount: number): string {
-  const message = `« ${formatPieceName(piece.title)} » ira dans la corbeille. Tu pourras la restaurer pendant ${TRASH_RETENTION_DAYS} jours.`;
+  const message = `« ${piece.title} » ira dans la corbeille. Tu pourras la restaurer pendant ${TRASH_RETENTION_DAYS} jours.`;
   if (outfitCount === 0) return message;
   return `${message} Attention : elle est dans ${formatOutfitCount(outfitCount)}.`;
 }
@@ -28,11 +28,14 @@ export function DeletePieceSection({ piece }: DeletePieceSectionProps) {
 
   return (
     <section className={styles.section} aria-labelledby="delete-piece-title">
-      <h2 id="delete-piece-title" className={styles.title}>
+      <h3 id="delete-piece-title" className={styles.title}>
         Supprimer la pièce
-      </h2>
-      <p className={styles.message}>Elle ira dans la corbeille, où tu pourras la restaurer.</p>
-      <Button variant={ButtonVariant.Danger} onClick={openDialog}>
+      </h3>
+      <p className={styles.message}>
+        Elle ira dans la corbeille, où tu pourras la restaurer pendant {TRASH_RETENTION_DAYS} jours.
+      </p>
+      <Button variant={ButtonVariant.Danger} size={ButtonSize.Small} onClick={openDialog}>
+        <TrashIcon aria-hidden="true" />
         Supprimer
       </Button>
       <ConfirmDialog

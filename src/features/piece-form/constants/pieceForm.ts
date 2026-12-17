@@ -1,3 +1,4 @@
+import { CheckIcon, PlusIcon } from '@phosphor-icons/react';
 import { DEFAULT_PIECE_TYPE } from '../../../entities/piece/constants/categories';
 import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { PieceFormLabels, PieceFormValues } from '../types/pieceForm';
@@ -43,6 +44,7 @@ export const VALIDATION_MESSAGES = {
 
 export const ADD_PIECE_FORM_LABELS: PieceFormLabels = {
   submit: 'Ajouter la pièce',
+  submitIcon: PlusIcon,
   submitting: 'Ajout en cours…',
   success: 'Pièce ajoutée',
   error: 'Impossible d’ajouter la pièce. Vérifie ta connexion puis réessaie.',
@@ -50,14 +52,15 @@ export const ADD_PIECE_FORM_LABELS: PieceFormLabels = {
 
 export const EDIT_PIECE_FORM_LABELS: PieceFormLabels = {
   submit: 'Enregistrer',
+  submitIcon: CheckIcon,
   submitting: 'Enregistrement…',
   success: 'Modifications enregistrées',
   error: 'Impossible d’enregistrer. Vérifie ta connexion puis réessaie.',
 };
 
 export const OWNERSHIP_STATUS_CHOICE_LABELS: Record<OwnershipStatus, string> = {
-  [OwnershipStatus.Owned]: "Je l'ai",
-  [OwnershipStatus.Wanted]: "J'en ai envie",
+  [OwnershipStatus.Owned]: 'Je l’ai',
+  [OwnershipStatus.Wanted]: 'J’en ai envie',
 };
 
 export const PREVIEW_TITLE_PLACEHOLDER = 'Nom de ta pièce';

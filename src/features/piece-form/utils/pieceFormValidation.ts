@@ -32,16 +32,26 @@ export function isWebUrl(value: string): boolean {
   }
 }
 
-function validateOptionalUrl(url: string, message: string): string | undefined {
+const IMAGE_DATA_URL_PREFIX = 'data:image/';
+
+export function isImageUrl(value: string): boolean {
+  return isWebUrl(value) || value.startsWith(IMAGE_DATA_URL_PREFIX);
+}
+
+function validateOptionalUrl(
+  url: string,
+  message: string,
+  isValid: (value: string) => boolean = isWebUrl,
+): string | undefined {
   if (url.trim() === '') return undefined;
-  return isWebUrl(url.trim()) ? undefined : message;
+  return isValid(url.trim()) ? undefined : message;
 }
 
 export function validatePieceForm(values: PieceFormValues): PieceFormErrors {
   return {
     title: validateTitle(values.title),
     price: validatePrice(values.price),
-    imageUrl: validateOptionalUrl(values.imageUrl, VALIDATION_MESSAGES.invalidImageUrl),
+    imageUrl: validateOptionalUrl(values.imageUrl, VALIDATION_MESSAGES.invalidImageUrl, isImageUrl),
     productUrl: validateOptionalUrl(values.productUrl, VALIDATION_MESSAGES.invalidProductUrl),
   };
 }

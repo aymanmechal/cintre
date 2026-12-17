@@ -1,21 +1,58 @@
 .field {
-  display: flex;
-  flex-direction: column;
-  grid-column: 1 / -1;
-  gap: var(--s-1);
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  min-width: 0;
 }
 
 .label {
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
-.actions {
+.pedestal {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--pedestal);
+}
+
+.emptyPick {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--s-2);
+  aspect-ratio: 1;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--pedestal);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+
+.emptyPick:hover {
+  background: color-mix(in srgb, var(--pedestal) 92%, var(--ink));
+}
+
+.emptyIcon {
+  font-size: 40px;
+  color: var(--accent-ink);
+}
+
+.emptyPick:focus-within,
+.pickButton:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.emptyPick[data-disabled='true'],
+.pickButton[data-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .tools {
@@ -23,28 +60,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-2);
-}
-
-.pickButton {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--s-2) var(--s-5);
-  border-radius: var(--r-pill);
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.pickButton:focus-within {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.pickButton[data-disabled='true'] {
-  opacity: 0.6;
-  cursor: progress;
 }
 
 .input {

@@ -12,9 +12,11 @@ interface StatusToggleProps {
 
 export function StatusToggle({ value, onChange }: StatusToggleProps) {
   return (
-    <div className={styles.field} role="group" aria-label="Statut">
-      <span className={styles.label}>Statut</span>
-      <div className={styles.choices}>
+    <div className={styles.field}>
+      <span className={styles.label} id="piece-status-label">
+        Statut
+      </span>
+      <div className={styles.choices} role="group" aria-labelledby="piece-status-label">
         {OWNERSHIP_STATUSES.map((status) => (
           <button
             key={status}

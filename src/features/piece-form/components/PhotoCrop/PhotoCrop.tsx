@@ -1,7 +1,8 @@
+import { CropIcon } from '@phosphor-icons/react';
 import { CROP_MAX_MARGIN } from '../../../../shared/photos/constants/crop';
 import { toClipPath } from '../../../../shared/photos/utils/cropBox';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize, ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { CROP_SIDES, PHOTO_CROP_MESSAGES, PhotoCropStatus } from '../../constants/photoCrop';
 import { usePhotoCrop } from '../../hooks/usePhotoCrop';
 import styles from './PhotoCrop.module.css';
@@ -18,15 +19,18 @@ export function PhotoCrop({ photoId, imageUrl, onCropped }: PhotoCropProps) {
 
   if (!crop.isOpen) {
     return (
-      <Button variant={ButtonVariant.Quiet} onClick={crop.open}>
-        ✂️ Rogner la photo
+      <Button variant={ButtonVariant.Soft} size={ButtonSize.Small} onClick={crop.open}>
+        <CropIcon aria-hidden="true" />
+        Rogner la photo
       </Button>
     );
   }
 
   return (
     <div className={styles.crop}>
-      <p role="status">{PHOTO_CROP_MESSAGES[crop.status]}</p>
+      <p className={styles.message} role="status">
+        {PHOTO_CROP_MESSAGES[crop.status]}
+      </p>
       {crop.source && (
         <img
           className={styles.preview}
@@ -53,11 +57,11 @@ export function PhotoCrop({ photoId, imageUrl, onCropped }: PhotoCropProps) {
       )}
       <div className={styles.actions}>
         {isEditing && (
-          <Button variant={ButtonVariant.Primary} onClick={crop.apply}>
+          <Button size={ButtonSize.Small} onClick={crop.apply}>
             Rogner
           </Button>
         )}
-        <Button variant={ButtonVariant.Quiet} onClick={crop.close}>
+        <Button variant={ButtonVariant.Quiet} size={ButtonSize.Small} onClick={crop.close}>
           Annuler
         </Button>
       </div>

@@ -1,7 +1,10 @@
 const FAVICON_SERVICE = 'https://www.google.com/s2/favicons';
 const FAVICON_SIZE = 128;
 
+export function toShopDomain(shopUrl: string): string {
+  return new URL(shopUrl).hostname.replace(/^(www2?|shop|fr)\./, '');
+}
+
 export function buildShopLogoUrl(shopUrl: string): string {
-  const domain = new URL(shopUrl).hostname.replace(/^(www2?|shop|fr)\./, '');
-  return `${FAVICON_SERVICE}?domain=${domain}&sz=${FAVICON_SIZE}`;
+  return `${FAVICON_SERVICE}?domain=${toShopDomain(shopUrl)}&sz=${FAVICON_SIZE}`;
 }

@@ -226,12 +226,13 @@ describe('Fiche pièce : couleur principale', () => {
     expect(detailsOf(primaryColors())).toBeNull();
   });
 
-  it('affiche le nom de chaque couleur en texte visible', () => {
-    renderApp('/ajouter');
-    expect(within(primaryColors()).getByText('Bleu marine')).toBeVisible();
-    expect(within(primaryColors()).getByText('Vert foncé')).toBeVisible();
-    expect(within(primaryColors()).getByText('Crème')).toBeVisible();
-    expect(within(primaryColors()).getByText('Doré')).toBeVisible();
+  it('nomme chaque pastille et affiche en texte le nom de la couleur choisie', async () => {
+    const { user } = renderApp('/ajouter');
+    for (const name of ['Bleu marine', 'Vert foncé', 'Crème', 'Doré']) {
+      expect(colorButton(primaryColors(), name)).toBeVisible();
+    }
+    await user.click(colorButton(primaryColors(), 'Vert foncé'));
+    expect(within(primaryColors()).getByText('Choisie : Vert foncé')).toBeVisible();
   });
 
   it('propose les 24 couleurs, sans multicolore', () => {
@@ -287,7 +288,7 @@ describe('Fiche pièce : couleur secondaire', () => {
     await user.click(screen.getByRole('button', { name: ADD_SECONDARY }));
     expect(secondaryColors()).toBeVisible();
     expect(within(secondaryColors()).getAllByRole('button')).toHaveLength(24);
-    expect(within(secondaryColors()).getByText('Bordeaux')).toBeVisible();
+    expect(colorButton(secondaryColors(), 'Bordeaux')).toBeVisible();
     expect(screen.getByRole('button', { name: REMOVE_SECONDARY })).toBeVisible();
     expect(screen.queryByRole('button', { name: ADD_SECONDARY })).not.toBeInTheDocument();
   });

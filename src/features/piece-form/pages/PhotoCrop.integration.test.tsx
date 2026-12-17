@@ -24,6 +24,6 @@ describe('Rogner une photo', () => {
     await waitFor(() =>
       expect(screen.getByRole('button', { name: /Rogner la photo/ })).toBeInTheDocument(),
     );
-    expect(screen.getByText('📷 Changer la photo')).toBeInTheDocument();
+    expect(screen.getByText('Changer la photo')).toBeInTheDocument();
   });
 });

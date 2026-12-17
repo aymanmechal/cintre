@@ -1,18 +1,35 @@
 .section {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
+  justify-items: start;
   gap: var(--s-2);
-  margin-top: var(--s-6);
-  padding: var(--s-5) var(--s-6);
-  border: 2px solid var(--line);
+  padding: var(--s-5);
   border-radius: var(--r-card);
   background: var(--surface);
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
-.message {
-  color: var(--muted);
+.facts {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-ink);
+  font-size: 16px;
 }

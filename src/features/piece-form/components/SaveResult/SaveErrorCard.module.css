@@ -1,7 +1,17 @@
 .card {
-  padding: var(--s-5);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
   border-radius: var(--r-card);
-  background: var(--danger);
-  color: var(--surface);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  font-size: 16px;
 }
