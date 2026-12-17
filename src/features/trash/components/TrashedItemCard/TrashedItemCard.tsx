@@ -1,10 +1,11 @@
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
 import type { TrashedItem } from '../../../../entities/piece/types/wardrobe';
 import {
   countDaysBeforePurge,
   formatDaysBeforePurge,
 } from '../../../../entities/piece/utils/trash';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize } from '../../../../shared/ui/Button/buttonStyle';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './TrashedItemCard.module.css';
 
@@ -22,13 +23,20 @@ export function TrashedItemCard({ trashedItem, today, onRestore }: TrashedItemCa
       <div className={styles.media}>
         <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
       </div>
-      <h2 className={styles.title}>{piece.title}</h2>
-      <p className={styles.delay}>
-        {formatDaysBeforePurge(countDaysBeforePurge(trashedItem, today))}
-      </p>
-      <Button variant={ButtonVariant.Soft} onClick={() => onRestore(piece.id)}>
-        Restaurer
-      </Button>
+      <div className={styles.body}>
+        <h2 className={styles.title}>{piece.title}</h2>
+        <p className={styles.delay}>
+          {formatDaysBeforePurge(countDaysBeforePurge(trashedItem, today))}
+        </p>
+        <Button
+          className={styles.action}
+          size={ButtonSize.Small}
+          onClick={() => onRestore(piece.id)}
+        >
+          <ArrowCounterClockwiseIcon aria-hidden="true" />
+          Restaurer
+        </Button>
+      </div>
     </article>
   );
 }

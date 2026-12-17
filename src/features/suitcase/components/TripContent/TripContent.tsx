@@ -1,3 +1,4 @@
+import { ArrowCounterClockwiseIcon, SuitcaseRollingIcon } from '@phosphor-icons/react';
 import { NOT_ENOUGH_PIECES_MESSAGE } from '../../constants/suitcase';
 import { useSuitcasePlan } from '../../hooks/useSuitcasePlan';
 import type { Suitcase } from '../../types/suitcase';
@@ -22,7 +23,12 @@ export function TripContent({ suitcase, onToggle, onReset }: TripContentProps) {
   return (
     <div className={styles.content}>
       <div className={styles.trip}>
-        <h2 className={styles.title}>{formatTripTitle(suitcase.trip)}</h2>
+        <h2 className={styles.title}>
+          <span className={styles.titleIcon}>
+            <SuitcaseRollingIcon aria-hidden="true" />
+          </span>
+          {formatTripTitle(suitcase.trip)}
+        </h2>
         <TripForecast trip={suitcase.trip} forecast={forecast} />
       </div>
       {plan !== null && (
@@ -35,6 +41,7 @@ export function TripContent({ suitcase, onToggle, onReset }: TripContentProps) {
         <p className={styles.empty}>{NOT_ENOUGH_PIECES_MESSAGE}</p>
       )}
       <Button variant={ButtonVariant.Quiet} className={styles.reset} onClick={onReset}>
+        <ArrowCounterClockwiseIcon aria-hidden="true" />
         Nouvelle valise
       </Button>
     </div>

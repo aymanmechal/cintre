@@ -1,3 +1,18 @@
+import {
+  ArchiveIcon,
+  BookOpenIcon,
+  ChartBarIcon,
+  FloppyDiskIcon,
+  GiftIcon,
+  LinkSimpleIcon,
+  MagicWandIcon,
+  PaletteIcon,
+  StorefrontIcon,
+  SuitcaseIcon,
+  TrashIcon,
+  UserCircleIcon,
+  type Icon,
+} from '@phosphor-icons/react';
 import { AppFeature } from '../../../shared/constants/features';
 import { ROUTES } from '../../../shared/routes';
 
@@ -14,11 +29,12 @@ export enum MeCounter {
 export interface MeLink {
   section: MeSection;
   to: string;
-  emoji: string;
+  icon: Icon;
   label: string;
   description: string;
   feature?: AppFeature;
   counter?: MeCounter;
+  showsAccountStatus?: boolean;
 }
 
 export const ME_SECTIONS: readonly MeSection[] = Object.values(MeSection);
@@ -31,17 +47,9 @@ export const ME_SECTION_TITLES: Record<MeSection, string> = {
 export const ME_LINKS: readonly MeLink[] = [
   {
     section: MeSection.Discover,
-    feature: AppFeature.Catalog,
-    to: ROUTES.catalog,
-    emoji: '🛍️',
-    label: 'Catalogue',
-    description: 'Les boutiques pour trouver ta prochaine pièce',
-  },
-  {
-    section: MeSection.Discover,
     feature: AppFeature.StyleProfile,
     to: ROUTES.styleProfile,
-    emoji: '🎭',
+    icon: PaletteIcon,
     label: 'Mon style',
     description: 'Tes couleurs et tes pièces fétiches',
   },
@@ -49,7 +57,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Stats,
     to: ROUTES.stats,
-    emoji: '📊',
+    icon: ChartBarIcon,
     label: 'Mes chiffres',
     description: 'Coût par port, budget, habitudes',
   },
@@ -57,7 +65,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Wrapped,
     to: ROUTES.wrapped,
-    emoji: '🎁',
+    icon: GiftIcon,
     label: 'Mon bilan',
     description: 'Tes pièces et couleurs stars',
   },
@@ -65,7 +73,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Lookbook,
     to: ROUTES.lookbook,
-    emoji: '📖',
+    icon: BookOpenIcon,
     label: 'Mon lookbook',
     description: 'Toutes tes tenues à feuilleter',
   },
@@ -73,7 +81,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Compatibility,
     to: ROUTES.compatibility,
-    emoji: '🔗',
+    icon: LinkSimpleIcon,
     label: 'Mes associations',
     description: 'Les pièces qui vont ensemble',
   },
@@ -81,7 +89,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Stylist,
     to: ROUTES.stylist,
-    emoji: '🪄',
+    icon: MagicWandIcon,
     label: 'Mon styliste',
     description: 'Demande une tenue à l’IA',
   },
@@ -89,15 +97,24 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Discover,
     feature: AppFeature.Suitcase,
     to: ROUTES.suitcase,
-    emoji: '🧳',
+    icon: SuitcaseIcon,
     label: 'Ma valise',
     description: 'Prépare un voyage sans rien oublier',
+  },
+  {
+    section: MeSection.Discover,
+    feature: AppFeature.Catalog,
+    to: ROUTES.catalog,
+    icon: StorefrontIcon,
+    label: 'Catalogue',
+    description: 'Les boutiques pour trouver ta prochaine pièce',
   },
   {
     section: MeSection.Settings,
     feature: AppFeature.Account,
     to: ROUTES.account,
-    emoji: '☁️',
+    showsAccountStatus: true,
+    icon: UserCircleIcon,
     label: 'Mon compte',
     description: 'Connexion et synchro entre appareils',
   },
@@ -105,7 +122,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Settings,
     counter: MeCounter.Archive,
     to: ROUTES.archive,
-    emoji: '📦',
+    icon: ArchiveIcon,
     label: 'Archives',
     description: 'Les pièces vendues ou données',
   },
@@ -113,7 +130,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Settings,
     counter: MeCounter.Trash,
     to: ROUTES.trash,
-    emoji: '🗑',
+    icon: TrashIcon,
     label: 'Corbeille',
     description: '30 jours pour changer d’avis',
   },
@@ -121,7 +138,7 @@ export const ME_LINKS: readonly MeLink[] = [
     section: MeSection.Settings,
     feature: AppFeature.Backup,
     to: ROUTES.backup,
-    emoji: '💾',
+    icon: FloppyDiskIcon,
     label: 'Sauvegarde',
     description: 'Exporter ou importer tes données',
   },

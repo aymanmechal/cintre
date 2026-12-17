@@ -1,24 +1,25 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--s-4);
-  max-width: 28rem;
-  margin-top: var(--s-5);
+  gap: var(--s-3);
+  min-width: 0;
 }
 
 .title {
-  font-size: 1.125rem;
+  font-size: var(--title-sm);
 }
 
 .text {
+  max-width: 60ch;
   color: var(--muted);
+  font-size: var(--text-sm);
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  padding: 0;
+  margin: var(--s-2) 0 0;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
   list-style: none;
 }
 
@@ -26,14 +27,36 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  padding: var(--s-4) var(--s-5);
-  border: 2px solid var(--line);
-  border-radius: var(--r-card);
-  background: var(--surface);
+  gap: var(--s-3);
+  padding: 14px 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--line);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+  color: var(--accent-ink);
+  font-size: 20px;
+}
+
+.details {
+  flex: 1;
+  min-width: 10rem;
 }
 
 .counts {
   font-weight: 600;
+}
+
+.date {
+  color: var(--muted);
+  font-size: var(--text-sm);
 }

@@ -1,9 +1,40 @@
 .splash {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-4);
   min-height: 100dvh;
-  color: var(--accent-ink);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 14vw, 6rem);
-  font-weight: 800;
+  font-size: var(--title-lg);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.spinner {
+  color: var(--accent-ink);
+  font-size: 22px;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.mark {
+  width: 1.1em;
+  height: 1.1em;
 }

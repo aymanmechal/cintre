@@ -1,3 +1,4 @@
+import { CaretDownIcon } from '@phosphor-icons/react';
 import type { SuitcaseDay } from '../../types/suitcase';
 import { formatFullDate } from '../../../../shared/utils/dates';
 import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
@@ -10,7 +11,10 @@ interface TripDaysProps {
 export function TripDays({ days }: TripDaysProps) {
   return (
     <details className={styles.days}>
-      <summary className={styles.summary}>Voir les tenues jour par jour</summary>
+      <summary className={styles.summary}>
+        Voir les tenues jour par jour
+        <CaretDownIcon className={styles.caret} aria-hidden="true" />
+      </summary>
       <ol className={styles.list}>
         {days.map((day, index) => (
           <li key={day.isoDate} className={styles.day}>

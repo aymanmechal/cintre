@@ -1,0 +1,38 @@
+.status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.icon {
+  flex: none;
+  margin-top: 1px;
+  font-size: 16px;
+}
+
+.syncing .icon {
+  color: var(--muted);
+  animation: spin 1.2s linear infinite;
+}
+
+.synced .icon {
+  color: var(--mint);
+}
+
+.failed .icon {
+  color: var(--warn);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syncing .icon {
+    animation: none;
+  }
+}

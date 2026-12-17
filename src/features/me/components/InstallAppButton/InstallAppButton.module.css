@@ -1,21 +1,4 @@
 .button {
   align-self: flex-start;
-  padding: var(--s-4) var(--s-5);
-  border: 2px solid var(--accent-ink);
-  border-radius: var(--r-pill);
-  background: var(--accent-soft);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
-.button:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
+  margin-top: var(--s-5);
 }

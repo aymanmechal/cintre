@@ -1,12 +1,12 @@
 .screen {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: var(--s-6);
-  max-width: 64rem;
+  max-width: 1080px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: var(--s-6) var(--s-5);
+  padding: var(--s-6) var(--s-4);
 }
 
 .intro {
@@ -16,32 +16,77 @@
 }
 
 .wordmark {
-  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 14vw, 6rem);
-  font-weight: 800;
-  line-height: 0.8;
+  font-size: var(--title-sm);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .title {
-  font-size: clamp(2rem, 8vw, 3.5rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.highlight {
+  color: var(--accent-ink);
 }
 
 .promises {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: var(--s-3);
+  margin: var(--s-2) 0 0;
   padding: 0;
   list-style: none;
+}
+
+.promise {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
   color: var(--muted);
 }
 
-@media (max-width: 720px) {
+.promiseIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: 18px;
+}
+
+@media (min-width: 600px) {
   .screen {
-    grid-template-columns: 1fr;
-    align-content: start;
+    padding: var(--s-7) var(--s-5);
   }
+}
+
+@media (min-width: 900px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-content: center;
+    align-items: center;
+    gap: var(--s-8);
+  }
+
+  .title {
+    font-size: var(--title-xl);
+  }
+
+  .promise {
+    font-size: var(--text-lg);
+  }
+}
+
+.mark {
+  width: 1.1em;
+  height: 1.1em;
 }

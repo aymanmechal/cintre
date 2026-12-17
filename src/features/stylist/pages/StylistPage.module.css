@@ -2,12 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  max-width: 40rem;
+  max-width: 44rem;
 }
 
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-4);
+.page > header {
+  margin-bottom: var(--s-1);
 }

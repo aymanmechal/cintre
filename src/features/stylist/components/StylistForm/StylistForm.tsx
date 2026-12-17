@@ -1,3 +1,4 @@
+import { MagicWandIcon } from '@phosphor-icons/react';
 import type { FormEvent } from 'react';
 import { Button } from '../../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
@@ -32,6 +33,7 @@ export function StylistForm({ wish, isThinking, onWishChange, onSubmit }: Stylis
             key={example}
             type="button"
             className={styles.example}
+            aria-pressed={wish === example}
             onClick={() => onWishChange(example)}
           >
             {example}
@@ -43,7 +45,8 @@ export function StylistForm({ wish, isThinking, onWishChange, onSubmit }: Stylis
         variant={ButtonVariant.Primary}
         disabled={isThinking || wish.trim() === ''}
       >
-        🪄 Compose-moi une tenue
+        <MagicWandIcon aria-hidden="true" />
+        Compose-moi une tenue
       </Button>
     </form>
   );

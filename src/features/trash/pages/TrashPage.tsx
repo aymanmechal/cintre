@@ -11,6 +11,7 @@ import { useTrash } from '../hooks/useTrash';
 
 export function TrashPage() {
   const trashState = useTrash();
+  const isEmpty = trashState.trash.length === 0;
 
   return (
     <section>
@@ -18,8 +19,18 @@ export function TrashPage() {
       <PageHeader
         title="Corbeille"
         subtitle={`Les pièces retirées restent ici ${TRASH_RETENTION_DAYS} jours, le temps de changer d’avis.`}
+        actions={
+          !isEmpty && (
+            <EmptyTrashSection
+              isDialogOpen={trashState.isEmptyDialogOpen}
+              onOpen={trashState.openEmptyDialog}
+              onCancel={trashState.closeEmptyDialog}
+              onConfirm={trashState.confirmEmptyTrash}
+            />
+          )
+        }
       />
-      {trashState.trash.length === 0 ? (
+      {isEmpty ? (
         <EmptyState
           icon={TrashIcon}
           title="Corbeille vide"
@@ -27,19 +38,11 @@ export function TrashPage() {
           action={<ButtonLink to={ROUTES.wardrobe}>Retour à ma garde-robe</ButtonLink>}
         />
       ) : (
-        <>
-          <EmptyTrashSection
-            isDialogOpen={trashState.isEmptyDialogOpen}
-            onOpen={trashState.openEmptyDialog}
-            onCancel={trashState.closeEmptyDialog}
-            onConfirm={trashState.confirmEmptyTrash}
-          />
-          <TrashList
-            trash={trashState.trash}
-            today={trashState.today}
-            onRestore={trashState.restorePiece}
-          />
-        </>
+        <TrashList
+          trash={trashState.trash}
+          today={trashState.today}
+          onRestore={trashState.restorePiece}
+        />
       )}
     </section>
   );

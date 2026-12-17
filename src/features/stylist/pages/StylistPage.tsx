@@ -1,5 +1,8 @@
+import { MagicWandIcon, PlusIcon } from '@phosphor-icons/react';
 import { ROUTES } from '../../../shared/routes';
 import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
+import { ButtonVariant } from '../../../shared/ui/Button/buttonStyle';
+import { EmptyState } from '../../../shared/ui/EmptyState/EmptyState';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
 import { StylistFeedback } from '../components/StylistFeedback/StylistFeedback';
@@ -27,10 +30,17 @@ export function StylistPage() {
           onSubmit={stylist.submit}
         />
       ) : (
-        <div className={styles.empty}>
-          <p>Ajoute d’abord quelques pièces disponibles, le styliste en a besoin.</p>
-          <ButtonLink to={ROUTES.addPiece}>Ajouter une pièce</ButtonLink>
-        </div>
+        <EmptyState
+          icon={MagicWandIcon}
+          title="Pas encore de pièces"
+          message="Ajoute d’abord quelques pièces disponibles, le styliste en a besoin."
+          action={
+            <ButtonLink to={ROUTES.addPiece} variant={ButtonVariant.Primary}>
+              <PlusIcon aria-hidden="true" />
+              Ajouter une pièce
+            </ButtonLink>
+          }
+        />
       )}
       <StylistFeedback status={stylist.status} />
       {stylist.suggestion && (

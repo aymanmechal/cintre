@@ -1,12 +1,14 @@
+import type { ReactNode } from 'react';
 import type { MeSectionView } from '../../types/me';
-import { MeLinkTile } from '../MeLinkTile/MeLinkTile';
+import { MeLinkRow } from '../MeLinkRow/MeLinkRow';
 import styles from './MeSectionBlock.module.css';
 
 interface MeSectionBlockProps {
   view: MeSectionView;
+  children?: ReactNode;
 }
 
-export function MeSectionBlock({ view }: MeSectionBlockProps) {
+export function MeSectionBlock({ view, children }: MeSectionBlockProps) {
   const titleId = `me-section-${view.section}`;
 
   return (
@@ -14,13 +16,14 @@ export function MeSectionBlock({ view }: MeSectionBlockProps) {
       <h2 id={titleId} className={styles.title}>
         {view.title}
       </h2>
-      <ul className={styles.grid}>
+      <ul className={styles.list}>
         {view.links.map((link) => (
           <li key={link.to}>
-            <MeLinkTile link={link} />
+            <MeLinkRow link={link} />
           </li>
         ))}
       </ul>
+      {children}
     </section>
   );
 }

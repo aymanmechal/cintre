@@ -1,5 +1,6 @@
+import { ArrowCounterClockwiseIcon, ClockCounterClockwiseIcon } from '@phosphor-icons/react';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize } from '../../../../shared/ui/Button/buttonStyle';
 import { useSnapshotRecovery } from '../../hooks/useSnapshotRecovery';
 import { formatRecordCounts, formatSavedAt } from '../../utils/snapshots';
 import styles from './SnapshotRecovery.module.css';
@@ -22,11 +23,15 @@ export function SnapshotRecovery() {
       <ul className={styles.list}>
         {recoverable.map(({ snapshot, missing }) => (
           <li key={snapshot.id} className={styles.item}>
-            <div>
+            <span className={styles.icon}>
+              <ClockCounterClockwiseIcon aria-hidden="true" />
+            </span>
+            <div className={styles.details}>
               <p className={styles.counts}>{formatRecordCounts(missing)}</p>
-              <p className={styles.text}>Mis de côté le {formatSavedAt(snapshot.savedAt)}</p>
+              <p className={styles.date}>Mis de côté le {formatSavedAt(snapshot.savedAt)}</p>
             </div>
-            <Button variant={ButtonVariant.Primary} onClick={() => recover(snapshot)}>
+            <Button size={ButtonSize.Small} onClick={() => recover(snapshot)}>
+              <ArrowCounterClockwiseIcon aria-hidden="true" />
               Récupérer
             </Button>
           </li>

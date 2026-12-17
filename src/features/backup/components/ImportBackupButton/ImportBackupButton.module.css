@@ -1,21 +1,10 @@
-.button {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--s-2) var(--s-5);
-  border: 2px solid var(--ink);
-  border-radius: var(--r-pill);
-  font-family: var(--font-display);
-  font-weight: 800;
-  cursor: pointer;
-}
-
 .button:focus-within {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .button[data-disabled='true'] {
-  opacity: 0.6;
+  opacity: 0.45;
   cursor: progress;
 }
 

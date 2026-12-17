@@ -69,7 +69,7 @@ describe('Ma valise', () => {
     const { user } = renderApp('/valise', { wardrobe: WARDROBE });
     await user.click(await screen.findByLabelText('Bottines'));
 
-    expect(screen.getByText('Valise bouclée ! 🎉')).toBeInTheDocument();
+    expect(screen.getByText('Valise bouclée !')).toBeInTheDocument();
     const stored = JSON.parse(localStorage.getItem(SUITCASE_STORAGE_KEY) ?? '{}');
     expect(stored.packedPieceIds).toEqual([1, 3, 4]);
   });

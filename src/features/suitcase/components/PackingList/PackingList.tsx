@@ -1,3 +1,4 @@
+import { CheckCircleIcon } from '@phosphor-icons/react';
 import { PACKING_RULE } from '../../constants/suitcase';
 import type { SuitcasePlan } from '../../types/suitcase';
 import { countPackedPieces } from '../../utils/packing';
@@ -23,7 +24,7 @@ export function PackingList({ plan, packedPieceIds, onToggle }: PackingListProps
       <p className={styles.rule}>{PACKING_RULE}</p>
       <ul className={styles.pieces}>
         {plan.pieces.map((item) => (
-          <li key={item.piece.id}>
+          <li key={item.piece.id} className={styles.piece}>
             <CheckboxField
               id={`packed-${item.piece.id}`}
               label={item.piece.title}
@@ -33,9 +34,15 @@ export function PackingList({ plan, packedPieceIds, onToggle }: PackingListProps
           </li>
         ))}
       </ul>
-      <p className={styles.progress} aria-live="polite">
-        {isDone ? 'Valise bouclée ! 🎉' : `${packedCount} / ${plan.pieces.length} dans la valise`}
-      </p>
+      <div className={styles.footer}>
+        <progress className={styles.bar} max={plan.pieces.length} value={packedCount} />
+        <p className={styles.progress} data-done={isDone} aria-live="polite">
+          {isDone && (
+            <CheckCircleIcon className={styles.doneIcon} weight="fill" aria-hidden="true" />
+          )}
+          {isDone ? 'Valise bouclée !' : `${packedCount} / ${plan.pieces.length} dans la valise`}
+        </p>
+      </div>
     </section>
   );
 }

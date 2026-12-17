@@ -16,8 +16,7 @@ export enum SyncStatus {
 
 export const SYNC_STATUS_MESSAGES: Record<SyncStatus, string> = {
   [SyncStatus.Off]: '',
-  [SyncStatus.Syncing]: '☁️ Synchronisation en cours…',
-  [SyncStatus.Synced]: '☁️ Garde-robe synchronisée',
-  [SyncStatus.Failed]:
-    '⚠️ Synchro impossible pour le moment, tes données restent sur cet appareil.',
+  [SyncStatus.Syncing]: 'Synchronisation en cours…',
+  [SyncStatus.Synced]: 'Garde-robe synchronisée',
+  [SyncStatus.Failed]: 'Synchro impossible pour le moment, tes données restent sur cet appareil.',
 };

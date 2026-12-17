@@ -1,3 +1,4 @@
+import { SuitcaseIcon, WarningCircleIcon } from '@phosphor-icons/react';
 import { useState, type FormEvent } from 'react';
 import { DEFAULT_TRIP_DAYS, TRIP_ERROR_MESSAGES, TripError } from '../../constants/suitcase';
 import type { TripForm } from '../../types/suitcase';
@@ -55,11 +56,18 @@ export function TripFormCard({ error, isSearching, onSubmit }: TripFormCardProps
       </div>
       {error !== null && (
         <p className={styles.error} role="alert">
+          <WarningCircleIcon className={styles.errorIcon} weight="bold" aria-hidden="true" />
           {TRIP_ERROR_MESSAGES[error]}
         </p>
       )}
-      <Button type="submit" variant={ButtonVariant.Primary} disabled={isSearching}>
-        🧳 Préparer ma valise
+      <Button
+        type="submit"
+        variant={ButtonVariant.Primary}
+        className={styles.submit}
+        disabled={isSearching}
+      >
+        <SuitcaseIcon aria-hidden="true" />
+        Préparer ma valise
       </Button>
     </form>
   );

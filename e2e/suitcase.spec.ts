@@ -31,8 +31,8 @@ test('prépare une valise et la coche jusqu’au bout', async ({ page }) => {
   await expect(page.getByText('Il fait froid à Lyon')).toBeVisible();
   const list = page.getByRole('region', { name: /À emporter/ });
   for (const title of ['Pull chaud', 'Jean', 'Bottines']) await list.getByLabel(title).check();
-  await expect(page.getByText('Valise bouclée ! 🎉')).toBeVisible();
+  await expect(page.getByText('Valise bouclée !')).toBeVisible();
 
   await page.reload();
-  await expect(page.getByText('Valise bouclée ! 🎉')).toBeVisible();
+  await expect(page.getByText('Valise bouclée !')).toBeVisible();
 });

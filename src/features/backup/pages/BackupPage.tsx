@@ -1,3 +1,4 @@
+import { ArrowCounterClockwiseIcon, DownloadSimpleIcon } from '@phosphor-icons/react';
 import { Button } from '../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog/ConfirmDialog';
@@ -24,6 +25,7 @@ export function BackupPage() {
       <BackupFeedback status={backup.status} />
       <div className={styles.cards}>
         <BackupCard
+          icon={DownloadSimpleIcon}
           title="Télécharger"
           message="Un fichier avec tes pièces, photos, tenues et ton calendrier."
         >
@@ -36,6 +38,7 @@ export function BackupPage() {
           </Button>
         </BackupCard>
         <BackupCard
+          icon={ArrowCounterClockwiseIcon}
           title="Restaurer"
           message="Remplace tout ce qu’il y a ici par le contenu d’une sauvegarde."
         >

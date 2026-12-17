@@ -1,7 +1,7 @@
+import { TrashIcon } from '@phosphor-icons/react';
 import { Button } from '../../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../../shared/ui/ConfirmDialog/ConfirmDialog';
-import styles from './EmptyTrashSection.module.css';
 
 interface EmptyTrashSectionProps {
   isDialogOpen: boolean;
@@ -17,8 +17,9 @@ export function EmptyTrashSection({
   onConfirm,
 }: EmptyTrashSectionProps) {
   return (
-    <div className={styles.section}>
+    <>
       <Button variant={ButtonVariant.Danger} onClick={onOpen}>
+        <TrashIcon aria-hidden="true" />
         Vider la corbeille
       </Button>
       <ConfirmDialog
@@ -30,6 +31,6 @@ export function EmptyTrashSection({
         onConfirm={onConfirm}
         onCancel={onCancel}
       />
-    </div>
+    </>
   );
 }
