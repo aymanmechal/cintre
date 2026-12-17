@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { serverNow } from '../../../shared/supabase/serverClock';
 import { useAuth } from '../../auth/context/useAuth';
 import { SYNC_DELAY_MS, SyncStatus } from '../constants/sync';
 import type { CloudContent } from '../types/sync';
@@ -82,7 +83,7 @@ export function useCloudSync(): void {
   }, [userId, runSync]);
 
   useEffect(() => {
-    if (userId === null || !notePendingChanges(userId, content, new Date())) return;
+    if (userId === null || !notePendingChanges(userId, content, serverNow())) return;
     const timer = setTimeout(() => runSync(userId), SYNC_DELAY_MS);
     return () => clearTimeout(timer);
   }, [userId, content, runSync]);

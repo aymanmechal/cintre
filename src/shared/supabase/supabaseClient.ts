@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { fetchWithServerClock } from './serverClock';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -11,7 +12,7 @@ let client: Promise<SupabaseClient> | null = null;
 export function getSupabase(): Promise<SupabaseClient | null> {
   if (!supabaseUrl || !supabaseAnonKey) return Promise.resolve(null);
   client ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(supabaseUrl, supabaseAnonKey),
+    createClient(supabaseUrl, supabaseAnonKey, { global: { fetch: fetchWithServerClock } }),
   );
   return client;
 }

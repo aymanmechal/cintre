@@ -52,7 +52,7 @@ Une ancienne version ne peut donc ni effacer ni écraser les lignes. Ce qu'elle 
 
 ## Limites connues
 
-- Le dernier écrit gagne par ligne, d'après l'horloge de l'appareil : un appareil très en avance peut gagner à tort.
+- Le dernier écrit gagne par ligne. L'heure d'un changement local est corrigée par l'heure du serveur, lue dans l'en-tête `Date` des réponses de Supabase (`shared/supabase/serverClock.ts`, en mémoire seulement). Sous 2 s d'écart, plus le temps de l'aller-retour, l'heure de l'appareil est gardée. Un changement fait avant toute réponse du serveur (app ouverte hors ligne) garde l'heure de l'appareil.
 - Entre la lecture et l'écriture du miroir, une écriture d'une ancienne version peut être recouverte dans le bloc. Elle est déjà dans les lignes (reprise) et revient au miroir suivant.
 - Les copies ne contiennent pas les photos. Au démarrage suivant, `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket.
 - Fin de la transition, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.

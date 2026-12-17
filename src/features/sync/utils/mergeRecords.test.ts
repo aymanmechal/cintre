@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { noteServerDate, serverNow } from '../../../shared/supabase/serverClock';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { RecordList, SyncTable, type ServerRow, type SyncRecord } from '../types/sync';
 import { mergeRecords } from './mergeRecords';
@@ -165,5 +166,49 @@ describe('mergeRecords', () => {
     expect(result.upserts).toEqual(local);
     expect(result.upserts[0]).toMatchObject({ table: 'outfits', id: 'old', list: 'trash' });
     expect(result.deletions).toEqual([]);
+  });
+
+  describe('appareil à l’heure fausse, corrigée par l’heure du serveur', () => {
+    const base = renamed('Chemise');
+    const real = Date.parse(BEFORE);
+
+    afterEach(() => {
+      noteServerDate(new Date().toUTCString(), Date.now(), Date.now());
+      vi.useRealTimers();
+    });
+
+    // Changement fait ici quand il est `changedAt` au serveur, l'appareil décalé de `skew`.
+    function pendingAt(changedAt: number, skew: number): Record<string, string> {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(changedAt + skew);
+      noteServerDate(new Date(changedAt).toUTCString(), Date.now(), Date.now());
+      return { 'pieces:1': serverNow().toISOString() };
+    }
+
+    it('un appareil en avance d’une heure ne gagne pas sur un changement fait ensuite ailleurs', () => {
+      const server = rows(renamed('Nom en ligne'), new Date(real + 5 * 60_000).toISOString());
+
+      const result = mergeRecords(
+        renamed('Nom ici'),
+        server,
+        synced(base, pendingAt(real, 3_600_000)),
+      );
+
+      expect(result.records).toEqual(renamed('Nom en ligne'));
+      expect(result.upserts).toEqual([]);
+    });
+
+    it('un appareil en retard d’une heure gagne sur un changement fait avant ailleurs', () => {
+      const server = rows(renamed('Nom en ligne'), new Date(real).toISOString());
+
+      const result = mergeRecords(
+        renamed('Nom ici'),
+        server,
+        synced(base, pendingAt(real + 5 * 60_000, -3_600_000)),
+      );
+
+      expect(result.records).toEqual(renamed('Nom ici'));
+      expect(result.upserts).toEqual(renamed('Nom ici'));
+    });
   });
 });
