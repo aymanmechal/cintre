@@ -33,7 +33,7 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 ```
 
 - `npm run check` enchaîne lint, format, types et Vitest (sans build).
-- Sans `.env.local`, l'app tourne sans Supabase : pas de compte, pas de synchro, tout reste local. Pour tester le compte, créer `.env.local` (ignoré par git) avec `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`. Ne jamais commiter de clé.
+- Sans `.env.local`, l'app tourne sans Supabase : pas de compte, pas de synchro, tout reste local. Pour tester le compte, copier `.env.example` en `.env.local` (ignoré par git) et le remplir. Ne jamais commiter de clé.
 - `VITE_SHOW_ALL_FEATURES=true` montre les fonctions masquées en V1. Vitest le fixe déjà dans `vite.config.ts`.
 - Playwright lance deux serveurs : port 4173 sans Supabase, port 4174 avec un faux Supabase (pour `sharing-vote.spec.ts`).
 - `build:pages`, `scripts/createSpaFallback.mjs` et `VITE_BASE_PATH` servaient à GitHub Pages, qui est coupé.
@@ -61,7 +61,9 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 - Ayman laisse carte blanche (17/12/2026) : lecture et écriture permises. Avant d'écrire, garder une copie de ce qui change et vérifier après. Lire avec `SET default_transaction_read_only = on`.
 - Accès : voir `CURRENT.md`, section « Accès à la base ». La chaîne de connexion est dans `C:\Users\ayman\cintre-db.txt`, hors dépôt. Ne jamais l'afficher, la copier ni la commiter.
 - `Projets/Archives/Cintré/Cintré.txt` contient un ancien mot de passe en clair : ne pas l'utiliser, ne pas l'afficher.
-- `supabase/schema.sql` est la seule trace versionnée du schéma. Le garder identique à la base.
+- Tout changement de base passe par une migration dans `supabase/migrations/`, poussée avec `npx -y supabase@latest db push --remote=pdurljcnffavtqvgtqdj` (mode d'emploi : `docs/backend/supabase.md`). Reporter le changement dans `supabase/schema.sql`, qui garde l'état complet.
+- Fonctions Gemini : réservées aux comptes connectés, avec un quota par jour (`docs/backend/fonctions.md`). Déploiement : `docs/runbooks/deployer.md`.
+- Une copie de la base et des photos est faite chaque jour sur le PC (`docs/runbooks/sauvegarder.md`). Le dépôt est public : jamais de données ni de secret dans un artefact ou un workflow GitHub.
 - Avant toute écriture dans `user_data`, garder quand même une copie de la ligne (l'historique `user_data_history` ne garde que 90 jours).
 
 ## Règles pour ne pas perdre de données

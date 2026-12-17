@@ -25,5 +25,15 @@ Le service worker (`public/sw.js`) charge la page par le réseau d'abord (le cac
 
 ## La base et les fonctions (Supabase)
 
-- Schéma : `supabase/schema.sql`, à rejouer dans l'éditeur SQL de Supabase. C'est une écriture en base : garder une copie avant.
-- Fonctions : `supabase functions deploy recognize` et `stylist` avec la Supabase CLI (pas installée ici), secret `GEMINI_API_KEY`. Méthode réelle et réglage `verify_jwt` non vérifiés.
+On passe par la Supabase CLI sans l'installer : `npx -y supabase@latest`. Elle lit le jeton de `npx supabase login` dans `%USERPROFILE%\.supabase\access-token` : garder `HOME` = `C:/Users/ayman`. Elle demande `--yes` quand la sortie n'est pas un terminal.
+
+- Base : migrations de `supabase/migrations/`, voir `docs/backend/supabase.md`. Copier les définitions touchées avant.
+- Fonctions :
+
+  ```sh
+  npx -y supabase@latest functions deploy recognize stylist --remote=pdurljcnffavtqvgtqdj --use-api --yes
+  ```
+
+  `--use-api` évite Docker. `verify_jwt` reste actif (réglage par défaut). Secret : `GEMINI_API_KEY` (`npx -y supabase@latest secrets list --remote=pdurljcnffavtqvgtqdj`).
+
+- Ordre : base d'abord, puis fonctions, puis l'app. Au lot 6, la base et les fonctions sont passées avant l'app : jusqu'à la fusion de `lot6`, l'app en ligne ne peut plus voter, et « Remplir avec la photo » échoue hors connexion.
