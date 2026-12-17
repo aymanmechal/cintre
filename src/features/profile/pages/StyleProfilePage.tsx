@@ -1,3 +1,4 @@
+import { PaletteIcon } from '@phosphor-icons/react';
 import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
 import { EmptyState } from '../../../shared/ui/EmptyState/EmptyState';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
@@ -20,6 +21,7 @@ export function StyleProfilePage() {
         <StyleProfileCard profile={profile} />
       ) : (
         <EmptyState
+          icon={PaletteIcon}
           title="Pas encore assez de matière"
           message="Garde quelques tenues ou aime des idées avec 👍 : ton profil apparaît tout seul."
           action={<ButtonLink to={ROUTES.outfits}>Créer une tenue</ButtonLink>}

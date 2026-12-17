@@ -1,5 +1,5 @@
 .infos {
-  margin-top: var(--space-5);
+  margin-top: var(--s-6);
 }
 
 .infosTitle {
@@ -7,5 +7,5 @@
 }
 
 .moreActions {
-  margin-top: var(--space-5);
+  margin-top: var(--s-6);
 }

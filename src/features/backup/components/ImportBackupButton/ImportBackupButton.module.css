@@ -1,17 +1,16 @@
 .button {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-2) var(--space-4);
-  border: 2px solid var(--color-ink);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-heading);
+  padding: var(--s-2) var(--s-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
   font-weight: 800;
-  text-transform: uppercase;
   cursor: pointer;
 }
 
 .button:focus-within {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 

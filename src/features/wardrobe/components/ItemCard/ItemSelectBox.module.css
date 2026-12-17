@@ -1,10 +1,10 @@
 .box {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  padding: var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  top: var(--s-4);
+  right: var(--s-4);
+  padding: var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
   font-size: 0;
 }
 

@@ -1,30 +1,28 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--s-1);
   color: inherit;
   text-decoration: none;
 }
 
 .media {
   display: block;
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--s-2);
   overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--piece-type-color, var(--color-surface));
+  border-radius: var(--r-card);
+  background: var(--pedestal);
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .card:hover .media {
-  transform: rotate(var(--sticker-tilt));
 }
 
 .title {
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .worn {
-  color: var(--color-ink-muted);
+  color: var(--muted);
   font-size: 0.875rem;
 }

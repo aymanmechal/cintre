@@ -1,7 +1,8 @@
 import { SubmitStatus } from '../../constants/pieceForm';
 import { useDeletePiece } from '../../hooks/useDeletePiece';
 import type { Piece } from '../../../../entities/piece/types/piece';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../../shared/ui/ConfirmDialog/ConfirmDialog';
 import { formatOutfitCount } from '../../../../entities/outfit/utils/outfits';
 import { TRASH_RETENTION_DAYS } from '../../../../entities/piece/constants/wardrobe';

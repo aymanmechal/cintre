@@ -1,5 +1,6 @@
 import type { PieceFormLabels } from '../../types/pieceForm';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 
 interface PieceFormSubmitButtonProps {
   isSubmitting: boolean;
@@ -8,7 +9,7 @@ interface PieceFormSubmitButtonProps {
 
 export function PieceFormSubmitButton({ isSubmitting, labels }: PieceFormSubmitButtonProps) {
   return (
-    <Button type="submit" variant={ButtonVariant.Action} disabled={isSubmitting}>
+    <Button type="submit" variant={ButtonVariant.Primary} disabled={isSubmitting}>
       {isSubmitting ? labels.submitting : labels.submit}
     </Button>
   );

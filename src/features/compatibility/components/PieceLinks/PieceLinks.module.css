@@ -1,19 +1,17 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 2px solid var(--color-ink);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card);
+  background: var(--surface);
 }
 
 .title {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-stretch: var(--font-stretch-condensed);
   font-weight: 800;
-  text-transform: uppercase;
 }
 
 .summary {
@@ -23,20 +21,19 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .slot {
-  color: var(--color-ink-muted);
+  color: var(--muted);
   font-size: 0.875rem;
-  text-transform: uppercase;
 }
 
 .partners {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--s-4);
   overflow-x: auto;
-  padding: 0 0 var(--space-2);
+  padding: 0 0 var(--s-2);
   list-style: none;
 }
 

@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';
 import { ACCOUNT_MODE_LABELS, ACCOUNT_MODE_SWITCH_LABELS, AccountMode } from '../../constants/auth';
@@ -42,10 +43,10 @@ export function AccountForm() {
         onChange={(value) => form.changeValue('password', value)}
       />
       <AccountFeedback outcome={form.outcome} />
-      <Button type="submit" variant={ButtonVariant.Action} disabled={form.isSubmitting}>
+      <Button type="submit" variant={ButtonVariant.Primary} disabled={form.isSubmitting}>
         {ACCOUNT_MODE_LABELS[form.mode]}
       </Button>
-      <Button variant={ButtonVariant.Ghost} onClick={form.switchMode}>
+      <Button variant={ButtonVariant.Quiet} onClick={form.switchMode}>
         {ACCOUNT_MODE_SWITCH_LABELS[form.mode]}
       </Button>
     </form>

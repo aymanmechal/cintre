@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { useSnapshotRecovery } from '../../hooks/useSnapshotRecovery';
 import { formatRecordCounts, formatSavedAt } from '../../utils/snapshots';
 import styles from './SnapshotRecovery.module.css';
@@ -25,7 +26,7 @@ export function SnapshotRecovery() {
               <p className={styles.counts}>{formatRecordCounts(missing)}</p>
               <p className={styles.text}>Mis de côté le {formatSavedAt(snapshot.savedAt)}</p>
             </div>
-            <Button variant={ButtonVariant.Action} onClick={() => recover(snapshot)}>
+            <Button variant={ButtonVariant.Primary} onClick={() => recover(snapshot)}>
               Récupérer
             </Button>
           </li>

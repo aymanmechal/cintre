@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { FAILED_PHOTO_TOOL_STATUSES, PHOTO_TOOL_MESSAGES } from '../../constants/photoTools';
 import { usePhotoTools } from '../../hooks/usePhotoTools';
 import type { PhotoRecognition } from '../../types/photoRecognition';
@@ -18,10 +19,10 @@ export function PhotoTools({ photoId, imageUrl, onPhotoChange, onRecognized }: P
   return (
     <div className={styles.tools}>
       <div className={styles.buttons}>
-        <Button variant={ButtonVariant.Ghost} disabled={tools.isBusy} onClick={tools.recognize}>
+        <Button variant={ButtonVariant.Quiet} disabled={tools.isBusy} onClick={tools.recognize}>
           ✨ Remplir avec la photo
         </Button>
-        <Button variant={ButtonVariant.Ghost} disabled={tools.isBusy} onClick={tools.cutout}>
+        <Button variant={ButtonVariant.Quiet} disabled={tools.isBusy} onClick={tools.cutout}>
           🖼️ Détourer
         </Button>
       </div>

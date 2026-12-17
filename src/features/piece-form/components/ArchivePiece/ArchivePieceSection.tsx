@@ -1,5 +1,6 @@
 import type { Piece } from '../../../../entities/piece/types/piece';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import {
   ARCHIVE_REASON_LABELS,
   ARCHIVE_REASONS,
@@ -22,7 +23,7 @@ export function ArchivePieceSection({ piece }: ArchivePieceSectionProps) {
       <p className={styles.message}>Range-la dans les archives pour garder une trace.</p>
       <div className={styles.actions}>
         {ARCHIVE_REASONS.map((reason) => (
-          <Button key={reason} variant={ButtonVariant.Ghost} onClick={() => archivePiece(reason)}>
+          <Button key={reason} variant={ButtonVariant.Quiet} onClick={() => archivePiece(reason)}>
             {ARCHIVE_REASON_LABELS[reason]}
           </Button>
         ))}

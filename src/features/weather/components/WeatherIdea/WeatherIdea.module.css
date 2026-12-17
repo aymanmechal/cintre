@@ -1,22 +1,22 @@
 .idea {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .tips {
-  padding-left: var(--space-4);
+  padding-left: var(--s-5);
 }
 
 .pieces {
@@ -24,13 +24,13 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--s-4);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .empty {

@@ -3,9 +3,9 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--line);
   border-radius: 50%;
-  background: var(--color-bg);
+  background: var(--bg);
   font-size: 1.25rem;
   cursor: pointer;
   transition: transform 0.15s ease;
@@ -16,6 +16,6 @@
 }
 
 .taste[aria-pressed='true'] {
-  border-color: var(--color-ink);
-  background: var(--candy-lime);
+  border-color: var(--ink);
+  background: var(--accent-soft);
 }

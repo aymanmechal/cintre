@@ -1,7 +1,8 @@
 import { useOutfitImageExport } from '../../hooks/useOutfitImageExport';
 import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 
 interface OutfitImageButtonProps {
   outfit: Outfit;
@@ -15,7 +16,7 @@ export function OutfitImageButton({ outfit, outfitItems, className }: OutfitImag
   return (
     <>
       <Button
-        variant={ButtonVariant.Action}
+        variant={ButtonVariant.Primary}
         className={className}
         disabled={isExporting}
         aria-label={`Enregistrer la tenue ${outfit.name} en image`}

@@ -1,23 +1,21 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
 }
 
 .title {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 1.75rem;
-  font-stretch: var(--font-stretch-condensed);
   font-weight: 800;
-  text-transform: uppercase;
 }
 
 .rule {
-  color: var(--color-ink-muted);
+  color: var(--muted);
 }
 
 .pieces {
@@ -25,7 +23,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .progress {
@@ -33,5 +31,4 @@
 }
 
 .pieces li {
-  text-transform: uppercase;
 }

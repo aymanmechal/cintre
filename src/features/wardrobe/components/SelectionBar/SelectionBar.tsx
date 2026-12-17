@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import { TextField } from '../../../../shared/ui/Form/TextField';
@@ -37,16 +38,16 @@ export function SelectionBar({ selection }: SelectionBarProps) {
         <p className={styles.count} aria-live="polite">
           {formatSelectionCount(selection.selectedCount)}
         </p>
-        <Button variant={ButtonVariant.Ghost} onClick={selection.selectAll}>
+        <Button variant={ButtonVariant.Quiet} onClick={selection.selectAll}>
           Tout sélectionner
         </Button>
-        <Button variant={ButtonVariant.Ghost} onClick={selection.clearSelection}>
+        <Button variant={ButtonVariant.Quiet} onClick={selection.clearSelection}>
           Tout désélectionner
         </Button>
       </div>
       {selection.selectedCount > 0 && (
         <div className={styles.actions}>
-          <Button variant={ButtonVariant.Action} onClick={selection.applyFavorite}>
+          <Button variant={ButtonVariant.Primary} onClick={selection.applyFavorite}>
             {selection.allAreFavorites ? 'Retirer des favoris' : 'Mettre en favoris'}
           </Button>
           <SelectField

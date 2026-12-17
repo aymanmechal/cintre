@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-4);
+  gap: var(--s-5);
 }
 
 @media (max-width: 900px) {

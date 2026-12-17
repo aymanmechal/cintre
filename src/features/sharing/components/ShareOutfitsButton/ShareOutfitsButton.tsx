@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { SHARE_STATUS_MESSAGES, ShareStatus } from '../../constants/sharing';
 import { useShareOutfits } from '../../hooks/useShareOutfits';
 import type { ShareEntry } from '../../types/sharing';
@@ -22,7 +23,7 @@ export function ShareOutfitsButton({
   return (
     <span className={styles.share}>
       <Button
-        variant={ButtonVariant.Ghost}
+        variant={ButtonVariant.Quiet}
         className={className}
         disabled={status === ShareStatus.Sharing}
         aria-label={accessibleLabel}

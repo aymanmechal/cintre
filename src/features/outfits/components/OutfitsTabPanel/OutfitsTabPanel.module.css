@@ -1,7 +1,7 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--s-7);
 }
 
 .panel[hidden] {

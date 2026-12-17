@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Button, ButtonVariant } from '../Button/Button';
+import { Button } from '../Button/Button';
+import { ButtonVariant } from '../Button/buttonStyle';
 import { FeedbackTone } from '../FormFeedback/feedbackTone';
 import { FormFeedback } from '../FormFeedback/FormFeedback';
 import styles from './ConfirmDialog.module.css';
@@ -47,7 +48,7 @@ export function ConfirmDialog({
       <p className={styles.message}>{message}</p>
       {errorMessage && <FormFeedback tone={FeedbackTone.Error}>{errorMessage}</FormFeedback>}
       <div className={styles.actions}>
-        <Button variant={ButtonVariant.Ghost} onClick={onCancel} disabled={isConfirming}>
+        <Button variant={ButtonVariant.Quiet} onClick={onCancel} disabled={isConfirming}>
           Annuler
         </Button>
         <Button variant={ButtonVariant.Danger} onClick={onConfirm} disabled={isConfirming}>

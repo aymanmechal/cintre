@@ -1,7 +1,7 @@
 import { useWornLog } from '../../../../entities/worn-log/context/useWornLog';
+import { TrashIcon } from '@phosphor-icons/react';
 import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
-
-const DELETE_ICON = '×';
+import { IconButtonTone } from '../../../../shared/ui/IconButton/iconButtonTone';
 
 interface DeleteWornEntryButtonProps {
   entryId: string;
@@ -13,7 +13,9 @@ export function DeleteWornEntryButton({ entryId, dateLabel }: DeleteWornEntryBut
 
   return (
     <IconButton
-      icon={DELETE_ICON}
+      icon={TrashIcon}
+      tone={IconButtonTone.Danger}
+      isSmall
       label={`Supprimer l'entrée du ${dateLabel}`}
       onClick={() => deleteEntry(entryId)}
     />

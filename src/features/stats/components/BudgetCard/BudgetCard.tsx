@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';
 import { useMonthlyBudget } from '../../hooks/useMonthlyBudget';
@@ -50,7 +51,7 @@ export function BudgetCard() {
         />
         <Button onClick={submit}>{budget.budget === null ? 'Fixer le budget' : 'Modifier'}</Button>
         {budget.budget !== null && (
-          <Button variant={ButtonVariant.Ghost} onClick={budget.removeBudget}>
+          <Button variant={ButtonVariant.Quiet} onClick={budget.removeBudget}>
             Retirer le budget
           </Button>
         )}

@@ -1,9 +1,9 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--s-4);
   max-width: 28rem;
-  margin-top: var(--space-4);
+  margin-top: var(--s-5);
 }
 
 .title {
@@ -11,13 +11,13 @@
 }
 
 .text {
-  color: var(--color-ink-muted);
+  color: var(--muted);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--s-2);
   padding: 0;
   list-style: none;
 }
@@ -27,11 +27,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-block);
-  background: var(--color-surface);
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: 2px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
 }
 
 .counts {

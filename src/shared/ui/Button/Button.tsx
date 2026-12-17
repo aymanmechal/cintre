@@ -1,24 +1,17 @@
 import type { ButtonHTMLAttributes } from 'react';
-import styles from './Button.module.css';
+import { ButtonSize, ButtonVariant, buttonClassName } from './buttonStyle';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
-}
-
-export enum ButtonVariant {
-  Primary = 'primary',
-  Action = 'action',
-  Ghost = 'ghost',
-  Danger = 'danger',
+  size?: ButtonSize;
 }
 
 export function Button({
-  variant = ButtonVariant.Primary,
+  variant = ButtonVariant.Soft,
+  size = ButtonSize.Medium,
   type = 'button',
   className,
   ...props
 }: ButtonProps) {
-  const classNames = [styles.button, styles[variant], className].filter(Boolean).join(' ');
-
-  return <button type={type} className={classNames} {...props} />;
+  return <button type={type} className={buttonClassName(variant, size, className)} {...props} />;
 }

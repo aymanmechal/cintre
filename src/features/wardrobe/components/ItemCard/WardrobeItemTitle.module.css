@@ -1,7 +1,6 @@
 .title {
   font-size: 1.125rem;
   line-height: 1.15;
-  text-transform: uppercase;
 }
 
 .title a {
@@ -12,7 +11,7 @@
 .title a::after {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-card);
+  border-radius: var(--r-card);
   content: '';
 }
 
@@ -25,6 +24,6 @@
 }
 
 .title a:focus-visible::after {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }

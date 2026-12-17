@@ -3,7 +3,7 @@ import { ROUTES } from '../../../../shared/routes';
 import type { Piece } from '../../../../entities/piece/types/piece';
 import { formatBrand, formatPieceName, formatPrice } from '../../../../shared/utils/format';
 import { ButtonLink } from '../../../../shared/ui/Button/ButtonLink';
-import { ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import styles from './SaveSuccessCard.module.css';
 
 const SUCCESS_ICON = '✓';
@@ -27,7 +27,7 @@ export function SaveSuccessCard({ title, piece }: SaveSuccessCardProps) {
           {formatPieceName(piece.title)} · {formatBrand(piece.brand)} · {formatPrice(piece.price)}
         </p>
       </div>
-      <ButtonLink to={ROUTES.wardrobe} variant={ButtonVariant.Ghost}>
+      <ButtonLink to={ROUTES.wardrobe} variant={ButtonVariant.Quiet}>
         Voir ma garde-robe
       </ButtonLink>
     </div>

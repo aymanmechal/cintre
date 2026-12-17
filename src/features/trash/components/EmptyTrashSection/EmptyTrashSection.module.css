@@ -1,5 +1,5 @@
 .section {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--s-5);
 }

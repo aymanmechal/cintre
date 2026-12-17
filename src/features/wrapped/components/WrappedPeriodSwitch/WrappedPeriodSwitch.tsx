@@ -3,7 +3,8 @@ import {
   WRAPPED_PERIODS,
   type WrappedPeriod,
 } from '../../constants/wrapped';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import styles from './WrappedPeriodSwitch.module.css';
 
 interface WrappedPeriodSwitchProps {
@@ -17,7 +18,7 @@ export function WrappedPeriodSwitch({ period, onChange }: WrappedPeriodSwitchPro
       {WRAPPED_PERIODS.map((option) => (
         <Button
           key={option}
-          variant={option === period ? ButtonVariant.Primary : ButtonVariant.Ghost}
+          variant={option === period ? ButtonVariant.Soft : ButtonVariant.Quiet}
           aria-pressed={option === period}
           onClick={() => onChange(option)}
         >

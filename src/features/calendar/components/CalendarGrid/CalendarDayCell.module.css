@@ -1,39 +1,39 @@
 .cell {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--s-1);
   min-height: 104px;
-  padding: var(--space-2);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-block);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  padding: var(--s-2);
+  border: 2px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.15s ease;
 }
 
 .cell:hover {
-  border-color: var(--color-ink-muted);
+  border-color: var(--muted);
 }
 
 .cell[data-current-month='false'] {
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--muted);
 }
 
 .cell[aria-pressed='true'] {
-  border-color: var(--color-ink);
-  box-shadow: 4px 4px 0 var(--color-ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .cell:focus-visible {
-  outline: 3px solid var(--color-action);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 .number {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 800;
 }
@@ -43,9 +43,9 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-pill);
-  background: var(--color-action);
-  color: var(--color-on-action);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .outfits {
@@ -57,10 +57,10 @@
 
 .outfit {
   overflow: hidden;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--candy-green);
-  color: var(--color-on-candy);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--ink);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -68,12 +68,12 @@
 }
 
 .cell[data-planned='true'] .outfit {
-  border: 1px dashed var(--color-wanted);
-  background: var(--candy-violet);
+  border: 1px dashed var(--accent-ink);
+  background: var(--accent-soft);
 }
 
 .more {
-  color: var(--color-ink-muted);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 700;
 }

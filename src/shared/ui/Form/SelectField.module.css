@@ -1,6 +1,6 @@
 .field {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .inline {
@@ -9,26 +9,54 @@
 
 .stacked {
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 6px;
 }
 
 .label {
-  color: var(--field-label-color, var(--color-ink-muted));
-  font-size: 0.875rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
-.select {
-  min-width: 0;
-  max-width: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-ink);
+.stacked .label {
+  color: var(--ink);
 }
 
-.select:hover,
+.control {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-size: 14px;
+  transition:
+    border-color var(--dur-fast),
+    box-shadow var(--dur-fast);
+  padding-right: 36px;
+  appearance: none;
+  cursor: pointer;
+}
+
 .select:focus {
-  border-color: var(--color-ink);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.caret {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
 }

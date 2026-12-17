@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { MAX_COMPARED_OUTFITS } from '../../../../entities/outfit/constants/outfits';
 import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
@@ -32,7 +33,7 @@ export function OutfitComparison({ outfits, items, onClose }: OutfitComparisonPr
             accessibleLabel="Demander l’avis de mes amis sur ces tenues"
           />
         )}
-        <Button variant={ButtonVariant.Ghost} onClick={onClose}>
+        <Button variant={ButtonVariant.Quiet} onClick={onClose}>
           Fermer la comparaison
         </Button>
       </div>

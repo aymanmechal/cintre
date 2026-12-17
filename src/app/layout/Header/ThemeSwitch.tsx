@@ -1,10 +1,12 @@
-import { THEME_SWITCH_ICONS, THEME_SWITCH_LABELS } from '../../../features/theme/constants/theme';
+import { MoonIcon, SunIcon } from '@phosphor-icons/react';
+import { Theme, THEME_SWITCH_LABELS } from '../../../features/theme/constants/theme';
 import { useTheme } from '../../../features/theme/context/useTheme';
 import styles from './ThemeSwitch.module.css';
 
 export function ThemeSwitch() {
   const { theme, toggleTheme } = useTheme();
   const label = THEME_SWITCH_LABELS[theme];
+  const Icon = theme === Theme.Light ? MoonIcon : SunIcon;
 
   return (
     <button
@@ -14,7 +16,10 @@ export function ThemeSwitch() {
       title={label}
       onClick={toggleTheme}
     >
-      <span aria-hidden="true">{THEME_SWITCH_ICONS[theme]}</span>
+      <Icon className={styles.icon} aria-hidden="true" />
+      <span className={styles.text} aria-hidden="true">
+        {theme === Theme.Light ? 'Sombre' : 'Clair'}
+      </span>
     </button>
   );
 }

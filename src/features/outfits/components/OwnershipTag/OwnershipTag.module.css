@@ -1,17 +1,16 @@
 .tag {
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  color: var(--color-on-status);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  color: var(--surface);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .owned {
-  background: var(--color-owned);
+  background: var(--mint);
 }
 
 .wanted {
-  background: var(--color-wanted);
+  background: var(--accent-ink);
 }

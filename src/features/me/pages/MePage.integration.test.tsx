@@ -15,7 +15,14 @@ describe('Moi', () => {
 
   it('regroupe les pages secondaires', () => {
     renderApp('/moi');
-    for (const name of [/Mon style/, /Mes chiffres/, /Mon bilan/, /Mon lookbook/, /Mon compte/]) {
+    for (const name of [
+      /Catalogue/,
+      /Mon style/,
+      /Mes chiffres/,
+      /Mon bilan/,
+      /Mon lookbook/,
+      /Mon compte/,
+    ]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
     expect(screen.getByRole('link', { name: /Corbeille/ })).toHaveAttribute('href', '/corbeille');

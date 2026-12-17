@@ -1,6 +1,7 @@
 import { useColorFields } from '../../hooks/useColorFields';
 import type { ChangePieceFormField, PieceFormValues } from '../../types/pieceForm';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { ColorPicker } from '../ColorPicker/ColorPicker';
 import styles from './ColorFields.module.css';
 
@@ -29,12 +30,12 @@ export function ColorFields({ values, onChange }: ColorFieldsProps) {
             disabledColor={values.color}
             onChange={changeSecondaryColor}
           />
-          <Button variant={ButtonVariant.Ghost} className={styles.action} onClick={removeSecondary}>
+          <Button variant={ButtonVariant.Quiet} className={styles.action} onClick={removeSecondary}>
             Retirer la couleur secondaire
           </Button>
         </>
       ) : (
-        <Button variant={ButtonVariant.Ghost} className={styles.action} onClick={openSecondary}>
+        <Button variant={ButtonVariant.Quiet} className={styles.action} onClick={openSecondary}>
           + Ajouter une couleur secondaire
         </Button>
       )}

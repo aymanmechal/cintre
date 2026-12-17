@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { MAX_WISH_LENGTH, STYLIST_EXAMPLES } from '../../constants/stylist';
 import styles from './StylistForm.module.css';
 
@@ -39,7 +40,7 @@ export function StylistForm({ wish, isThinking, onWishChange, onSubmit }: Stylis
       </div>
       <Button
         type="submit"
-        variant={ButtonVariant.Action}
+        variant={ButtonVariant.Primary}
         disabled={isThinking || wish.trim() === ''}
       >
         🪄 Compose-moi une tenue

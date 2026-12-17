@@ -2,36 +2,36 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--s-4);
   height: 100%;
 }
 
 .media {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--piece-type-color, var(--color-surface));
+  border-radius: var(--r-card);
+  background: var(--pedestal);
 }
 
 .badgePosition {
   position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  top: var(--s-4);
+  left: var(--s-4);
 }
 
 .favoritePosition {
   position: absolute;
   z-index: 1;
-  bottom: var(--space-3);
-  left: var(--space-3);
+  bottom: var(--s-4);
+  left: var(--s-4);
 }
 
 .body {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0 var(--space-1);
+  gap: var(--s-4);
+  padding: 0 var(--s-1);
 }
 
 .text {
@@ -44,21 +44,19 @@
 .meta {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--s-2);
 }
 
 .brand {
-  color: var(--color-ink-muted);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .price {
   flex-shrink: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 1.125rem;
-  font-stretch: var(--font-stretch-condensed);
   font-weight: 800;
 }

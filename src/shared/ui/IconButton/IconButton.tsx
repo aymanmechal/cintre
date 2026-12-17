@@ -1,21 +1,30 @@
+import type { Icon } from '@phosphor-icons/react';
+import { IconButtonTone } from './iconButtonTone';
 import styles from './IconButton.module.css';
 
 interface IconButtonProps {
-  icon: string;
+  icon: Icon;
   label: string;
   onClick: () => void;
+  tone?: IconButtonTone;
+  isSmall?: boolean;
 }
 
-export function IconButton({ icon, label, onClick }: IconButtonProps) {
+/** Bouton d'icône seule : le libellé sert de nom accessible et d'infobulle. */
+export function IconButton({
+  icon: Icon,
+  label,
+  onClick,
+  tone = IconButtonTone.Neutral,
+  isSmall = false,
+}: IconButtonProps) {
+  const classNames = [styles.iconButton, styles[tone], isSmall && styles.small]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <button
-      className={`${styles.iconButton} ${styles.danger}`}
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-    >
-      <span aria-hidden="true">{icon}</span>
+    <button className={classNames} type="button" aria-label={label} title={label} onClick={onClick}>
+      <Icon aria-hidden="true" />
     </button>
   );
 }

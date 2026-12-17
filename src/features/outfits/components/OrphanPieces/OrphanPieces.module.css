@@ -1,7 +1,7 @@
 .details {
-  padding: var(--space-4) var(--space-5);
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius-card);
+  padding: var(--s-5) var(--s-6);
+  border: 2px dashed var(--line);
+  border-radius: var(--r-card);
 }
 
 .summary {
@@ -10,8 +10,8 @@
 }
 
 .message {
-  margin-top: var(--space-2);
-  color: var(--color-ink-muted);
+  margin-top: var(--s-2);
+  color: var(--muted);
 }
 
 .list {
@@ -19,18 +19,17 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
+  gap: var(--s-2);
+  margin-top: var(--s-4);
 }
 
 .link {
   display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
   color: inherit;
   font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
 }

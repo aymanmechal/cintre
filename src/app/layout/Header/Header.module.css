@@ -1,34 +1,73 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--color-bg);
+  z-index: 20;
+}
+
+/* Le flou vit sur un pseudo-élément : sur l'en-tête lui-même, il piégerait
+   la barre d'onglets en position fixe. */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
+  gap: var(--s-2);
+  padding: 10px var(--s-4);
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: auto;
+.inner > :first-child {
+  margin-right: auto;
 }
 
-@media (max-width: 720px) {
-  .inner {
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
-    padding: var(--space-2) var(--space-3);
+@media (max-width: 899px) {
+  /* Ordre visuel sur téléphone : logo, thème, ajouter. */
+  .inner > :last-child {
+    order: 1;
   }
 
-  .actions {
-    margin-left: auto;
+  .inner > :nth-child(2) {
+    order: 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    position: static;
+    background: var(--sunk);
+  }
+
+  .header::before {
+    content: none;
+  }
+
+  .inner {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    height: 100vh;
+    padding: var(--s-5) var(--s-3);
+  }
+
+  .inner > :first-child {
+    margin: 0 0 var(--s-5);
+    padding: 2px 8px;
+  }
+
+  .inner > :nth-child(2) {
+    margin-bottom: var(--s-5);
+  }
+
+  .inner > :last-child {
+    margin-top: auto;
   }
 }

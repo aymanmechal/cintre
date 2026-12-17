@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { useMyShares } from '../../hooks/useMyShares';
 import { formatVoteSummary } from '../../utils/sharing';
 import styles from './MySharesPanel.module.css';
@@ -18,7 +19,7 @@ export function MySharesPanel() {
           <li key={share.id} className={styles.row}>
             <span className={styles.title}>{share.title}</span>
             <span className={styles.votes}>{formatVoteSummary(share.votes)}</span>
-            <Button variant={ButtonVariant.Ghost} onClick={() => copy(share.id)}>
+            <Button variant={ButtonVariant.Quiet} onClick={() => copy(share.id)}>
               {copiedId === share.id ? 'Copié ✓' : 'Copier le lien'}
             </Button>
             <Button

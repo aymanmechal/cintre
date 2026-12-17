@@ -1,5 +1,4 @@
 .error {
-  color: var(--color-danger);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  color: var(--danger);
+  font-size: var(--text-sm);
 }

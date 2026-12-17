@@ -26,15 +26,15 @@ describe('Tenues : liste', () => {
     expect(outfitNames()).toEqual(['Tenue 6', 'Tenue 5', 'Tenue 4', 'Tenue 3']);
     expect(screen.getByText('Page 1 sur 2')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Suivant →' }));
+    await user.click(screen.getByRole('button', { name: 'Suivant' }));
     expect(outfitNames()).toEqual(['Tenue 2', 'Tenue 1']);
-    expect(screen.getByRole('button', { name: 'Suivant →' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Suivant' })).toBeDisabled();
   });
 
   it('cherche une tenue et revient à la première page', async () => {
     const { user } = renderApp('/tenues', { wardrobe: WARDROBE, outfits: OUTFITS });
     await openMyOutfitsTab(user);
-    await user.click(screen.getByRole('button', { name: 'Suivant →' }));
+    await user.click(screen.getByRole('button', { name: 'Suivant' }));
     await user.type(screen.getByLabelText('Rechercher une tenue'), 'tenue 2');
 
     expect(outfitNames()).toEqual(['Tenue 2']);

@@ -1,17 +1,16 @@
 import { Link, type LinkProps } from 'react-router';
-import { ButtonVariant } from './Button';
-import styles from './Button.module.css';
+import { ButtonSize, ButtonVariant, buttonClassName } from './buttonStyle';
 
 interface ButtonLinkProps extends LinkProps {
   variant?: ButtonVariant;
+  size?: ButtonSize;
 }
 
 export function ButtonLink({
-  variant = ButtonVariant.Primary,
+  variant = ButtonVariant.Soft,
+  size = ButtonSize.Medium,
   className,
   ...props
 }: ButtonLinkProps) {
-  const classNames = [styles.button, styles[variant], className].filter(Boolean).join(' ');
-
-  return <Link className={classNames} {...props} />;
+  return <Link className={buttonClassName(variant, size, className)} {...props} />;
 }

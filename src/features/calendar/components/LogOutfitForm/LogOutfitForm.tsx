@@ -1,5 +1,6 @@
 import { useLogOutfitWorn } from '../../hooks/useLogOutfitWorn';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { FormFeedback } from '../../../../shared/ui/FormFeedback/FormFeedback';
 import { FeedbackTone } from '../../../../shared/ui/FormFeedback/feedbackTone';
 import { OutfitSelect } from './OutfitSelect';
@@ -21,7 +22,7 @@ export function LogOutfitForm({ date }: LogOutfitFormProps) {
           🔁 Déjà portés cette semaine : {form.repeatedLabels.join(', ')}
         </p>
       )}
-      <Button type="submit" variant={ButtonVariant.Action}>
+      <Button type="submit" variant={ButtonVariant.Primary}>
         {form.isPlanning ? 'Prévoir cette tenue' : 'Ajouter au calendrier'}
       </Button>
       {form.hasJustSaved && (

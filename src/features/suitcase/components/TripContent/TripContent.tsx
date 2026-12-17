@@ -5,7 +5,8 @@ import { formatTripTitle } from '../../utils/tripDates';
 import { PackingList } from '../PackingList/PackingList';
 import { TripDays } from '../TripDays/TripDays';
 import { TripForecast } from '../TripForecast/TripForecast';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import styles from './TripContent.module.css';
 
 interface TripContentProps {
@@ -33,7 +34,7 @@ export function TripContent({ suitcase, onToggle, onReset }: TripContentProps) {
       {plan === null && !forecast.isLoading && (
         <p className={styles.empty}>{NOT_ENOUGH_PIECES_MESSAGE}</p>
       )}
-      <Button variant={ButtonVariant.Ghost} className={styles.reset} onClick={onReset}>
+      <Button variant={ButtonVariant.Quiet} className={styles.reset} onClick={onReset}>
         Nouvelle valise
       </Button>
     </div>

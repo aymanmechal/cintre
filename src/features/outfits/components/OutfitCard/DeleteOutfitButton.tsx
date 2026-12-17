@@ -1,7 +1,7 @@
 import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import { TrashIcon } from '@phosphor-icons/react';
 import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
-
-const DELETE_ICON = '✕';
+import { IconButtonTone } from '../../../../shared/ui/IconButton/iconButtonTone';
 
 interface DeleteOutfitButtonProps {
   outfitId: string;
@@ -13,7 +13,8 @@ export function DeleteOutfitButton({ outfitId, outfitName }: DeleteOutfitButtonP
 
   return (
     <IconButton
-      icon={DELETE_ICON}
+      icon={TrashIcon}
+      tone={IconButtonTone.Danger}
       label={`Supprimer la tenue ${outfitName}`}
       onClick={() => deleteOutfit(outfitId)}
     />

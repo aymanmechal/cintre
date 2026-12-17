@@ -1,6 +1,7 @@
 import { CROP_MAX_MARGIN } from '../../../../shared/photos/constants/crop';
 import { toClipPath } from '../../../../shared/photos/utils/cropBox';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { CROP_SIDES, PHOTO_CROP_MESSAGES, PhotoCropStatus } from '../../constants/photoCrop';
 import { usePhotoCrop } from '../../hooks/usePhotoCrop';
 import styles from './PhotoCrop.module.css';
@@ -17,7 +18,7 @@ export function PhotoCrop({ photoId, imageUrl, onCropped }: PhotoCropProps) {
 
   if (!crop.isOpen) {
     return (
-      <Button variant={ButtonVariant.Ghost} onClick={crop.open}>
+      <Button variant={ButtonVariant.Quiet} onClick={crop.open}>
         ✂️ Rogner la photo
       </Button>
     );
@@ -52,11 +53,11 @@ export function PhotoCrop({ photoId, imageUrl, onCropped }: PhotoCropProps) {
       )}
       <div className={styles.actions}>
         {isEditing && (
-          <Button variant={ButtonVariant.Action} onClick={crop.apply}>
+          <Button variant={ButtonVariant.Primary} onClick={crop.apply}>
             Rogner
           </Button>
         )}
-        <Button variant={ButtonVariant.Ghost} onClick={crop.close}>
+        <Button variant={ButtonVariant.Quiet} onClick={crop.close}>
           Annuler
         </Button>
       </div>

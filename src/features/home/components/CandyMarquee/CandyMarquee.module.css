@@ -1,11 +1,11 @@
 .marquee {
   overflow: hidden;
-  padding: var(--space-3) 0;
+  padding: var(--s-4) 0;
 }
 
 .track {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--s-4);
   width: max-content;
   padding: 0;
   list-style: none;
@@ -18,6 +18,6 @@
 
 @keyframes scroll {
   to {
-    transform: translateX(calc(-50% - var(--space-3) / 2));
+    transform: translateX(calc(-50% - var(--s-4) / 2));
   }
 }

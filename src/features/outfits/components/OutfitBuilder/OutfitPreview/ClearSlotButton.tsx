@@ -1,6 +1,5 @@
+import { XIcon } from '@phosphor-icons/react';
 import { IconButton } from '../../../../../shared/ui/IconButton/IconButton';
-
-const CLEAR_ICON = '×';
 
 interface ClearSlotButtonProps {
   pieceTitle: string;
@@ -8,5 +7,5 @@ interface ClearSlotButtonProps {
 }
 
 export function ClearSlotButton({ pieceTitle, onClear }: ClearSlotButtonProps) {
-  return <IconButton icon={CLEAR_ICON} label={`Retirer ${pieceTitle}`} onClick={onClear} />;
+  return <IconButton icon={XIcon} label={`Retirer ${pieceTitle}`} onClick={onClear} />;
 }

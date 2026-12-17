@@ -3,7 +3,8 @@ import {
   countDaysBeforePurge,
   formatDaysBeforePurge,
 } from '../../../../entities/piece/utils/trash';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './TrashedItemCard.module.css';
 
@@ -25,7 +26,7 @@ export function TrashedItemCard({ trashedItem, today, onRestore }: TrashedItemCa
       <p className={styles.delay}>
         {formatDaysBeforePurge(countDaysBeforePurge(trashedItem, today))}
       </p>
-      <Button variant={ButtonVariant.Primary} onClick={() => onRestore(piece.id)}>
+      <Button variant={ButtonVariant.Soft} onClick={() => onRestore(piece.id)}>
         Restaurer
       </Button>
     </article>

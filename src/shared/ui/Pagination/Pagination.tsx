@@ -1,4 +1,6 @@
-import { Button, ButtonVariant } from '../Button/Button';
+import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
+import { Button } from '../Button/Button';
+import { ButtonVariant } from '../Button/buttonStyle';
 import styles from './Pagination.module.css';
 
 interface PaginationProps {
@@ -13,14 +15,16 @@ export function Pagination({ page, pageCount, onPrevious, onNext }: PaginationPr
 
   return (
     <nav className={styles.pagination} aria-label="Pagination">
-      <Button variant={ButtonVariant.Ghost} disabled={page <= 1} onClick={onPrevious}>
-        ← Précédent
+      <Button variant={ButtonVariant.Quiet} disabled={page <= 1} onClick={onPrevious}>
+        <CaretLeftIcon aria-hidden="true" />
+        Précédent
       </Button>
       <p className={styles.position}>
         Page {page} sur {pageCount}
       </p>
-      <Button variant={ButtonVariant.Ghost} disabled={page >= pageCount} onClick={onNext}>
-        Suivant →
+      <Button variant={ButtonVariant.Quiet} disabled={page >= pageCount} onClick={onNext}>
+        Suivant
+        <CaretRightIcon aria-hidden="true" />
       </Button>
     </nav>
   );

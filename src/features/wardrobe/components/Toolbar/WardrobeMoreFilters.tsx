@@ -1,6 +1,7 @@
 import { SEASON_OPTIONS } from '../../../../entities/piece/constants/seasonOptions';
 import { toSeason } from '../../../../entities/piece/utils/seasons';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { CheckboxField } from '../../../../shared/ui/Form/CheckboxField';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import type { SelectOption } from '../../../../shared/ui/Form/selectOption';
@@ -75,7 +76,7 @@ export function WardrobeMoreFilters({ viewState }: WardrobeMoreFiltersProps) {
           onChange={viewState.changeGrouping}
         />
         {hasActiveFilters(view) && (
-          <Button variant={ButtonVariant.Ghost} onClick={viewState.resetFilters}>
+          <Button variant={ButtonVariant.Quiet} onClick={viewState.resetFilters}>
             Effacer les filtres
           </Button>
         )}

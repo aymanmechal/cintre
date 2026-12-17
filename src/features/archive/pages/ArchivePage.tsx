@@ -1,3 +1,4 @@
+import { ArchiveIcon } from '@phosphor-icons/react';
 import { ROUTES } from '../../../shared/routes';
 import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
 import { EmptyState } from '../../../shared/ui/EmptyState/EmptyState';
@@ -19,6 +20,7 @@ export function ArchivePage() {
       />
       {archive.length === 0 ? (
         <EmptyState
+          icon={ArchiveIcon}
           title="Rien d’archivé"
           message="Quand tu vends ou donnes une pièce, elle atterrit ici."
           action={<ButtonLink to={ROUTES.wardrobe}>Retour à ma garde-robe</ButtonLink>}

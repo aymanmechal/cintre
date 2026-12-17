@@ -1,18 +1,17 @@
 .badge {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
+  padding: var(--s-1) var(--s-4);
+  border-radius: var(--r-pill);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .prete {
-  background: var(--color-success);
-  color: var(--color-on-status);
+  background: var(--mint);
+  color: var(--surface);
 }
 
 .objectif {
-  background: var(--candy-yellow);
-  color: var(--color-on-candy);
+  background: var(--accent-soft);
+  color: var(--ink);
 }

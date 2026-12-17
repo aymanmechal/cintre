@@ -1,17 +1,22 @@
-import { DEFAULT_THEME, Theme, THEMES } from '../constants/theme';
+import { SYSTEM_DARK_QUERY, Theme, THEMES } from '../constants/theme';
 import { readJsonFromStorage, writeJsonToStorage } from '../../../shared/utils/storage';
 
 function isTheme(value: unknown): value is Theme {
   return THEMES.some((theme) => theme === value);
 }
 
-export function loadStoredTheme(storageKey: string): Theme {
+/** Le thème choisi par l'utilisateur, ou `null` s'il n'a jamais choisi. */
+export function loadStoredTheme(storageKey: string): Theme | null {
   const storedTheme = readJsonFromStorage(storageKey);
-  return isTheme(storedTheme) ? storedTheme : DEFAULT_THEME;
+  return isTheme(storedTheme) ? storedTheme : null;
 }
 
 export function saveTheme(storageKey: string, theme: Theme): void {
   writeJsonToStorage(storageKey, theme);
+}
+
+export function getSystemTheme(): Theme {
+  return window.matchMedia(SYSTEM_DARK_QUERY).matches ? Theme.Dark : Theme.Light;
 }
 
 export function applyThemeToDocument(theme: Theme): void {

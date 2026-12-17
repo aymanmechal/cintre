@@ -1,66 +1,130 @@
+/* Jetons Ay (skill ma-da, DA.md section 12), copiés tels quels. */
 :root {
   color-scheme: light;
 
-  --candy-blue: #5b78ff;
-  --candy-orange: #ff7a3d;
-  --candy-pink: #ff9ec7;
-  --candy-green: #3dd68c;
-  --candy-yellow: #ffd23f;
-  --candy-sky: #5cc8ff;
-  --candy-violet: #b18cff;
-  --candy-lime: #c8f169;
-  --candy-mint: #7be0c3;
-  --candy-coral: #ff6b6b;
+  --bg: #fbe2d3; /* fond de page */
+  --surface: #fff6ef; /* cartes, panneaux, fenêtres */
+  --sunk: #f6d3c0; /* zones en creux : barre latérale, pistes */
+  --line: #f0cdb9; /* filets, bordures */
+  --ink: #2b1b14; /* texte principal */
+  --muted: #6e5246; /* texte secondaire */
+  --accent: #ff6b45; /* corail : fonds de boutons, coches, barres */
+  --accent-ink: #a4381a; /* corail lisible en texte */
+  --on-accent: #2a1004; /* texte posé sur le corail, jamais du blanc */
+  --accent-soft: #ffd2bf; /* étiquettes, sélection, halo de focus */
+  --mint: #1a6b4f; /* réussite, « en ligne » */
+  --mint-fill: #5fd3a6;
+  --danger: #b4234f; /* framboise : erreurs, suppression */
+  --warn: #8a5a00;
+  --shadow-rgb: 120 50 20; /* ombres brun-pêche, jamais grises */
 
-  --color-bg: #fff6e9;
-  --color-surface: #ffffff;
-  --color-ink: #0b2233;
-  --color-ink-muted: rgb(11 34 51 / 62%);
-  --color-border: #ecdcc4;
-  --color-primary: #213ded;
-  --color-on-primary: #ffffff;
-  --color-action: #ff5a1f;
-  --color-on-action: #ffffff;
-  --color-on-candy: #0b2233;
-  --color-cream: #fff6e9;
-  --color-white: #ffffff;
-  --color-success: #00b181;
-  --color-owned: #00b181;
-  --color-wanted: #8b3dff;
-  --color-danger: #d7263d;
-  --color-on-status: #ffffff;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+  --font-text: 'Instrument Sans', ui-sans-serif, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --title-sm: 20px;
+  --title-md: 26px;
+  --title-lg: 34px;
+  --title-xl: clamp(44px, 6vw, 80px);
 
-  --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Instrument Sans', system-ui, sans-serif;
-  --font-stretch-condensed: 75%;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 112px;
 
-  --radius-block: 12px;
-  --radius-card: 28px;
-  --radius-pill: 9999px;
+  --r-xs: 6px;
+  --r-ctl: 10px;
+  --r-card: 12px;
+  --r-win: 18px;
+  --r-pill: 999px;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 40px;
-  --space-6: 64px;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-rgb) / 0.08);
+  --shadow-2:
+    0 2px 4px rgb(var(--shadow-rgb) / 0.06), 0 8px 20px -8px rgb(var(--shadow-rgb) / 0.22);
+  --shadow-3:
+    0 2px 6px rgb(var(--shadow-rgb) / 0.08), 0 22px 52px -18px rgb(var(--shadow-rgb) / 0.32);
 
-  --shadow-soft: 0 18px 40px -18px rgb(11 34 51 / 35%);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 220ms;
+  --dur-slow: 380ms;
 
-  --sticker-tilt: -4deg;
-
-  --container-max: 1200px;
+  /* Cintré, dérivés des jetons Ay */
+  --pedestal: var(--sunk); /* fond derrière une pièce */
+  --field-bg: var(--bg); /* fond des champs */
+  --logo-bg: #2b1b14;
+  --logo-a: #fbe2d3;
+  --page-max: 1180px;
 }
 
+/* Sombre : brun encre chaud, corail un peu plus clair */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --color-bg: #0b1722;
-  --color-surface: #132636;
-  --color-ink: #fff6e9;
-  --color-ink-muted: rgb(255 246 233 / 66%);
-  --color-border: #22384c;
-  --color-primary: #8a9cff;
-  --color-on-primary: #0b1722;
-  --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / 70%);
+  --bg: #1c1512;
+  --surface: #261d18;
+  --sunk: #17110e;
+  --line: #3a2c25;
+  --ink: #f4e9de;
+  --muted: #b5a193;
+  --accent: #ff7650;
+  --accent-ink: #ff9a7a;
+  --on-accent: #2a1004;
+  --accent-soft: #4a2519;
+  --mint: #5fd3a6;
+  --mint-fill: #5fd3a6;
+  --danger: #ff7d9c;
+  --warn: #f2b544;
+  --shadow-rgb: 0 0 0;
+
+  /* Cintré */
+  --pedestal: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--surface) 84%, var(--ink)) 93%,
+    var(--accent)
+  );
+  --field-bg: var(--sunk);
+  --logo-bg: #fff6ef;
+  --logo-a: #2b1b14;
+}
+
+/* Avant que l'app ait choisi un thème, on suit le système. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #1c1512;
+    --surface: #261d18;
+    --sunk: #17110e;
+    --line: #3a2c25;
+    --ink: #f4e9de;
+    --muted: #b5a193;
+    --accent: #ff7650;
+    --accent-ink: #ff9a7a;
+    --on-accent: #2a1004;
+    --accent-soft: #4a2519;
+    --mint: #5fd3a6;
+    --mint-fill: #5fd3a6;
+    --danger: #ff7d9c;
+    --warn: #f2b544;
+    --shadow-rgb: 0 0 0;
+
+    /* Cintré */
+    --pedestal: color-mix(
+      in srgb,
+      color-mix(in srgb, var(--surface) 84%, var(--ink)) 93%,
+      var(--accent)
+    );
+    --field-bg: var(--sunk);
+    --logo-bg: #fff6ef;
+    --logo-a: #2b1b14;
+  }
 }

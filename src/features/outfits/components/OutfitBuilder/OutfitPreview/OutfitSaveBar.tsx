@@ -1,5 +1,6 @@
 import { buildMissingPiecesHint } from '../../../../../entities/outfit/utils/outfits';
-import { Button, ButtonVariant } from '../../../../../shared/ui/Button/Button';
+import { Button } from '../../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../../shared/ui/Button/buttonStyle';
 import { FormFeedback } from '../../../../../shared/ui/FormFeedback/FormFeedback';
 import { FeedbackTone } from '../../../../../shared/ui/FormFeedback/feedbackTone';
 import styles from './OutfitSaveBar.module.css';
@@ -23,7 +24,7 @@ export function OutfitSaveBar({
     <div className={styles.saveBar}>
       <Button
         type="submit"
-        variant={ButtonVariant.Action}
+        variant={ButtonVariant.Primary}
         className={styles.submit}
         disabled={isMissingPieces || isDuplicate}
         aria-describedby={isMissingPieces ? HINT_ID : undefined}

@@ -1,5 +1,6 @@
 import { AppFeature } from '../../../../shared/constants/features';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { isFeatureVisible } from '../../../../shared/utils/featureFlags';
 import { useDemoMode } from '../../hooks/useDemoMode';
 import styles from './DemoModeCard.module.css';
@@ -13,7 +14,7 @@ export function DemoModeCard() {
     return (
       <section className={styles.card} aria-label="Mode démo">
         <p className={styles.text}>Tu explores la garde-robe de démo.</p>
-        <Button variant={ButtonVariant.Ghost} onClick={stopDemo}>
+        <Button variant={ButtonVariant.Quiet} onClick={stopDemo}>
           Retirer la démo
         </Button>
       </section>
@@ -27,7 +28,7 @@ export function DemoModeCard() {
       <p className={styles.text}>
         Pas encore de pièces ? Découvre Cintré avec une garde-robe fictive.
       </p>
-      <Button variant={ButtonVariant.Action} onClick={startDemo}>
+      <Button variant={ButtonVariant.Primary} onClick={startDemo}>
         Essayer avec une démo
       </Button>
     </section>

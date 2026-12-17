@@ -1,7 +1,8 @@
 import type { ArchivedItem } from '../../../../entities/piece/types/wardrobe';
 import { ARCHIVE_REASON_LABELS } from '../../../../entities/piece/constants/wardrobe';
 import { formatCalendarDate } from '../../../../entities/piece/utils/wornDates';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './ArchivedItemCard.module.css';
 
@@ -24,7 +25,7 @@ export function ArchivedItemCard({ archivedItem, today, onUnarchive }: ArchivedI
         {ARCHIVE_REASON_LABELS[archivedItem.reason]} ·{' '}
         {formatCalendarDate(archivedItem.archivedOn, today)}
       </p>
-      <Button variant={ButtonVariant.Primary} onClick={() => onUnarchive(piece.id)}>
+      <Button variant={ButtonVariant.Soft} onClick={() => onUnarchive(piece.id)}>
         Remettre dans l’armoire
       </Button>
     </article>

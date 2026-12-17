@@ -8,11 +8,11 @@
   flex-basis: 100%;
   order: 1;
   font-size: 0.875rem;
-  color: var(--color-ink-muted);
+  color: var(--muted);
 }
 
 .failed {
-  color: var(--color-danger);
+  color: var(--danger);
 }
 
 .message:empty,

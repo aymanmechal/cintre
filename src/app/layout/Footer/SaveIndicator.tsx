@@ -4,12 +4,11 @@ import styles from './Footer.module.css';
 
 export function SaveIndicator() {
   const status = useSaveStatus();
+  const failed = status === SaveStatus.Failed;
 
   return (
-    <p
-      className={status === SaveStatus.Failed ? styles.saveFailed : styles.saveOk}
-      aria-live="polite"
-    >
+    <p className={failed ? styles.saveFailed : styles.save} aria-live="polite">
+      {status !== SaveStatus.Waiting && <span className={styles.dot} aria-hidden="true" />}
       {SAVE_STATUS_MESSAGES[status]}
     </p>
   );

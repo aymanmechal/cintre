@@ -1,19 +1,19 @@
 .thumbnail {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--s-1);
   width: 96px;
 }
 
 .media {
   display: block;
   overflow: hidden;
-  border-radius: var(--radius-block);
-  background: var(--piece-type-color, var(--color-bg));
+  border-radius: var(--r-card);
+  background: var(--pedestal);
 }
 
 .thumbnail[data-status='wanted'] .media {
-  outline: 2px dashed var(--color-wanted);
+  outline: 2px dashed var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -22,5 +22,4 @@
   font-size: 0.75rem;
   white-space: nowrap;
   text-overflow: ellipsis;
-  text-transform: uppercase;
 }

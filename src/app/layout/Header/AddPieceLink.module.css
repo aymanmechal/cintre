@@ -1,0 +1,30 @@
+.link {
+  padding: 7px 12px;
+  font-size: var(--text-sm);
+}
+
+/* Sur téléphone, le bouton dit seulement « Ajouter » ; son nom reste complet. */
+.long {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .link {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .long {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}

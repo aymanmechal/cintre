@@ -1,10 +1,10 @@
 .button {
   align-self: flex-start;
-  padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  padding: var(--s-4) var(--s-5);
+  border: 2px solid var(--accent-ink);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--ink);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -16,6 +16,6 @@
 }
 
 .button:focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }

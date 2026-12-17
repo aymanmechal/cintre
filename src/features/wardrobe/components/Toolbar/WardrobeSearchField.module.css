@@ -6,36 +6,36 @@
 
 .icon {
   position: absolute;
-  left: var(--space-3);
+  left: var(--s-4);
   pointer-events: none;
 }
 
 .input {
   width: 100%;
   min-height: 2.75rem;
-  padding: var(--space-2) 2.75rem;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  padding: var(--s-2) 2.75rem;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .input::placeholder {
-  color: var(--color-ink-muted);
+  color: var(--muted);
 }
 
 .input:hover,
 .input:focus {
-  border-color: var(--color-ink);
+  border-color: var(--ink);
 }
 
 .clear {
   position: absolute;
-  right: var(--space-1);
+  right: var(--s-1);
   width: 2.75rem;
   height: 2.75rem;
   border: none;
   background: transparent;
-  color: var(--color-ink-muted);
+  color: var(--muted);
   cursor: pointer;
 }

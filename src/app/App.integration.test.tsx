@@ -6,7 +6,9 @@ import { renderApp } from '../test/renderApp';
 describe('Navigation', () => {
   it('navigue entre les pages avec le menu', async () => {
     const { user } = renderApp('/');
-    await user.click(screen.getByRole('link', { name: 'Catalogue' }));
+    await user.click(screen.getByRole('link', { name: 'Moi' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Moi' })).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /Catalogue/ }));
     expect(
       await screen.findByRole('heading', { level: 1, name: /Catalogue/i }),
     ).toBeInTheDocument();

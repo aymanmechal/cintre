@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { FieldError } from '../../../../shared/ui/Form/FieldError';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';
@@ -51,7 +52,7 @@ export function PhotoField({
           />
         </label>
         {photoId && (
-          <Button variant={ButtonVariant.Ghost} onClick={() => onChange(null)}>
+          <Button variant={ButtonVariant.Quiet} onClick={() => onChange(null)}>
             Retirer la photo
           </Button>
         )}

@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../../shared/ui/ConfirmDialog/ConfirmDialog';
 import styles from './EmptyTrashSection.module.css';
 

@@ -1,11 +1,11 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--s-5);
 }
 
 @media (max-width: 720px) {
   .stats {
-    gap: var(--space-2);
+    gap: var(--s-2);
   }
 }

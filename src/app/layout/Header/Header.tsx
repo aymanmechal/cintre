@@ -4,16 +4,15 @@ import { MainNav } from '../Navigation/MainNav';
 import { ThemeSwitch } from './ThemeSwitch';
 import styles from './Header.module.css';
 
+/** Barre du haut sur téléphone, barre latérale sur ordinateur. */
 export function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <Logo />
+        <AddPieceLink />
         <MainNav />
-        <div className={styles.actions}>
-          <ThemeSwitch />
-          <AddPieceLink />
-        </div>
+        <ThemeSwitch />
       </div>
     </header>
   );

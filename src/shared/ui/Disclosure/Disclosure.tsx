@@ -1,3 +1,4 @@
+import { CaretDownIcon } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import styles from './Disclosure.module.css';
 
@@ -21,7 +22,7 @@ export function Disclosure({
     <details className={classNames} open={defaultOpen}>
       <summary className={styles.summary}>
         <span className={labelClassName}>{summary}</span>
-        <span className={styles.chevron} aria-hidden="true" />
+        <CaretDownIcon className={styles.caret} aria-hidden="true" />
       </summary>
       {children}
     </details>

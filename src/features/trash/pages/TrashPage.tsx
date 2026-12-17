@@ -1,3 +1,4 @@
+import { TrashIcon } from '@phosphor-icons/react';
 import { ROUTES } from '../../../shared/routes';
 import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
 import { EmptyState } from '../../../shared/ui/EmptyState/EmptyState';
@@ -20,6 +21,7 @@ export function TrashPage() {
       />
       {trashState.trash.length === 0 ? (
         <EmptyState
+          icon={TrashIcon}
           title="Corbeille vide"
           message="Rien à restaurer pour l’instant."
           action={<ButtonLink to={ROUTES.wardrobe}>Retour à ma garde-robe</ButtonLink>}

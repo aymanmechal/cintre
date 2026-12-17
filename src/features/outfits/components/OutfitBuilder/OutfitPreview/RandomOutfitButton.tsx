@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../../../shared/ui/Button/Button';
+import { Button } from '../../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../../shared/ui/Button/buttonStyle';
 import styles from './RandomOutfitButton.module.css';
 
 interface RandomOutfitButtonProps {
@@ -9,7 +10,7 @@ interface RandomOutfitButtonProps {
 export function RandomOutfitButton({ hasNoIdea, onClick }: RandomOutfitButtonProps) {
   return (
     <div className={styles.wrapper}>
-      <Button variant={ButtonVariant.Ghost} onClick={onClick}>
+      <Button variant={ButtonVariant.Quiet} onClick={onClick}>
         🎲 Tenue aléatoire
       </Button>
       <p className={styles.message} role="status">

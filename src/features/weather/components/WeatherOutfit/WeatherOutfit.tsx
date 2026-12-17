@@ -5,7 +5,8 @@ import { WeatherIdea } from '../WeatherIdea/WeatherIdea';
 import { WeatherPlaceForm } from '../WeatherPlaceForm/WeatherPlaceForm';
 import { WeatherReport } from '../WeatherReport/WeatherReport';
 import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { useDisclosure } from '../../../../shared/hooks/useDisclosure';
 import styles from './WeatherOutfit.module.css';
 
@@ -36,14 +37,14 @@ export function WeatherOutfit() {
           <div className={styles.actions}>
             {weather !== null && (
               <Button
-                variant={ButtonVariant.Action}
+                variant={ButtonVariant.Primary}
                 aria-expanded={idea.isOpen}
                 onClick={idea.toggle}
               >
                 {idea.isOpen ? 'Masquer la tenue' : 'Voir la tenue'}
               </Button>
             )}
-            <Button variant={ButtonVariant.Ghost} onClick={forgetPlace}>
+            <Button variant={ButtonVariant.Quiet} onClick={forgetPlace}>
               Changer de lieu
             </Button>
           </div>

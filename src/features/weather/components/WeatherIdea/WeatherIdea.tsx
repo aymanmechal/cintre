@@ -4,7 +4,8 @@ import type { WeatherSummary } from '../../types/weather';
 import { KeptOutfitMessage } from '../../../outfits/components/OutfitIdeas/KeptOutfitMessage';
 import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import styles from './WeatherIdea.module.css';
 
 interface WeatherIdeaProps {
@@ -39,7 +40,7 @@ export function WeatherIdea({ weather }: WeatherIdeaProps) {
           <div className={styles.actions}>
             <Button onClick={() => keepIdea(idea)}>Garder cette tenue</Button>
             {canShuffle && (
-              <Button variant={ButtonVariant.Ghost} onClick={shuffle}>
+              <Button variant={ButtonVariant.Quiet} onClick={shuffle}>
                 Une autre tenue
               </Button>
             )}

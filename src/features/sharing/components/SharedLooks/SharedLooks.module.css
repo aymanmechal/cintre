@@ -1,7 +1,7 @@
 .looks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--space-4);
+  gap: var(--s-5);
   padding: 0;
   list-style: none;
 }
@@ -9,14 +9,14 @@
 .look {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--s-2);
   margin: 0;
 }
 
 .image {
   width: 100%;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
 }
 
 .caption {

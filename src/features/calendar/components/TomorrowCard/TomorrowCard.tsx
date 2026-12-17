@@ -2,7 +2,8 @@ import {
   AVAILABILITY_LABELS,
   SHOW_AVAILABILITY,
 } from '../../../../entities/piece/constants/wardrobe';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import type { CalendarState } from '../../hooks/useCalendar';
 import { useTomorrowPlan } from '../../hooks/useTomorrowPlan';
 import { formatPieceName } from '../../../../shared/utils/format';
@@ -23,7 +24,7 @@ export function TomorrowCard({ calendar }: TomorrowCardProps) {
       {plan === null ? (
         <>
           <p>Rien de prévu demain.</p>
-          <Button variant={ButtonVariant.Action} onClick={() => calendar.selectDate(tomorrow)}>
+          <Button variant={ButtonVariant.Primary} onClick={() => calendar.selectDate(tomorrow)}>
             Choisir une tenue
           </Button>
         </>

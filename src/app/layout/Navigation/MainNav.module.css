@@ -1,25 +1,35 @@
+/* Téléphone : onglets fixés en bas. Ordinateur : liste dans la barre latérale. */
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  padding: 6px var(--s-2) max(10px, env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
 .navList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   padding: 0;
   list-style: none;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 900px) {
   .nav {
-    order: 1;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav::-webkit-scrollbar {
-    display: none;
+    position: static;
+    padding: 0;
+    background: none;
+    border: none;
+    backdrop-filter: none;
   }
 
   .navList {
-    flex-wrap: nowrap;
-    width: max-content;
+    grid-auto-flow: row;
+    gap: 2px;
   }
 }

@@ -1,5 +1,6 @@
 import type { OutfitIdeasState } from '../../hooks/useIdeasList';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { PageHeader } from '../../../../shared/ui/PageHeader/PageHeader';
 import { IdeaTasteButtons } from './IdeaTasteButtons';
 import { KeptOutfitMessage } from './KeptOutfitMessage';
@@ -35,7 +36,7 @@ export function OutfitIdeasView({ ideas, subtitle }: OutfitIdeasViewProps) {
         </ul>
       )}
       {ideas.hasMoreIdeas && (
-        <Button variant={ButtonVariant.Ghost} className={styles.more} onClick={ideas.showMoreIdeas}>
+        <Button variant={ButtonVariant.Quiet} className={styles.more} onClick={ideas.showMoreIdeas}>
           Encore des idées
         </Button>
       )}

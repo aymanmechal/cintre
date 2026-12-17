@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import type { AuthUser } from '../../types/auth';
 import styles from './AccountSummary.module.css';
 
@@ -20,7 +21,7 @@ export function AccountSummary({ user, syncStatus, onSignOut }: AccountSummaryPr
       <p className={styles.email}>
         En te déconnectant, ta garde-robe quitte ce téléphone mais reste en ligne.
       </p>
-      <Button variant={ButtonVariant.Ghost} onClick={onSignOut}>
+      <Button variant={ButtonVariant.Quiet} onClick={onSignOut}>
         Me déconnecter
       </Button>
     </article>

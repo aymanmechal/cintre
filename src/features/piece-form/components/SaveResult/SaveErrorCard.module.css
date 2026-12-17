@@ -1,7 +1,7 @@
 .card {
-  padding: var(--space-4);
-  border-radius: var(--radius-card);
-  background: var(--color-danger);
-  color: var(--color-on-status);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--danger);
+  color: var(--surface);
   font-weight: 600;
 }

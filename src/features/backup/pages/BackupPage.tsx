@@ -1,4 +1,5 @@
-import { Button, ButtonVariant } from '../../../shared/ui/Button/Button';
+import { Button } from '../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../shared/ui/Button/buttonStyle';
 import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog/ConfirmDialog';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
@@ -26,7 +27,11 @@ export function BackupPage() {
           title="Télécharger"
           message="Un fichier avec tes pièces, photos, tenues et ton calendrier."
         >
-          <Button variant={ButtonVariant.Action} disabled={isWorking} onClick={backup.exportBackup}>
+          <Button
+            variant={ButtonVariant.Primary}
+            disabled={isWorking}
+            onClick={backup.exportBackup}
+          >
             Télécharger ma sauvegarde
           </Button>
         </BackupCard>

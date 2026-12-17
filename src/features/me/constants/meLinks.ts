@@ -31,6 +31,14 @@ export const ME_SECTION_TITLES: Record<MeSection, string> = {
 export const ME_LINKS: readonly MeLink[] = [
   {
     section: MeSection.Discover,
+    feature: AppFeature.Catalog,
+    to: ROUTES.catalog,
+    emoji: '🛍️',
+    label: 'Catalogue',
+    description: 'Les boutiques pour trouver ta prochaine pièce',
+  },
+  {
+    section: MeSection.Discover,
     feature: AppFeature.StyleProfile,
     to: ROUTES.styleProfile,
     emoji: '🎭',

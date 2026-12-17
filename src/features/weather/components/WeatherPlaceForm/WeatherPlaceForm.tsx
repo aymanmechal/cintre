@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import styles from './WeatherPlaceForm.module.css';
 
@@ -19,7 +20,7 @@ export function WeatherPlaceForm({ isSearching, onLocate, onSearch }: WeatherPla
 
   return (
     <div className={styles.place}>
-      <Button variant={ButtonVariant.Action} disabled={isSearching} onClick={onLocate}>
+      <Button variant={ButtonVariant.Primary} disabled={isSearching} onClick={onLocate}>
         📍 Utiliser ma position
       </Button>
       <form className={styles.form} onSubmit={submit}>

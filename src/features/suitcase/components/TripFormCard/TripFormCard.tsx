@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { DEFAULT_TRIP_DAYS, TRIP_ERROR_MESSAGES, TripError } from '../../constants/suitcase';
 import type { TripForm } from '../../types/suitcase';
 import { toIsoDate } from '../../../../shared/utils/dates';
-import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { Button } from '../../../../shared/ui/Button/Button';
+import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';
 import styles from './TripFormCard.module.css';
@@ -57,7 +58,7 @@ export function TripFormCard({ error, isSearching, onSubmit }: TripFormCardProps
           {TRIP_ERROR_MESSAGES[error]}
         </p>
       )}
-      <Button type="submit" variant={ButtonVariant.Action} disabled={isSearching}>
+      <Button type="submit" variant={ButtonVariant.Primary} disabled={isSearching}>
         🧳 Préparer ma valise
       </Button>
     </form>

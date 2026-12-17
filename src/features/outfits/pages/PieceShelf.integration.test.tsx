@@ -18,14 +18,14 @@ describe('Créateur de tenues : choix des pièces', () => {
     expect(within(shelf()).getByText('Haut 6')).toBeInTheDocument();
     expect(within(shelf()).queryByText('Haut 7')).not.toBeInTheDocument();
 
-    await user.click(within(shelf()).getByRole('button', { name: 'Suivant →' }));
+    await user.click(within(shelf()).getByRole('button', { name: 'Suivant' }));
     expect(within(shelf()).getByText('Haut 7')).toBeInTheDocument();
     expect(within(shelf()).queryByText('Haut 1')).not.toBeInTheDocument();
   });
 
   it('cherche une pièce et revient à la première page', async () => {
     const { user } = renderApp('/tenues', { wardrobe: TOPS });
-    await user.click(within(shelf()).getByRole('button', { name: 'Suivant →' }));
+    await user.click(within(shelf()).getByRole('button', { name: 'Suivant' }));
     await user.type(screen.getByLabelText('Rechercher une pièce'), 'haut 3');
 
     expect(within(shelf()).getByText('Haut 3')).toBeInTheDocument();
