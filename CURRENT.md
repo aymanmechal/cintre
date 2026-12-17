@@ -20,7 +20,7 @@ Commité en local, **pas poussé**.
 ## Lot 1 : ce qui reste
 
 1. **Vérifier avant de pousser.** Après la dernière retouche, seuls le lint, les types et les tests de `sync`, `auth` et `shared/utils` ont tourné (67 tests verts). Relancer la suite complète et `npm run build`, puis pousser. Pousser `main` déploie en production sur Vercel (`cintre-app.vercel.app`).
-2. **Chercher les tenues perdues en base.** Bloqué : aucune source de base de données n'est connectée dans l'app. Quand elle l'est, lire `public.user_data` (une ligne par compte, colonne `content` en JSON) et regarder si `content.outfits` contient encore des tenues.
+2. **Chercher les tenues perdues en base.** La source `Cintre` (Postgres, lecture seule, projet Supabase `pdurljcnffavtqvgtqdj`, connexion Session pooler) est connectée et `database_describe_schema` fonctionne. En revanche `database_execute_query` ne renvoie aucun résultat : « query succeeded but activity logging failed: unable to save database activity » (défaut de l'app, vu deux fois de suite). Les tenues n'ont donc pas encore été comptées. Dès que les requêtes rendent leurs lignes, lire `public.user_data` (une ligne par compte, colonne `content` en JSON) et regarder si `content.outfits` contient encore des tenues. Solution de repli : Ayman lance la requête dans l'éditeur SQL de Supabase.
 3. **Historique côté cloud.** Garder les versions précédentes de `user_data` avant chaque écrasement (table d'historique + déclencheur). Dépend aussi de la source.
 
 ## Tenues perdues : ce qu'on sait
