@@ -14,6 +14,8 @@ import { pushCloudContent } from '../../api/cloudApi';
 import { SNAPSHOTS_STORAGE_KEY } from '../../constants/snapshots';
 import { SYNC_DELAY_MS, SYNC_STATE_STORAGE_KEY } from '../../constants/sync';
 import { toIsoDate } from '../../../../shared/utils/dates';
+import { PieceType } from '../../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../../entities/piece/constants/colors';
 
 vi.mock('../../../auth/api/authApi', () => ({
   isAuthAvailable: () => true,
@@ -153,5 +155,42 @@ describe('Synchronisation', () => {
 
     await waitFor(() => expect(readStoredOutfits()).toEqual([]));
     expect(readStoredWardrobe()).toEqual([SHIRT, JEANS]);
+  });
+
+  it('envoie un changement de goût seul, sans attendre une autre synchro', async () => {
+    const top = makeWardrobeItem({
+      id: 1,
+      title: 'Haut rouge',
+      pieceType: PieceType.Tops,
+      color: PieceColor.Red,
+    });
+    const bottom = makeWardrobeItem({
+      id: 2,
+      title: 'Jean noir',
+      pieceType: PieceType.Bottoms,
+      color: PieceColor.Black,
+    });
+    const wardrobe = [top, bottom];
+    const tastes = { liked: [], disliked: [] };
+    seedServerRows(LEA.id, { wardrobe, trash: [], archive: [], outfits: [], wornLog: [], tastes });
+    const { user } = renderApp('/tenues/couleur/rouge', { wardrobe });
+    // Première synchro finie : le miroir user_data est écrit.
+    await waitFor(() =>
+      expect(localStorage.getItem(SYNC_STATE_STORAGE_KEY)).toContain('"mirror":"'),
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'J’aime cette idée' }));
+
+    await waitFor(
+      () =>
+        expect(readServerRows(LEA.id)).toContainEqual(
+          expect.objectContaining({
+            table: 'user_settings',
+            id: 'tastes',
+            data: { liked: ['1-2'], disliked: [] },
+          }),
+        ),
+      { timeout: SYNC_DELAY_MS * 2 },
+    );
   });
 });

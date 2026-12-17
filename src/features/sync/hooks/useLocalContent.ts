@@ -1,7 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { useWornLog } from '../../../entities/worn-log/context/useWornLog';
 import { useOutfits } from '../../../entities/outfit/context/useOutfits';
-import { readStoredTastes, saveTastes } from '../../../entities/outfit/utils/tasteStorage';
+import {
+  parseStoredTastes,
+  readStoredTastesText,
+  saveTastes,
+  subscribeToTastes,
+} from '../../../entities/outfit/utils/tasteStorage';
 import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { CloudContent } from '../types/sync';
 
@@ -23,6 +28,9 @@ export function useLocalContent(): LocalContent {
   const { items, trash, archive, replaceWardrobe } = useWardrobe();
   const { outfits, trash: outfitTrash, replaceOutfits } = useOutfits();
   const { entries, replaceEntries } = useWornLog();
+  // Les goûts ne passent pas par un contexte : on suit leurs écritures pour qu'un changement
+  // de goût seul lance une synchro, comme une pièce.
+  const tastesText = useSyncExternalStore(subscribeToTastes, readStoredTastesText);
 
   const content = useMemo(
     () => ({
@@ -32,9 +40,9 @@ export function useLocalContent(): LocalContent {
       outfits,
       outfitTrash,
       wornLog: entries,
-      tastes: readStoredTastes(),
+      tastes: parseStoredTastes(tastesText),
     }),
-    [items, trash, archive, outfits, outfitTrash, entries],
+    [items, trash, archive, outfits, outfitTrash, entries, tastesText],
   );
 
   const applyCloudContent = useMemo(

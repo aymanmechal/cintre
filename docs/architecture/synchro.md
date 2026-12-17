@@ -17,7 +17,7 @@ L'app continue de lire et d'écrire en local (mêmes clés). `cintre.sync` garde
 
 ## Une synchro (`rowSync.ts`)
 
-Lancée à la connexion, au retour sur l'app (onglet visible ou fenêtre active) et 1,5 s après un changement local (`SYNC_DELAY_MS`). Une seule à la fois.
+Lancée à la connexion, au retour sur l'app (onglet visible ou fenêtre active) et 1,5 s après un changement local (`SYNC_DELAY_MS`), goûts compris (`subscribeToTastes`). Une seule à la fois.
 
 1. Première synchro du compte sur l'appareil : appel de `migrate_my_user_data()` (copie de l'ancien bloc, sans effet si c'est fait).
 2. Lecture de toutes les lignes du compte, supprimées comprises (par pages de 1000).
@@ -53,7 +53,6 @@ Une ancienne version ne peut donc ni effacer ni écraser les lignes. Ce qu'elle 
 ## Limites connues
 
 - Le dernier écrit gagne par ligne, d'après l'horloge de l'appareil : un appareil très en avance peut gagner à tort.
-- Les goûts ne déclenchent pas de synchro : ils partent à la suivante (retour sur l'app, autre changement).
 - Entre la lecture et l'écriture du miroir, une écriture d'une ancienne version peut être recouverte dans le bloc. Elle est déjà dans les lignes (reprise) et revient au miroir suivant.
 - Les copies ne contiennent pas les photos. Au démarrage suivant, `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket.
 - Fin de la transition, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.
