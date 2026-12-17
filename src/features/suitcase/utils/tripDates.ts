@@ -10,7 +10,7 @@ export function toTripRange(trip: Trip): DateRange {
   return { startDate: trip.startDate, endDate: addDays(trip.startDate, trip.dayCount - 1) };
 }
 
-export function formatDayCount(dayCount: number): string {
+function formatDayCount(dayCount: number): string {
   return `${dayCount} jour${dayCount > 1 ? 's' : ''}`;
 }
 

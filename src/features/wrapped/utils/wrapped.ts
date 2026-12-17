@@ -14,7 +14,7 @@ export function toPeriodPrefix(period: WrappedPeriod, today: Date): string {
   return toIsoDate(today).slice(0, PERIOD_PREFIX_LENGTH[period]);
 }
 
-export function selectPeriodEntries(
+function selectPeriodEntries(
   entries: readonly WornEntry[],
   prefix: string,
   today: Date,
@@ -40,11 +40,11 @@ function selectTopPiece(owned: readonly WardrobeItem[], counts: ReadonlyMap<numb
 
 const CLOTHING_SLOTS: readonly OutfitSlot[] = [OutfitSlot.Top, OutfitSlot.Bottom];
 
-export function isPairOfShoes(item: WardrobeItem): boolean {
+function isPairOfShoes(item: WardrobeItem): boolean {
   return OUTFIT_SLOT_BY_PIECE_TYPE[item.piece.pieceType] === OutfitSlot.Shoes;
 }
 
-export function isClothing(item: WardrobeItem): boolean {
+function isClothing(item: WardrobeItem): boolean {
   return CLOTHING_SLOTS.includes(OUTFIT_SLOT_BY_PIECE_TYPE[item.piece.pieceType]);
 }
 

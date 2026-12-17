@@ -12,7 +12,7 @@ export interface WrappedHighlight {
 
 const NOTHING = '—';
 
-export function formatTimes(count: number): string {
+function formatTimes(count: number): string {
   return count === 1 ? '1 fois' : `${count} fois`;
 }
 

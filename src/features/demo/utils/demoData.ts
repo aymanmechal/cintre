@@ -52,11 +52,11 @@ export function buildDemoOutfits(): Outfit[] {
   return DEMO_OUTFITS.map((outfit) => ({ ...outfit, note: '', score: 0 }));
 }
 
-export function isDemoItem(item: WardrobeItem): boolean {
+function isDemoItem(item: WardrobeItem): boolean {
   return DEMO_PIECE_IDS.includes(item.piece.id);
 }
 
-export function isDemoOutfit(outfit: Outfit): boolean {
+function isDemoOutfit(outfit: Outfit): boolean {
   return outfit.id.startsWith(DEMO_OUTFIT_ID_PREFIX);
 }
 

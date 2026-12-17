@@ -31,7 +31,7 @@ function toWeightedItems(
     .filter((weighted) => weighted.weight > 0);
 }
 
-export function buildTopColors(weighted: readonly WeightedItem[]): ColorShare[] {
+function buildTopColors(weighted: readonly WeightedItem[]): ColorShare[] {
   const weights = new Map<PieceColor, number>();
   for (const { item, weight } of weighted) {
     if (item.piece.color !== null) {

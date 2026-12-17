@@ -7,7 +7,7 @@ export function countDaysBeforePurge(trashedItem: TrashedItem, today: Date): num
   return Math.max(0, TRASH_RETENTION_DAYS - countDaysSince(trashedItem.deletedOn, today));
 }
 
-export function isExpired(trashedItem: TrashedItem, today: Date): boolean {
+function isExpired(trashedItem: TrashedItem, today: Date): boolean {
   return countDaysSince(trashedItem.deletedOn, today) >= TRASH_RETENTION_DAYS;
 }
 

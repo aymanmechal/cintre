@@ -25,7 +25,7 @@ export function calculateBudgetUsage(budget: number, spent: number): BudgetUsage
   return { spent, remaining: Math.abs(budget - spent), isOver: spent > budget };
 }
 
-export function isValidBudget(value: unknown): value is number {
+function isValidBudget(value: unknown): value is number {
   return typeof value === 'number' && value > 0 && value <= MAX_MONTHLY_BUDGET;
 }
 

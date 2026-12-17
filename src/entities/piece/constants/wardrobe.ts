@@ -8,11 +8,6 @@ export const OWNERSHIP_STATUS_LABELS: Record<OwnershipStatus, string> = {
   [OwnershipStatus.Wanted]: 'Envie',
 };
 
-export const OWNERSHIP_STATUS_ICONS: Record<OwnershipStatus, string> = {
-  [OwnershipStatus.Owned]: '✓',
-  [OwnershipStatus.Wanted]: '♡',
-};
-
 export const OWNERSHIP_SECTION_TITLES: Record<OwnershipStatus, string> = {
   [OwnershipStatus.Owned]: 'Mes pièces',
   [OwnershipStatus.Wanted]: 'Mes envies',

@@ -20,7 +20,7 @@ function collectPieceIds(content: CloudContent): Set<number> {
   ]);
 }
 
-export function findMissingRecords(current: CloudContent, source: CloudContent): CloudContent {
+function findMissingRecords(current: CloudContent, source: CloudContent): CloudContent {
   const knownPieceIds = collectPieceIds(current);
   const knownOutfitIds = new Set(current.outfits.map((outfit) => outfit.id));
   const knownEntryIds = new Set(current.wornLog.map((entry) => entry.id));
@@ -37,7 +37,7 @@ export function findMissingRecords(current: CloudContent, source: CloudContent):
   };
 }
 
-export function countRecords(content: CloudContent): RecordCounts {
+function countRecords(content: CloudContent): RecordCounts {
   return {
     pieces: content.wardrobe.length + content.trash.length + content.archive.length,
     outfits: content.outfits.length,
