@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { OUTFIT_IMAGE_EXPORT_ERROR } from '../constants/outfitImage';
-import type { Outfit } from '../types/outfit';
+import { OUTFIT_IMAGE_EXPORT_ERROR } from '../../../entities/outfit/constants/outfitImage';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
 import { exportOutfitImage } from '../utils/exportOutfitImage';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface OutfitImageExportState {
   isExporting: boolean;

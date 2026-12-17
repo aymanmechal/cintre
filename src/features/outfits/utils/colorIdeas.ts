@@ -1,10 +1,10 @@
-import { IDEA_SLOTS, OUTFIT_SLOT_BY_PIECE_TYPE } from '../constants/outfits';
-import type { Outfit, OutfitIdea } from '../types/outfit';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { PIECE_COLORS, type PieceColor } from '../../../shared/pieces/constants/colors';
-import { buildOutfitIdeas, isWearable } from './combinations';
-import { EMPTY_TASTES } from '../constants/tastes';
-import type { Tastes } from '../types/tastes';
+import { IDEA_SLOTS, OUTFIT_SLOT_BY_PIECE_TYPE } from '../../../entities/outfit/constants/outfits';
+import type { Outfit, OutfitIdea } from '../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { PIECE_COLORS, type PieceColor } from '../../../entities/piece/constants/colors';
+import { buildOutfitIdeas, isWearable } from '../../../entities/outfit/utils/combinations';
+import { EMPTY_TASTES } from '../../../entities/outfit/constants/tastes';
+import type { Tastes } from '../../../entities/outfit/types/tastes';
 
 function isIdeaAnchor(item: WardrobeItem): boolean {
   return IDEA_SLOTS.includes(OUTFIT_SLOT_BY_PIECE_TYPE[item.piece.pieceType]);

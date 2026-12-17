@@ -1,5 +1,5 @@
 import { CheckboxField } from '../../../../shared/ui/Form/CheckboxField';
-import type { Outfit } from '../../types/outfit';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
 
 interface CompareOutfitToggleProps {
   outfit: Outfit;

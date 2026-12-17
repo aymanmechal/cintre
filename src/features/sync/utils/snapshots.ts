@@ -1,8 +1,8 @@
 import { isRecord } from '../../../shared/utils/isRecord';
 import { formatPieceCount } from '../../../shared/utils/format';
-import { formatOutfitCount, hasSamePieces } from '../../outfits/utils/outfits';
-import type { Outfit } from '../../outfits/types/outfit';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { formatOutfitCount, hasSamePieces } from '../../../entities/outfit/utils/outfits';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { MAX_SNAPSHOTS } from '../constants/snapshots';
 import type { RecordCounts, Snapshot } from '../types/snapshot';
 import type { CloudContent } from '../types/sync';

@@ -1,4 +1,4 @@
-import { formatLastWorn } from '../../utils/wornDates';
+import { formatLastWorn } from '../../../../entities/piece/utils/wornDates';
 import styles from './LastWornText.module.css';
 
 interface LastWornTextProps {

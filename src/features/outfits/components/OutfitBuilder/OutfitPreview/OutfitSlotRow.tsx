@@ -1,5 +1,8 @@
-import { OUTFIT_SLOT_LABELS, type OutfitSlot } from '../../../constants/outfits';
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import {
+  OUTFIT_SLOT_LABELS,
+  type OutfitSlot,
+} from '../../../../../entities/outfit/constants/outfits';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { PieceImage } from '../../../../../shared/ui/PieceImage/PieceImage';
 import { OwnershipTag } from '../../OwnershipTag/OwnershipTag';
 import { ClearSlotButton } from './ClearSlotButton';

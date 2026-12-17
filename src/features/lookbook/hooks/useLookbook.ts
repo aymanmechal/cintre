@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import type { Outfit } from '../../outfits/types/outfit';
-import { resolveOutfitItems } from '../../outfits/utils/outfits';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import { resolveOutfitItems } from '../../../entities/outfit/utils/outfits';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { clampPage } from '../../../shared/utils/pagination';
 
 export interface LookbookState {

@@ -1,4 +1,4 @@
-import { type PieceType, PIECE_TYPE_LABELS } from '../../../../shared/pieces/constants/categories';
+import { type PieceType, PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
 import styles from './MarqueeLabel.module.css';
 
 interface MarqueeLabelProps {

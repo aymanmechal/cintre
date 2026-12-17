@@ -1,6 +1,9 @@
-import { OUTFIT_SLOT_PROMPTS, type OutfitSlot } from '../../../constants/outfits';
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
-import { selectItemsForSlot, selectShelfItems } from '../../../utils/outfits';
+import {
+  OUTFIT_SLOT_PROMPTS,
+  type OutfitSlot,
+} from '../../../../../entities/outfit/constants/outfits';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
+import { selectItemsForSlot, selectShelfItems } from '../../../../../entities/outfit/utils/outfits';
 import { EmptyShelf } from './EmptyShelf';
 import { PieceOptions } from './PieceOptions';
 import { SlotTabs } from './SlotTabs';

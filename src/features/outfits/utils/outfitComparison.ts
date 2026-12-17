@@ -1,8 +1,16 @@
-import { MAX_COMPARED_OUTFITS, MAX_OUTFIT_SCORE, NO_SCORE } from '../constants/outfits';
-import type { OutfitReadiness } from '../constants/outfits';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import type { Outfit } from '../types/outfit';
-import { getOutfitReadiness, resolveOutfitItems, sumPrices } from './outfits';
+import {
+  MAX_COMPARED_OUTFITS,
+  MAX_OUTFIT_SCORE,
+  NO_SCORE,
+} from '../../../entities/outfit/constants/outfits';
+import type { OutfitReadiness } from '../../../entities/outfit/constants/outfits';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import {
+  getOutfitReadiness,
+  resolveOutfitItems,
+  sumPrices,
+} from '../../../entities/outfit/utils/outfits';
 
 export interface ComparedOutfit {
   outfit: Outfit;

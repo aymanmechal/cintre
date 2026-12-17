@@ -7,10 +7,10 @@ import {
   selectEssentialNodes,
   selectIsolatedNodes,
 } from './compatibility';
-import { OutfitSlot } from '../../outfits/constants/outfits';
-import { Availability } from '../../wardrobe/constants/wardrobe';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { OutfitSlot } from '../../../entities/outfit/constants/outfits';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { makeWardrobeItem } from '../../../test/factories';
 
 const TEE = makeWardrobeItem({ id: 1, title: 'Tee', pieceType: PieceType.Tops });

@@ -1,6 +1,6 @@
 import { MAX_TRIP_DAYS, MIN_TRIP_DAYS, TripError } from '../constants/suitcase';
 import type { TripForm } from '../types/suitcase';
-import { isFutureDate } from '../../wardrobe/utils/wornDates';
+import { isFutureDate } from '../../../entities/piece/utils/wornDates';
 import { toIsoDate } from '../../../shared/utils/dates';
 
 export function parseDayCount(text: string): number | null {

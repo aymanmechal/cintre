@@ -1,9 +1,9 @@
-import { useOutfits } from '../../../outfits/context/useOutfits';
-import { useWornLog } from '../../context/useWornLog';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import { useWornLog } from '../../../../entities/worn-log/context/useWornLog';
 import type { CalendarState } from '../../hooks/useCalendar';
-import { isFutureDate } from '../../../wardrobe/utils/wornDates';
+import { isFutureDate } from '../../../../entities/piece/utils/wornDates';
 import { toIsoDate } from '../../../../shared/utils/dates';
-import { findOutfit, selectEntriesOfDate } from '../../utils/wornLog';
+import { findOutfit, selectEntriesOfDate } from '../../../../entities/worn-log/utils/wornLog';
 import { CalendarDayCell } from './CalendarDayCell';
 import { WeekdayHeaders } from './WeekdayHeaders';
 import styles from './CalendarGrid.module.css';

@@ -1,4 +1,4 @@
-import { useOutfits } from '../../../outfits/context/useOutfits';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import { useCalendar } from '../../hooks/useCalendar';
 import { CalendarGrid } from '../CalendarGrid/CalendarGrid';
 import { DayPanel } from '../DayPanel/DayPanel';

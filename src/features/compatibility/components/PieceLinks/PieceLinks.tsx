@@ -1,7 +1,7 @@
 import type { CompatibilityNode } from '../../types/compatibility';
 import { formatPossibleOutfits, groupPartnersBySlot } from '../../utils/compatibility';
-import { OUTFIT_SLOT_LABELS } from '../../../outfits/constants/outfits';
-import { OutfitPieceThumbnail } from '../../../outfits/components/OutfitCard/OutfitPieceThumbnail';
+import { OUTFIT_SLOT_LABELS } from '../../../../entities/outfit/constants/outfits';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
 import { buildOutfitIdeasUrl } from '../../../../shared/routes';
 import { ButtonLink } from '../../../../shared/ui/Button/ButtonLink';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';

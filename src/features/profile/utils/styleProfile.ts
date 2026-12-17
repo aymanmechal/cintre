@@ -5,15 +5,15 @@ import {
   RiskLevel,
   SOBER_MAX_ACCENTS,
 } from '../constants/profile';
-import type { Occasion } from '../../outfits/constants/occasions';
-import type { Tastes } from '../../outfits/types/tastes';
-import type { Outfit } from '../../outfits/types/outfit';
-import { selectAccentColors } from '../../outfits/utils/colorHarmony';
-import { resolveOutfitItems } from '../../outfits/utils/outfits';
-import { buildPieceAffinity } from '../../outfits/utils/tastes';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
+import type { Occasion } from '../../../entities/outfit/constants/occasions';
+import type { Tastes } from '../../../entities/outfit/types/tastes';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import { selectAccentColors } from '../../../entities/outfit/utils/colorHarmony';
+import { resolveOutfitItems } from '../../../entities/outfit/utils/outfits';
+import { buildPieceAffinity } from '../../../entities/outfit/utils/tastes';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
 import type { ColorShare, StyleProfile } from '../types/profile';
 
 interface WeightedItem {

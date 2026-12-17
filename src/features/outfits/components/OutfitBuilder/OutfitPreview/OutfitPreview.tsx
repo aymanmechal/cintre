@@ -1,14 +1,14 @@
-import { OUTFIT_SLOTS } from '../../../constants/outfits';
+import { OUTFIT_SLOTS } from '../../../../../entities/outfit/constants/outfits';
 import type { OutfitBuilderState } from '../../../hooks/useOutfitBuilder';
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import {
   canAddAnotherPiece,
   resolveSelectedItems,
   selectSlotItems,
   toPieceIds,
-} from '../../../utils/outfits';
+} from '../../../../../entities/outfit/utils/outfits';
 import { TextField } from '../../../../../shared/ui/Form/TextField';
-import { OutfitHarmony } from '../../OutfitHarmony/OutfitHarmony';
+import { OutfitHarmony } from '../../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import { OutfitIdeasZone } from './OutfitIdeasZone';
 import { OutfitMoreOptions } from './OutfitMoreOptions';
 import { OutfitSaveBar } from './OutfitSaveBar';

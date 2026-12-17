@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { buildEditPieceUrl } from '../../../../shared/routes';
 import { formatPrice } from '../../../../shared/utils/format';
 import type { PieceStat } from '../../types/stats';
-import { formatWearCount } from '../../utils/stats';
+import { formatWearCount } from '../../../../entities/worn-log/utils/wearCounts';
 import styles from './PieceRanking.module.css';
 
 interface PieceRankingProps {

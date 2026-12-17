@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeWardrobeItem } from '../../../test/factories';
-import { Availability, OwnershipStatus } from '../constants/wardrobe';
+import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   INITIAL_WARDROBE_VIEW,
   UNGROUPED_ID,
@@ -15,11 +15,11 @@ import {
   buildWardrobeGroups,
   countActiveFilters,
   hasActiveFilters,
-  matchesSearch,
   resolveGrouping,
   toWardrobeGrouping,
   toWardrobeSortOrder,
 } from './wardrobeView';
+import { matchesSearch } from '../../../entities/piece/utils/pieceSearch';
 
 const SHIRT = makeWardrobeItem({ id: 1, title: 'Chemise', price: 80 });
 const SHOES = makeWardrobeItem(

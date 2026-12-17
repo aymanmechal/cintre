@@ -1,4 +1,4 @@
-import { buildMissingPiecesHint } from '../../../utils/outfits';
+import { buildMissingPiecesHint } from '../../../../../entities/outfit/utils/outfits';
 import { Button, ButtonVariant } from '../../../../../shared/ui/Button/Button';
 import { FormFeedback } from '../../../../../shared/ui/FormFeedback/FormFeedback';
 import { FeedbackTone } from '../../../../../shared/ui/FormFeedback/feedbackTone';

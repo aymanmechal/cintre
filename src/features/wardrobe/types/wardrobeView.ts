@@ -1,9 +1,9 @@
-import type { OwnershipStatus } from '../constants/wardrobe';
+import type { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { WardrobeGrouping, WardrobeSortOrder } from '../constants/wardrobeView';
-import type { PieceType } from '../../../shared/pieces/constants/categories';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
-import type { Season } from '../../../shared/pieces/constants/seasons';
-import type { WardrobeItem } from './wardrobe';
+import type { PieceType } from '../../../entities/piece/constants/categories';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
+import type { Season } from '../../../entities/piece/constants/seasons';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface WardrobeView {
   status: OwnershipStatus;

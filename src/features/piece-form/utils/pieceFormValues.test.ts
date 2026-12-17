@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makePiece, makeWardrobeItem } from '../../../test/factories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceColor } from '../../../entities/piece/constants/colors';
 import { makeFormValues } from '../../../test/pieceFormValues';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   applyPieceFormValues,
   buildWardrobeItem,

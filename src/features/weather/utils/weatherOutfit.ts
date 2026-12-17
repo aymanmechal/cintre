@@ -6,11 +6,11 @@ import {
   WeatherFeel,
 } from '../constants/weather';
 import type { WeatherSummary } from '../types/weather';
-import { OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../outfits/constants/outfits';
-import type { Outfit, OutfitIdea } from '../../outfits/types/outfit';
-import { buildOutfitIdeas, isWearable } from '../../outfits/utils/combinations';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../../entities/outfit/constants/outfits';
+import type { Outfit, OutfitIdea } from '../../../entities/outfit/types/outfit';
+import { buildOutfitIdeas, isWearable } from '../../../entities/outfit/utils/combinations';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { Season } from '../../../entities/piece/constants/seasons';
 
 export function toWeatherFeel(weather: WeatherSummary): WeatherFeel {
   const averageTemperature = (weather.minTemperature + weather.maxTemperature) / 2;

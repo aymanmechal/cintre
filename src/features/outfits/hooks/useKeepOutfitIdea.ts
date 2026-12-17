@@ -1,9 +1,13 @@
 import { useState } from 'react';
-import { NO_SCORE } from '../constants/outfits';
-import { useOutfits } from '../context/useOutfits';
-import type { OutfitIdea } from '../types/outfit';
-import { toIdeaPieceIds } from '../utils/combinations';
-import { buildDefaultOutfitName, createOutfitId, hasSamePieces } from '../utils/outfits';
+import { NO_SCORE } from '../../../entities/outfit/constants/outfits';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import type { OutfitIdea } from '../../../entities/outfit/types/outfit';
+import { toIdeaPieceIds } from '../../../entities/outfit/utils/combinations';
+import {
+  buildDefaultOutfitName,
+  createOutfitId,
+  hasSamePieces,
+} from '../../../entities/outfit/utils/outfits';
 
 export interface KeepOutfitIdeaState {
   keptOutfitName: string | null;

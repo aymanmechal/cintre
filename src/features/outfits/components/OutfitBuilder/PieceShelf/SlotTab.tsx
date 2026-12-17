@@ -1,4 +1,7 @@
-import { OUTFIT_SLOT_LABELS, type OutfitSlot } from '../../../constants/outfits';
+import {
+  OUTFIT_SLOT_LABELS,
+  type OutfitSlot,
+} from '../../../../../entities/outfit/constants/outfits';
 import styles from './SlotTab.module.css';
 
 interface SlotTabProps {

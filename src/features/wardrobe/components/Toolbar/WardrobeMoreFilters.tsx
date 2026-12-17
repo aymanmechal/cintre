@@ -1,11 +1,11 @@
-import { SEASON_OPTIONS } from '../../../../shared/pieces/constants/seasonOptions';
-import { toSeason } from '../../../../shared/pieces/utils/seasons';
+import { SEASON_OPTIONS } from '../../../../entities/piece/constants/seasonOptions';
+import { toSeason } from '../../../../entities/piece/utils/seasons';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { CheckboxField } from '../../../../shared/ui/Form/CheckboxField';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import type { SelectOption } from '../../../../shared/ui/Form/selectOption';
 import type { WardrobeViewState } from '../../hooks/useWardrobeView';
-import { SHOW_AVAILABILITY } from '../../constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../../entities/piece/constants/wardrobe';
 import { countActiveFilters, hasActiveFilters } from '../../utils/wardrobeView';
 import { WardrobeColorFilter } from '../ColorFilter/WardrobeColorFilter';
 import { WardrobeGroupingSelect } from './WardrobeGroupingSelect';

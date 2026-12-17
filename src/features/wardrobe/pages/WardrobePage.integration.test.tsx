@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { OwnershipStatus } from '../constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import { toIsoDate } from '../../../shared/utils/dates';
 
 const TODAY = new Date(2026, 2, 15, 12, 0);

@@ -1,8 +1,8 @@
-import { normalizePieceColors } from '../../../shared/pieces/utils/colors';
-import { formatTags, parseTags } from '../../../shared/pieces/utils/tags';
+import { normalizePieceColors } from '../../../entities/piece/utils/colors';
+import { formatTags, parseTags } from '../../../entities/piece/utils/tags';
 import type { PieceFormValues } from '../types/pieceForm';
-import type { Piece } from '../../../shared/pieces/types/piece';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { Piece } from '../../../entities/piece/types/piece';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 type PieceFormFields = Omit<Piece, 'id' | 'isFavorite'>;
 

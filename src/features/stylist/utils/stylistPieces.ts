@@ -1,8 +1,8 @@
-import { PIECE_TYPE_LABELS } from '../../../shared/pieces/constants/categories';
-import { PIECE_COLOR_LABELS } from '../../../shared/pieces/constants/colors';
-import { SEASON_LABELS } from '../../../shared/pieces/constants/seasons';
-import { isWearable } from '../../outfits/utils/combinations';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { PIECE_TYPE_LABELS } from '../../../entities/piece/constants/categories';
+import { PIECE_COLOR_LABELS } from '../../../entities/piece/constants/colors';
+import { SEASON_LABELS } from '../../../entities/piece/constants/seasons';
+import { isWearable } from '../../../entities/outfit/utils/combinations';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import type { StylistPiece } from '../types/stylist';
 
 function toStylistPiece({ piece }: WardrobeItem): StylistPiece {

@@ -1,5 +1,5 @@
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { countOutfitsWithWanted, findSimilarOwned } from '../utils/beforeBuying';
 import { formatPieceName } from '../../../shared/utils/format';
 

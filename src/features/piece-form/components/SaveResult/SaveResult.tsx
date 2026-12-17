@@ -1,5 +1,5 @@
 import { SubmitStatus } from '../../constants/pieceForm';
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import type { PieceFormLabels } from '../../types/pieceForm';
 import { SaveErrorCard } from './SaveErrorCard';
 import { SaveSuccessCard } from './SaveSuccessCard';

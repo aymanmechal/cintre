@@ -1,4 +1,4 @@
-import { PIECE_COLOR_LABELS, type PieceColor } from '../../../../shared/pieces/constants/colors';
+import { PIECE_COLOR_LABELS, type PieceColor } from '../../../../entities/piece/constants/colors';
 import { useColorIdeas } from '../../hooks/useColorIdeas';
 import { OutfitIdeasView } from './OutfitIdeasView';
 

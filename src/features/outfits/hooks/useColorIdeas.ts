@@ -1,8 +1,8 @@
-import { useOutfits } from '../context/useOutfits';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
 import { buildColorIdeas } from '../utils/colorIdeas';
 import { useIdeasList, type OutfitIdeasState } from './useIdeasList';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
 
 export function useColorIdeas(color: PieceColor): OutfitIdeasState {
   const { items } = useWardrobe();

@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredArchive, readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { ArchiveReason, OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { ArchiveReason, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 const ITEM = makeWardrobeItem({ id: 7, title: 'Chemise 7', thumbnail: '' });
 

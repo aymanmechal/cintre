@@ -1,8 +1,8 @@
-import { useOutfits } from '../../../outfits/context/useOutfits';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
-import type { WornEntry } from '../../types/wornLog';
-import { resolveOutfitItems } from '../../../outfits/utils/outfits';
-import { findOutfit } from '../../utils/wornLog';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
+import type { WornEntry } from '../../../../entities/worn-log/types/wornLog';
+import { resolveOutfitItems } from '../../../../entities/outfit/utils/outfits';
+import { findOutfit } from '../../../../entities/worn-log/utils/wornLog';
 import { NoWornEntries } from './NoWornEntries';
 import { WornLogEntryCard } from './WornLogEntryCard';
 import styles from './WornLogList.module.css';

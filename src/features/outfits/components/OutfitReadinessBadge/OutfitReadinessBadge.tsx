@@ -1,4 +1,7 @@
-import { OUTFIT_READINESS_LABELS, type OutfitReadiness } from '../../constants/outfits';
+import {
+  OUTFIT_READINESS_LABELS,
+  type OutfitReadiness,
+} from '../../../../entities/outfit/constants/outfits';
 import styles from './OutfitReadinessBadge.module.css';
 
 interface OutfitReadinessBadgeProps {

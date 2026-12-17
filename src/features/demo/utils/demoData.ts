@@ -1,6 +1,6 @@
-import type { Outfit } from '../../outfits/types/outfit';
-import { Availability } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { toIsoDate } from '../../../shared/utils/dates';
 import {
   DEMO_OUTFITS,

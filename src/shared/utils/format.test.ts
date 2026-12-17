@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UNKNOWN_BRAND_LABEL } from '../pieces/constants/brand';
+import { UNKNOWN_BRAND_LABEL } from '../constants/brand';
 import {
   formatBrand,
   formatPageTitle,

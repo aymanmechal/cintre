@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { INITIAL_PIECE_FORM_VALUES } from '../constants/pieceForm';
 import { parsePhotoRecognition, toRecognizedValues } from './photoRecognition';
 

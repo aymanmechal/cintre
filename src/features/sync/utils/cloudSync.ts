@@ -1,5 +1,5 @@
 import { toIsoDate } from '../../../shared/utils/dates';
-import { collectWardrobePhotoIds } from '../../wardrobe/utils/wardrobePhotos';
+import { collectWardrobePhotoIds } from '../../../entities/piece/utils/wardrobePhotos';
 import { fetchCloudContent, fetchCloudUpdatedAt, pushCloudContent } from '../api/cloudApi';
 import type { CloudContent } from '../types/sync';
 import { buildCloudContent, isEmptyContent, parseCloudContent } from './cloudContent';

@@ -1,5 +1,5 @@
-import type { PieceType } from '../../../shared/pieces/constants/categories';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
+import type { PieceType } from '../../../entities/piece/constants/categories';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
 import {
   ILLUSTRATION_BACKGROUND,
   ILLUSTRATION_COLORS,

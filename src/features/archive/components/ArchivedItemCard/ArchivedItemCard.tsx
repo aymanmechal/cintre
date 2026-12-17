@@ -1,6 +1,6 @@
-import type { ArchivedItem } from '../../../wardrobe/types/wardrobe';
-import { ARCHIVE_REASON_LABELS } from '../../../wardrobe/constants/wardrobe';
-import { formatCalendarDate } from '../../../wardrobe/utils/wornDates';
+import type { ArchivedItem } from '../../../../entities/piece/types/wardrobe';
+import { ARCHIVE_REASON_LABELS } from '../../../../entities/piece/constants/wardrobe';
+import { formatCalendarDate } from '../../../../entities/piece/utils/wornDates';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './ArchivedItemCard.module.css';

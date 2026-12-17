@@ -1,7 +1,11 @@
-import type { WornEntry } from '../../calendar/types/wornLog';
-import type { Tastes } from '../../outfits/types/tastes';
-import type { Outfit } from '../../outfits/types/outfit';
-import type { ArchivedItem, TrashedItem, WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { WornEntry } from '../../../entities/worn-log/types/wornLog';
+import type { Tastes } from '../../../entities/outfit/types/tastes';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import type {
+  ArchivedItem,
+  TrashedItem,
+  WardrobeItem,
+} from '../../../entities/piece/types/wardrobe';
 
 export type PhotoDataUrls = Record<string, string>;
 

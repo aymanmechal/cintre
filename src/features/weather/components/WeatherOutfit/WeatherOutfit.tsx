@@ -4,7 +4,7 @@ import { useWeatherPlace } from '../../hooks/useWeatherPlace';
 import { WeatherIdea } from '../WeatherIdea/WeatherIdea';
 import { WeatherPlaceForm } from '../WeatherPlaceForm/WeatherPlaceForm';
 import { WeatherReport } from '../WeatherReport/WeatherReport';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { useDisclosure } from '../../../../shared/hooks/useDisclosure';
 import styles from './WeatherOutfit.module.css';

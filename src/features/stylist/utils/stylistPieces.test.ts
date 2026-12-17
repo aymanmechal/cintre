@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import { toStylistPieces } from './stylistPieces';
 
 describe('toStylistPieces', () => {

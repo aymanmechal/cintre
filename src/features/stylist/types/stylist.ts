@@ -1,4 +1,4 @@
-import type { OutfitIdea } from '../../outfits/types/outfit';
+import type { OutfitIdea } from '../../../entities/outfit/types/outfit';
 
 export interface StylistPiece {
   id: number;

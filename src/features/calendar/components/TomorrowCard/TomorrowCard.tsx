@@ -1,4 +1,7 @@
-import { AVAILABILITY_LABELS, SHOW_AVAILABILITY } from '../../../wardrobe/constants/wardrobe';
+import {
+  AVAILABILITY_LABELS,
+  SHOW_AVAILABILITY,
+} from '../../../../entities/piece/constants/wardrobe';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import type { CalendarState } from '../../hooks/useCalendar';
 import { useTomorrowPlan } from '../../hooks/useTomorrowPlan';

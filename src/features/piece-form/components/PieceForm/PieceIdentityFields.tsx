@@ -1,7 +1,7 @@
-import { PIECE_TYPE_OPTIONS } from '../../../../shared/pieces/constants/pieceTypeOptions';
+import { PIECE_TYPE_OPTIONS } from '../../../../entities/piece/constants/pieceTypeOptions';
 import type { PhotoRecognition } from '../../types/photoRecognition';
 import type { PieceFormErrors, PieceFormValues, ChangePieceFormField } from '../../types/pieceForm';
-import { toPieceType } from '../../../../shared/pieces/utils/categories';
+import { toPieceType } from '../../../../entities/piece/utils/categories';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import { TextField } from '../../../../shared/ui/Form/TextField';

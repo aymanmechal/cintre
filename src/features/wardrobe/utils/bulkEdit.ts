@@ -1,6 +1,6 @@
-import { parseTags } from '../../../shared/pieces/utils/tags';
-import type { Availability, OwnershipStatus } from '../constants/wardrobe';
-import type { WardrobeItem } from '../types/wardrobe';
+import { parseTags } from '../../../entities/piece/utils/tags';
+import type { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export function withAvailability(item: WardrobeItem, availability: Availability): WardrobeItem {
   return { ...item, availability };

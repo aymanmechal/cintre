@@ -1,5 +1,5 @@
 import type { WeatherPlace } from '../../weather/types/weather';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface Trip {
   place: WeatherPlace;

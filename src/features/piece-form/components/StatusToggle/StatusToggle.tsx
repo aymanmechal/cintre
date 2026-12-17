@@ -1,4 +1,7 @@
-import { OWNERSHIP_STATUSES, type OwnershipStatus } from '../../../wardrobe/constants/wardrobe';
+import {
+  OWNERSHIP_STATUSES,
+  type OwnershipStatus,
+} from '../../../../entities/piece/constants/wardrobe';
 import { OWNERSHIP_STATUS_CHOICE_LABELS } from '../../constants/pieceForm';
 import styles from './StatusToggle.module.css';
 

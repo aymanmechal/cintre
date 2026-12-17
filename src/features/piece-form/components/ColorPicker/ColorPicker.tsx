@@ -3,7 +3,7 @@ import {
   PIECE_COLOR_SWATCHES,
   PIECE_COLORS,
   type PieceColor,
-} from '../../../../shared/pieces/constants/colors';
+} from '../../../../entities/piece/constants/colors';
 import styles from './ColorPicker.module.css';
 
 interface ColorPickerProps {

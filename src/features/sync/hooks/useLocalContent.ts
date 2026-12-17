@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { useWornLog } from '../../calendar/context/useWornLog';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import { readStoredTastes, saveTastes } from '../../outfits/utils/tasteStorage';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWornLog } from '../../../entities/worn-log/context/useWornLog';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { readStoredTastes, saveTastes } from '../../../entities/outfit/utils/tasteStorage';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { CloudContent } from '../types/sync';
 
 export const EMPTY_CONTENT: CloudContent = {

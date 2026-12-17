@@ -3,10 +3,13 @@ import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import { TextField } from '../../../../shared/ui/Form/TextField';
-import { AVAILABILITY_OPTIONS, OWNERSHIP_STATUS_OPTIONS } from '../../constants/selectOptions';
+import {
+  AVAILABILITY_OPTIONS,
+  OWNERSHIP_STATUS_OPTIONS,
+} from '../../../../entities/piece/constants/selectOptions';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
 import { formatSelectionCount } from '../../utils/bulkEdit';
-import { toAvailability, toOwnershipStatus } from '../../utils/wardrobe';
+import { toAvailability, toOwnershipStatus } from '../../../../entities/piece/utils/wardrobe';
 import styles from './SelectionBar.module.css';
 
 const NO_CHOICE = '';

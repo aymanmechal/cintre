@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { buildSuitcasePlan, countPackedPieces } from './packing';
-import { Availability } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { makeWardrobeItem } from '../../../test/factories';
 
 const COLD = { minTemperature: 2, maxTemperature: 8, rainProbability: 0 };

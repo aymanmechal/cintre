@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import { isSharedPiece, toSharedPieceValues } from './sharedPiece';
 
 function params(query: string): URLSearchParams {

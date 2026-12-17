@@ -1,8 +1,8 @@
 import {
   PIECE_COLOR_LABELS,
   PIECE_COLOR_SWATCHES,
-} from '../../../../shared/pieces/constants/colors';
-import type { Piece } from '../../../../shared/pieces/types/piece';
+} from '../../../../entities/piece/constants/colors';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import styles from './WardrobeItemColors.module.css';
 
 interface WardrobeItemColorsProps {

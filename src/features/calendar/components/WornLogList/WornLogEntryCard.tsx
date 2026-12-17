@@ -1,8 +1,8 @@
-import type { Outfit } from '../../../outfits/types/outfit';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
-import type { WornEntry } from '../../types/wornLog';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import type { WornEntry } from '../../../../entities/worn-log/types/wornLog';
 import { formatFullDate } from '../../../../shared/utils/dates';
-import { isFutureDate } from '../../../wardrobe/utils/wornDates';
+import { isFutureDate } from '../../../../entities/piece/utils/wornDates';
 import { DeleteWornEntryButton } from './DeleteWornEntryButton';
 import { WornEntryPieces } from './WornEntryPieces';
 import styles from './WornLogEntryCard.module.css';

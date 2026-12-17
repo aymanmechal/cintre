@@ -1,5 +1,5 @@
-import type { OutfitSlot } from '../../outfits/constants/outfits';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { OutfitSlot } from '../../../entities/outfit/constants/outfits';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface CompatibilityNode {
   item: WardrobeItem;

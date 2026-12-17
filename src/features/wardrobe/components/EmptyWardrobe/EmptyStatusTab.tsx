@@ -1,4 +1,7 @@
-import { OWNERSHIP_SECTION_TITLES, type OwnershipStatus } from '../../constants/wardrobe';
+import {
+  OWNERSHIP_SECTION_TITLES,
+  type OwnershipStatus,
+} from '../../../../entities/piece/constants/wardrobe';
 import { ROUTES } from '../../../../shared/routes';
 import { ButtonLink } from '../../../../shared/ui/Button/ButtonLink';
 import { EmptyState } from '../../../../shared/ui/EmptyState/EmptyState';

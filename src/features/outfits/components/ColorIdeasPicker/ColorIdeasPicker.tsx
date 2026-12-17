@@ -2,9 +2,9 @@ import { Link } from 'react-router';
 import {
   PIECE_COLOR_LABELS,
   PIECE_COLOR_SWATCHES,
-} from '../../../../shared/pieces/constants/colors';
+} from '../../../../entities/piece/constants/colors';
 import { buildColorIdeasUrl } from '../../../../shared/routes';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { listWearableColors } from '../../utils/colorIdeas';
 import styles from './ColorIdeasPicker.module.css';
 

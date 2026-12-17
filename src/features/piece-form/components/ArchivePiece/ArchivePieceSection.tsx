@@ -1,6 +1,9 @@
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
-import { ARCHIVE_REASON_LABELS, ARCHIVE_REASONS } from '../../../wardrobe/constants/wardrobe';
+import {
+  ARCHIVE_REASON_LABELS,
+  ARCHIVE_REASONS,
+} from '../../../../entities/piece/constants/wardrobe';
 import { useArchivePiece } from '../../hooks/useArchivePiece';
 import styles from './ArchivePieceSection.module.css';
 

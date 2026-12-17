@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
-import { useOutfits } from '../../context/useOutfits';
-import { selectOrphanItems } from '../../utils/combinations';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import { selectOrphanItems } from '../../../../entities/outfit/utils/combinations';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { buildOutfitIdeasUrl } from '../../../../shared/routes';
 import styles from './OrphanPieces.module.css';
 

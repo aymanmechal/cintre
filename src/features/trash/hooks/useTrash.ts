@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { deletePhoto } from '../../../shared/photos/utils/photoStore';
 import { useToday } from '../../../shared/hooks/useToday';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { TrashedItem } from '../../wardrobe/types/wardrobe';
-import { collectPhotoIds } from '../../wardrobe/utils/trash';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { TrashedItem } from '../../../entities/piece/types/wardrobe';
+import { collectPhotoIds } from '../../../entities/piece/utils/trash';
 
 export interface TrashState {
   trash: TrashedItem[];

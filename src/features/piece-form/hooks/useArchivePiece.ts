@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router';
 import { ROUTES } from '../../../shared/routes';
-import type { Piece } from '../../../shared/pieces/types/piece';
-import { type ArchiveReason } from '../../wardrobe/constants/wardrobe';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import type { Piece } from '../../../entities/piece/types/piece';
+import { type ArchiveReason } from '../../../entities/piece/constants/wardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 
 export function useArchivePiece(piece: Piece): (reason: ArchiveReason) => void {
   const { archivePiece } = useWardrobe();

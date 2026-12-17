@@ -1,4 +1,4 @@
-import { PIECE_TYPES } from '../../../../shared/pieces/constants/categories';
+import { PIECE_TYPES } from '../../../../entities/piece/constants/categories';
 import { MarqueeLabel } from './MarqueeLabel';
 import styles from './CandyMarquee.module.css';
 

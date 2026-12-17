@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
-import { Occasion } from '../../outfits/constants/occasions';
+import { Occasion } from '../../../entities/outfit/constants/occasions';
 import { RiskLevel } from '../constants/profile';
 import { buildStyleProfile, findFavoriteOccasion, toRiskLevel } from './styleProfile';
 

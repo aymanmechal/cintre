@@ -1,11 +1,11 @@
-import type { Outfit } from '../../types/outfit';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
-import { getOutfitReadiness, selectMissingItems } from '../../utils/outfits';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { getOutfitReadiness, selectMissingItems } from '../../../../entities/outfit/utils/outfits';
 import { MissingPiecesList } from './MissingPiecesList';
 import { OutfitCardMenu } from './OutfitCardMenu';
-import { OutfitPieceThumbnail } from './OutfitPieceThumbnail';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
 import { ReplacePieceButton } from './ReplacePieceButton';
-import { OutfitHarmony } from '../OutfitHarmony/OutfitHarmony';
+import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import { OutfitReadinessBadge } from '../OutfitReadinessBadge/OutfitReadinessBadge';
 import styles from './OutfitCard.module.css';
 

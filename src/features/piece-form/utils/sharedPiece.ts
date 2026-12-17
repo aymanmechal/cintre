@@ -1,7 +1,7 @@
 import { INITIAL_PIECE_FORM_VALUES, TITLE_MAX_LENGTH } from '../constants/pieceForm';
 import type { PieceFormValues } from '../types/pieceForm';
 import { findShopByUrl } from '../../shops/utils/shops';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 const URL_PATTERN = /https?:\/\/\S+/;
 

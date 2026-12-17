@@ -1,7 +1,7 @@
-import { useWornLog } from '../../context/useWornLog';
+import { useWornLog } from '../../../../entities/worn-log/context/useWornLog';
 import type { CalendarState } from '../../hooks/useCalendar';
 import { formatFullDate } from '../../../../shared/utils/dates';
-import { selectEntriesOfDate } from '../../utils/wornLog';
+import { selectEntriesOfDate } from '../../../../entities/worn-log/utils/wornLog';
 import { LogOutfitForm } from '../LogOutfitForm/LogOutfitForm';
 import { WornLogList } from '../WornLogList/WornLogList';
 import styles from './DayPanel.module.css';

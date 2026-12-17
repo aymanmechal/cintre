@@ -1,9 +1,9 @@
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
-import { NO_OCCASION, OCCASION_OPTIONS } from '../../constants/occasions';
-import { useOutfits } from '../../context/useOutfits';
-import type { Outfit } from '../../types/outfit';
-import { toOccasion } from '../../utils/occasions';
+import { NO_OCCASION, OCCASION_OPTIONS } from '../../../../entities/outfit/constants/occasions';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import { toOccasion } from '../../../../entities/outfit/utils/occasions';
 
 interface OutfitOccasionFieldProps {
   outfit: Outfit;

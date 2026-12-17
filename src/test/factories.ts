@@ -1,8 +1,8 @@
-import { Availability, OwnershipStatus } from '../features/wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../features/wardrobe/types/wardrobe';
-import type { Outfit } from '../features/outfits/types/outfit';
-import { PieceType } from '../shared/pieces/constants/categories';
-import type { Piece } from '../shared/pieces/types/piece';
+import { Availability, OwnershipStatus } from '../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../entities/piece/types/wardrobe';
+import type { Outfit } from '../entities/outfit/types/outfit';
+import { PieceType } from '../entities/piece/constants/categories';
+import type { Piece } from '../entities/piece/types/piece';
 
 type ItemOverrides = Partial<Omit<WardrobeItem, 'piece'>>;
 

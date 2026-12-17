@@ -1,5 +1,5 @@
-import type { Outfit } from '../../outfits/types/outfit';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface SharedLook {
   name: string;

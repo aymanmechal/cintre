@@ -7,9 +7,9 @@ import {
   pickWeatherIdea,
   toWeatherFeel,
 } from './weatherOutfit';
-import { toIdeaPieceIds } from '../../outfits/utils/combinations';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { toIdeaPieceIds } from '../../../entities/outfit/utils/combinations';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 
 const COLD_RAIN = { minTemperature: 5, maxTemperature: 10, rainProbability: 80 };

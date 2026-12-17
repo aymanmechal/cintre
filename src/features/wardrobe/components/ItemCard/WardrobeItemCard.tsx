@@ -1,6 +1,6 @@
-import { PIECE_TYPE_LABELS } from '../../../../shared/pieces/constants/categories';
-import { OwnershipStatus } from '../../constants/wardrobe';
-import type { WardrobeItem } from '../../types/wardrobe';
+import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
+import { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { formatBrand, formatPrice } from '../../../../shared/utils/format';
 import { Badge } from '../../../../shared/ui/Badge/Badge';
 import { FavoriteButton } from '../FavoriteButton/FavoriteButton';

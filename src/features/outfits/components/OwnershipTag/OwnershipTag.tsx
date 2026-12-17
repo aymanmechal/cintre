@@ -1,7 +1,7 @@
 import {
   OWNERSHIP_STATUS_LABELS,
   type OwnershipStatus,
-} from '../../../wardrobe/constants/wardrobe';
+} from '../../../../entities/piece/constants/wardrobe';
 import styles from './OwnershipTag.module.css';
 
 interface OwnershipTagProps {

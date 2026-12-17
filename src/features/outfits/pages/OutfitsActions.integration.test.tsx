@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { openMyOutfitsTab, openOutfitMenu } from '../../../test/outfitsNavigation';
 import { readStoredOutfits, renderApp } from '../../../test/renderApp';

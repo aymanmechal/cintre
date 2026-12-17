@@ -1,8 +1,8 @@
 import { HOME_FORGOTTEN_LIMIT } from '../../constants/home';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { useToday } from '../../../../shared/hooks/useToday';
 import { ROUTES } from '../../../../shared/routes';
-import { selectMostForgottenItems } from '../../../wardrobe/utils/wornDates';
+import { selectMostForgottenItems } from '../../../../entities/piece/utils/wornDates';
 import { ForgottenPieceCard } from './ForgottenPieceCard';
 import styles from './ForgottenSpotlight.module.css';
 

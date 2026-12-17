@@ -3,8 +3,8 @@ import { WrappedPeriodSwitch } from '../components/WrappedPeriodSwitch/WrappedPe
 import { NOTHING_WORN_MESSAGE } from '../constants/wrapped';
 import { useWrapped } from '../hooks/useWrapped';
 import { hasWornAnything } from '../utils/wrapped';
-import { EmptyWardrobe } from '../../wardrobe/components/EmptyWardrobe/EmptyWardrobe';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { EmptyWardrobe } from '../../../entities/piece/components/EmptyWardrobe/EmptyWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
 import styles from './WrappedPage.module.css';

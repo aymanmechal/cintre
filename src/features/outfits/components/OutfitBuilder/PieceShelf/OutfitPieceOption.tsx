@@ -1,4 +1,4 @@
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { PieceImage } from '../../../../../shared/ui/PieceImage/PieceImage';
 import { OwnershipTag } from '../../OwnershipTag/OwnershipTag';
 import styles from './OutfitPieceOption.module.css';

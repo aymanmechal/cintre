@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useKeepOutfitIdea } from '../../outfits/hooks/useKeepOutfitIdea';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { askStylist } from '../api/stylistApi';
 import { StylistStatus } from '../constants/stylist';
 import type { StylistSuggestion } from '../types/stylist';

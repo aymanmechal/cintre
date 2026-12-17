@@ -1,14 +1,14 @@
 import { useState, type ChangeEvent } from 'react';
 import { downloadTextFile } from '../../../shared/utils/download';
-import { useWornLog } from '../../calendar/context/useWornLog';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWornLog } from '../../../entities/worn-log/context/useWornLog';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { toIsoDate } from '../../../shared/utils/dates';
 import { BACKUP_MIME_TYPE, BackupStatus } from '../constants/backup';
 import type { BackupContent } from '../types/backup';
-import { collectWardrobePhotoIds } from '../../wardrobe/utils/wardrobePhotos';
+import { collectWardrobePhotoIds } from '../../../entities/piece/utils/wardrobePhotos';
 import { buildBackup, buildBackupFileName, parseBackup } from '../utils/backup';
-import { readStoredTastes, saveTastes } from '../../outfits/utils/tasteStorage';
+import { readStoredTastes, saveTastes } from '../../../entities/outfit/utils/tasteStorage';
 import { readPhotos, writePhotos } from '../utils/backupPhotos';
 
 export interface BackupState {

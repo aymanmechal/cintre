@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
-import { formatLastWorn } from '../../../wardrobe/utils/wornDates';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { formatLastWorn } from '../../../../entities/piece/utils/wornDates';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './ForgottenPieceCard.module.css';
 

@@ -1,8 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SUITCASE_STORAGE_KEY } from '../constants/suitcase';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { makeWardrobeItem } from '../../../test/factories';
 import { renderApp } from '../../../test/renderApp';
 

@@ -1,6 +1,6 @@
 import { SHARE_IMAGE_MAX_WIDTH, SHARE_IMAGE_QUALITY } from '../constants/sharing';
 import type { SharedLook, ShareEntry } from '../types/sharing';
-import { drawOutfitImage } from '../../outfits/utils/outfitImageDraw';
+import { drawOutfitImage } from '../../../entities/outfit/utils/outfitImageDraw';
 
 function shrinkCanvas(source: HTMLCanvasElement): HTMLCanvasElement {
   const scale = Math.min(1, SHARE_IMAGE_MAX_WIDTH / source.width);

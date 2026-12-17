@@ -1,7 +1,7 @@
 import { normalizeForSearch } from '../../../shared/utils/text';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import type { Outfit } from '../types/outfit';
-import { resolveOutfitItems } from './outfits';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import { resolveOutfitItems } from '../../../entities/outfit/utils/outfits';
 
 function buildSearchText(outfit: Outfit, items: readonly WardrobeItem[]): string {
   const pieceTexts = resolveOutfitItems(outfit, items).flatMap(({ piece }) => [

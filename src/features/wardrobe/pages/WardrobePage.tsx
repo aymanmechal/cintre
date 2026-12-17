@@ -1,8 +1,8 @@
-import { EmptyWardrobe } from '../components/EmptyWardrobe/EmptyWardrobe';
+import { EmptyWardrobe } from '../../../entities/piece/components/EmptyWardrobe/EmptyWardrobe';
 import { WardrobeHeader } from '../components/WardrobeHeader/WardrobeHeader';
 import { WardrobeResults } from '../components/WardrobeResults/WardrobeResults';
 import { WardrobeToolbar } from '../components/Toolbar/WardrobeToolbar';
-import { useWardrobe } from '../context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { SelectionBar } from '../components/SelectionBar/SelectionBar';
 import { useWardrobeSelection } from '../hooks/useWardrobeSelection';
 import { useWardrobeView } from '../hooks/useWardrobeView';

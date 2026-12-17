@@ -1,4 +1,4 @@
-import { useOutfits } from '../../context/useOutfits';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
 
 const DELETE_ICON = '✕';

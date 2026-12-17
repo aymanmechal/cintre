@@ -1,4 +1,4 @@
-import { useWornLog } from '../../context/useWornLog';
+import { useWornLog } from '../../../../entities/worn-log/context/useWornLog';
 import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
 
 const DELETE_ICON = '×';

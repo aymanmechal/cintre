@@ -1,6 +1,6 @@
 import { useOutfitImageExport } from '../../hooks/useOutfitImageExport';
-import type { Outfit } from '../../types/outfit';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 
 interface OutfitImageButtonProps {

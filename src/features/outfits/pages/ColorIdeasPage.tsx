@@ -1,7 +1,7 @@
 import { useParams } from 'react-router';
 import { ColorIdeasContent } from '../components/OutfitIdeas/ColorIdeasContent';
 import { OutfitIdeasNotFound } from '../components/OutfitIdeas/OutfitIdeasNotFound';
-import { toPieceColor } from '../../../shared/pieces/utils/colors';
+import { toPieceColor } from '../../../entities/piece/utils/colors';
 import { formatPageTitle } from '../../../shared/utils/format';
 
 export function ColorIdeasPage() {

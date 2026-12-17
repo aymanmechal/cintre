@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
-import { OCCASION_LABELS } from '../../../outfits/constants/occasions';
+import { OCCASION_LABELS } from '../../../../entities/outfit/constants/occasions';
 import {
   PIECE_COLOR_LABELS,
   PIECE_COLOR_SWATCHES,
-} from '../../../../shared/pieces/constants/colors';
+} from '../../../../entities/piece/constants/colors';
 import { buildEditPieceUrl } from '../../../../shared/routes';
 import { Disclosure } from '../../../../shared/ui/Disclosure/Disclosure';
 import { formatBrand } from '../../../../shared/utils/format';

@@ -1,4 +1,7 @@
-import { OWNERSHIP_SECTION_TITLES, type OwnershipStatus } from '../../constants/wardrobe';
+import {
+  OWNERSHIP_SECTION_TITLES,
+  type OwnershipStatus,
+} from '../../../../entities/piece/constants/wardrobe';
 import styles from './StatusTab.module.css';
 
 interface StatusTabProps {

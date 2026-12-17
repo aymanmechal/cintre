@@ -1,4 +1,4 @@
-import { UNKNOWN_BRAND_LABEL } from '../pieces/constants/brand';
+import { UNKNOWN_BRAND_LABEL } from '../constants/brand';
 
 const euroFormatter = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 

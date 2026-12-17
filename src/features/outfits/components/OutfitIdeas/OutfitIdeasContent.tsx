@@ -1,6 +1,6 @@
 import { useOutfitIdeas } from '../../hooks/useOutfitIdeas';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
-import { formatAnchorTitles } from '../../utils/outfits';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { formatAnchorTitles } from '../../../../entities/outfit/utils/outfits';
 import { OutfitIdeasView } from './OutfitIdeasView';
 
 interface OutfitIdeasContentProps {

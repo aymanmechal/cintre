@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { clampPage, countPages, selectPage } from '../../../shared/utils/pagination';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { matchesSearch } from '../../wardrobe/utils/wardrobeView';
-import { PIECE_SHELF_PAGE_SIZE } from '../constants/outfits';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { matchesSearch } from '../../../entities/piece/utils/pieceSearch';
+import { PIECE_SHELF_PAGE_SIZE } from '../../../entities/outfit/constants/outfits';
 
 export interface PieceShelfListState {
   visibleItems: WardrobeItem[];

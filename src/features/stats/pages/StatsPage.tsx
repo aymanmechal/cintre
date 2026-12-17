@@ -1,5 +1,5 @@
 import { StatsContent } from '../components/StatsContent/StatsContent';
-import { EmptyWardrobe } from '../../wardrobe/components/EmptyWardrobe/EmptyWardrobe';
+import { EmptyWardrobe } from '../../../entities/piece/components/EmptyWardrobe/EmptyWardrobe';
 import { useWardrobeStats } from '../hooks/useWardrobeStats';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';

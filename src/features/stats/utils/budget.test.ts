@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   calculateBudgetUsage,
   loadBudget,

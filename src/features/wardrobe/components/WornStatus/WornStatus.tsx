@@ -1,6 +1,6 @@
 import { useToday } from '../../../../shared/hooks/useToday';
-import type { WardrobeItem } from '../../types/wardrobe';
-import { isForgotten } from '../../utils/wornDates';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { isForgotten } from '../../../../entities/piece/utils/wornDates';
 import { LastWornText } from './LastWornText';
 import styles from './WornStatus.module.css';
 

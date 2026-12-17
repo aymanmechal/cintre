@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
-import { ArchiveReason } from '../../wardrobe/constants/wardrobe';
+import { ArchiveReason } from '../../../entities/piece/constants/wardrobe';
 import { BACKUP_VERSION } from '../constants/backup';
 import type { BackupContent } from '../types/backup';
 import { buildBackup, buildBackupFileName, parseBackup } from './backup';

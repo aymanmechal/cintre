@@ -1,12 +1,12 @@
 import { screen, within } from '@testing-library/react';
-import { SHOW_AVAILABILITY } from '../constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { OwnershipStatus } from '../constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 const RED_SCARF = makeWardrobeItem({
   id: 1,

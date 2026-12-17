@@ -1,7 +1,7 @@
-import type { Outfit } from '../../outfits/types/outfit';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
 import { toIsoDate } from '../../../shared/utils/dates';
 import { DAYS_PER_WEEK } from '../constants/calendar';
-import type { WornEntry } from '../types/wornLog';
+import type { WornEntry } from '../../../entities/worn-log/types/wornLog';
 
 export interface RepeatedPiece {
   pieceId: number;

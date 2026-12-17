@@ -1,8 +1,11 @@
-import { useOutfits } from '../../context/useOutfits';
-import type { Outfit } from '../../types/outfit';
-import { findReplacementPiece, replacePieceInOutfit } from '../../utils/outfits';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import {
+  findReplacementPiece,
+  replacePieceInOutfit,
+} from '../../../../entities/outfit/utils/outfits';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import styles from './ReplacePieceButton.module.css';
 
 interface ReplacePieceButtonProps {

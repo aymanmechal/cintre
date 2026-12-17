@@ -1,7 +1,7 @@
-import { useWearCounts } from '../../calendar/hooks/useWearCounts';
-import { getWearCount } from '../../calendar/utils/wearCounts';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWearCounts } from '../../../entities/worn-log/hooks/useWearCounts';
+import { getWearCount } from '../../../entities/worn-log/utils/wearCounts';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { Dependence } from '../types/dependence';
 import { buildDependence } from '../utils/dependence';
 

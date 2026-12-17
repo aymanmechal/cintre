@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { deletePhoto, listPhotoIds } from '../../../shared/photos/utils/photoStore';
-import { useWardrobe } from '../context/useWardrobe';
-import { collectWardrobePhotoIds, findOrphanPhotoIds } from '../utils/wardrobePhotos';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import {
+  collectWardrobePhotoIds,
+  findOrphanPhotoIds,
+} from '../../../entities/piece/utils/wardrobePhotos';
 
 async function purgeOrphanPhotos(usedPhotoIds: readonly string[]) {
   const orphanPhotoIds = findOrphanPhotoIds(await listPhotoIds(), usedPhotoIds);

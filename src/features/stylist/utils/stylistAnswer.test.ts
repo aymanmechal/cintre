@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
-import { Availability, OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { parseStylistAnswer, toStylistSuggestion } from './stylistAnswer';
 
 const TOP = makeWardrobeItem({ id: 1, pieceType: PieceType.Tops });

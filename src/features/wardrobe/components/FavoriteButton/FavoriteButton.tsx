@@ -1,6 +1,6 @@
-import type { Piece } from '../../../../shared/pieces/types/piece';
-import { useWardrobe } from '../../context/useWardrobe';
-import { useWardrobeItem } from '../../hooks/useWardrobeItem';
+import type { Piece } from '../../../../entities/piece/types/piece';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
+import { useWardrobeItem } from '../../../../entities/piece/hooks/useWardrobeItem';
 import styles from './FavoriteButton.module.css';
 
 const FAVORITE_ICON = '♥';

@@ -1,10 +1,10 @@
-import { OCCASION_LABELS } from '../../constants/occasions';
-import { OUTFIT_READINESS_LABELS } from '../../constants/outfits';
+import { OCCASION_LABELS } from '../../../../entities/outfit/constants/occasions';
+import { OUTFIT_READINESS_LABELS } from '../../../../entities/outfit/constants/outfits';
 import { formatPrice } from '../../../../shared/utils/format';
 import { formatOutfitScore, type ComparedOutfit } from '../../utils/outfitComparison';
-import { formatPieceCount } from '../../utils/outfits';
-import { OutfitPieceThumbnail } from '../OutfitCard/OutfitPieceThumbnail';
-import { OutfitHarmony } from '../OutfitHarmony/OutfitHarmony';
+import { formatPieceCount } from '../../../../entities/outfit/utils/outfits';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
+import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import styles from './ComparedOutfitColumn.module.css';
 
 interface ComparedOutfitColumnProps {

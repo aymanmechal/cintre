@@ -1,6 +1,10 @@
-import { MAX_OUTFIT_SCORE, NO_SCORE, SCORE_VALUES } from '../../constants/outfits';
-import { useOutfits } from '../../context/useOutfits';
-import type { Outfit } from '../../types/outfit';
+import {
+  MAX_OUTFIT_SCORE,
+  NO_SCORE,
+  SCORE_VALUES,
+} from '../../../../entities/outfit/constants/outfits';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import styles from './OutfitNotes.module.css';
 
 interface OutfitNotesProps {

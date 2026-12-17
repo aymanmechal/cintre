@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { OUTFIT_IDEAS_PAGE_SIZE } from '../constants/outfits';
-import type { OutfitIdea } from '../types/outfit';
-import type { Tastes } from '../types/tastes';
-import { withoutDisliked } from '../utils/tastes';
-import { readStoredTastes } from '../utils/tasteStorage';
+import { OUTFIT_IDEAS_PAGE_SIZE } from '../../../entities/outfit/constants/outfits';
+import type { OutfitIdea } from '../../../entities/outfit/types/outfit';
+import type { Tastes } from '../../../entities/outfit/types/tastes';
+import { withoutDisliked } from '../../../entities/outfit/utils/tastes';
+import { readStoredTastes } from '../../../entities/outfit/utils/tasteStorage';
 import { useKeepOutfitIdea } from './useKeepOutfitIdea';
 import { useTastes } from './useTastes';
 

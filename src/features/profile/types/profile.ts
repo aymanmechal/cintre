@@ -1,7 +1,7 @@
-import type { Occasion } from '../../outfits/constants/occasions';
+import type { Occasion } from '../../../entities/outfit/constants/occasions';
 import type { RiskLevel } from '../constants/profile';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface ColorShare {
   color: PieceColor;

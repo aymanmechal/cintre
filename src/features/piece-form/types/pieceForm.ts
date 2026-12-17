@@ -1,7 +1,7 @@
-import type { PieceType } from '../../../shared/pieces/constants/categories';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
-import type { Season } from '../../../shared/pieces/constants/seasons';
-import type { Availability, OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import type { PieceType } from '../../../entities/piece/constants/categories';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
+import type { Season } from '../../../entities/piece/constants/seasons';
+import type { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 export interface PieceFormValues {
   title: string;

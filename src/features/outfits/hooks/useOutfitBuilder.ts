@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { FIRST_OUTFIT_SLOT, type OutfitSlot } from '../constants/outfits';
-import type { Occasion } from '../constants/occasions';
-import { useOutfits } from '../context/useOutfits';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import { pickRandomIdea } from '../utils/combinations';
-import { readStoredTastes } from '../utils/tasteStorage';
-import type { OutfitSelection } from '../types/outfit';
+import { FIRST_OUTFIT_SLOT, type OutfitSlot } from '../../../entities/outfit/constants/outfits';
+import type { Occasion } from '../../../entities/outfit/constants/occasions';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import { pickRandomIdea } from '../../../entities/outfit/utils/combinations';
+import { readStoredTastes } from '../../../entities/outfit/utils/tasteStorage';
+import type { OutfitSelection } from '../../../entities/outfit/types/outfit';
 import {
   buildDefaultOutfitName,
   countMissingPieces,
@@ -18,7 +18,7 @@ import {
   selectionFromItems,
   toPieceIds,
   togglePieceInSlot,
-} from '../utils/outfits';
+} from '../../../entities/outfit/utils/outfits';
 
 export interface OutfitBuilderState {
   name: string;

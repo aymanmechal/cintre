@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { Tastes } from '../types/tastes';
-import { addDisliked, toggleLiked } from '../utils/tastes';
-import { readStoredTastes, saveTastes } from '../utils/tasteStorage';
+import type { Tastes } from '../../../entities/outfit/types/tastes';
+import { addDisliked, toggleLiked } from '../../../entities/outfit/utils/tastes';
+import { readStoredTastes, saveTastes } from '../../../entities/outfit/utils/tasteStorage';
 
 export interface TastesState {
   tastes: Tastes;

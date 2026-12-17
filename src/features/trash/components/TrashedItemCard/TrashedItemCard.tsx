@@ -1,5 +1,8 @@
-import type { TrashedItem } from '../../../wardrobe/types/wardrobe';
-import { countDaysBeforePurge, formatDaysBeforePurge } from '../../../wardrobe/utils/trash';
+import type { TrashedItem } from '../../../../entities/piece/types/wardrobe';
+import {
+  countDaysBeforePurge,
+  formatDaysBeforePurge,
+} from '../../../../entities/piece/utils/trash';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import styles from './TrashedItemCard.module.css';

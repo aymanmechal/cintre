@@ -1,10 +1,14 @@
 import { ESSENTIAL_PIECES_LIMIT } from '../constants/compatibility';
 import type { CompatibilityNode, PartnerGroup } from '../types/compatibility';
-import { IDEA_SLOTS, OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../outfits/constants/outfits';
-import type { OutfitIdea } from '../../outfits/types/outfit';
-import { buildOutfitIdeas, isWearable } from '../../outfits/utils/combinations';
-import { formatOutfitCount } from '../../outfits/utils/outfits';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import {
+  IDEA_SLOTS,
+  OUTFIT_SLOT_BY_PIECE_TYPE,
+  OutfitSlot,
+} from '../../../entities/outfit/constants/outfits';
+import type { OutfitIdea } from '../../../entities/outfit/types/outfit';
+import { buildOutfitIdeas, isWearable } from '../../../entities/outfit/utils/combinations';
+import { formatOutfitCount } from '../../../entities/outfit/utils/outfits';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 function slotOf(item: WardrobeItem): OutfitSlot {
   return OUTFIT_SLOT_BY_PIECE_TYPE[item.piece.pieceType];

@@ -3,16 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { AppProviders } from '../app/AppProviders';
 import { AppRoutes } from '../app/AppRoutes';
-import { OUTFITS_STORAGE_KEY } from '../features/outfits/constants/outfits';
-import type { Outfit } from '../features/outfits/types/outfit';
-import { WORN_LOG_STORAGE_KEY } from '../features/calendar/constants/calendar';
-import type { WornEntry } from '../features/calendar/types/wornLog';
+import { OUTFITS_STORAGE_KEY } from '../entities/outfit/constants/outfits';
+import type { Outfit } from '../entities/outfit/types/outfit';
+import { WORN_LOG_STORAGE_KEY } from '../entities/worn-log/constants/wornLog';
+import type { WornEntry } from '../entities/worn-log/types/wornLog';
 import {
   ARCHIVE_STORAGE_KEY,
   TRASH_STORAGE_KEY,
   WARDROBE_STORAGE_KEY,
-} from '../features/wardrobe/constants/wardrobe';
-import type { ArchivedItem, TrashedItem, WardrobeItem } from '../features/wardrobe/types/wardrobe';
+} from '../entities/piece/constants/wardrobe';
+import type { ArchivedItem, TrashedItem, WardrobeItem } from '../entities/piece/types/wardrobe';
 
 export interface StoredData {
   wardrobe?: WardrobeItem[];

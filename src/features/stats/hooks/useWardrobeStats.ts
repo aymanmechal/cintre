@@ -1,5 +1,5 @@
-import { useWearCounts } from '../../calendar/hooks/useWearCounts';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWearCounts } from '../../../entities/worn-log/hooks/useWearCounts';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { WardrobeStats } from '../types/stats';
 import { buildWardrobeStats } from '../utils/stats';
 

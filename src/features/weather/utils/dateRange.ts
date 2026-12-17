@@ -1,6 +1,6 @@
 import { FORECAST_HORIZON_DAYS } from '../constants/weather';
 import type { DateRange } from '../types/weather';
-import { countDaysSince } from '../../wardrobe/utils/wornDates';
+import { countDaysSince } from '../../../entities/piece/utils/wornDates';
 import { toIsoDate } from '../../../shared/utils/dates';
 
 export function buildDayRange(date: Date): DateRange {

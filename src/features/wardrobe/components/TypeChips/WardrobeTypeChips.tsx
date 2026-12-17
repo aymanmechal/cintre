@@ -2,7 +2,7 @@ import {
   PIECE_TYPE_LABELS,
   PIECE_TYPES,
   type PieceType,
-} from '../../../../shared/pieces/constants/categories';
+} from '../../../../entities/piece/constants/categories';
 import styles from './WardrobeTypeChips.module.css';
 
 interface WardrobeTypeChipsProps {

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { COLOR_HARMONY_LABELS } from '../../constants/outfits';
-import type { OutfitIdea } from '../../types/outfit';
+import { COLOR_HARMONY_LABELS } from '../../../../entities/outfit/constants/outfits';
+import type { OutfitIdea } from '../../../../entities/outfit/types/outfit';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { OutfitHarmony } from '../OutfitHarmony/OutfitHarmony';
-import { OutfitPieceThumbnail } from '../OutfitCard/OutfitPieceThumbnail';
+import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
 import styles from './OutfitIdeaCard.module.css';
 
 interface OutfitIdeaCardProps {

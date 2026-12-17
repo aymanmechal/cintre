@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
 import { makeWardrobeItem } from '../../../test/factories';
 import { buildColorIdeas, listWearableColors } from './colorIdeas';
 

@@ -1,7 +1,7 @@
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
-import { MAX_COMPARED_OUTFITS } from '../../constants/outfits';
-import type { Outfit } from '../../types/outfit';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { MAX_COMPARED_OUTFITS } from '../../../../entities/outfit/constants/outfits';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { buildComparedOutfit } from '../../utils/outfitComparison';
 import { ComparedOutfitColumn } from './ComparedOutfitColumn';
 import { ShareOutfitsButton } from '../../../sharing/components/ShareOutfitsButton/ShareOutfitsButton';

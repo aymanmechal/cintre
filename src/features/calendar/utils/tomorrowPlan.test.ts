@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
-import { Availability } from '../../wardrobe/constants/wardrobe';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
 import { buildTomorrowPlan } from './tomorrowPlan';
 
 const clean = makeWardrobeItem({ id: 1 });

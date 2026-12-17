@@ -2,10 +2,9 @@ import {
   PIECE_TYPE_LABELS,
   PIECE_TYPES,
   type PieceType,
-} from '../../../shared/pieces/constants/categories';
-import { PIECE_COLOR_LABELS, type PieceColor } from '../../../shared/pieces/constants/colors';
-import { normalizeForSearch } from '../../../shared/utils/text';
-import { Availability, type OwnershipStatus } from '../constants/wardrobe';
+} from '../../../entities/piece/constants/categories';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
+import { Availability, type OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   GROUPINGS_BY_STATUS,
   UNGROUPED_ID,
@@ -14,10 +13,11 @@ import {
   WardrobeGrouping,
   WardrobeSortOrder,
 } from '../constants/wardrobeView';
-import type { WardrobeItem } from '../types/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import type { WardrobeGroup, WardrobeView } from '../types/wardrobeView';
-import { selectItemsByStatus } from './wardrobe';
-import { compareByLeastRecentlyWorn } from './wornDates';
+import { listPieceColors, matchesSearch } from '../../../entities/piece/utils/pieceSearch';
+import { selectItemsByStatus } from '../../../entities/piece/utils/wardrobe';
+import { compareByLeastRecentlyWorn } from '../../../entities/piece/utils/wornDates';
 
 function compareByName(first: WardrobeItem, second: WardrobeItem): number {
   return first.piece.title.localeCompare(second.piece.title, 'fr');
@@ -53,27 +53,8 @@ function matchesPieceTypes(item: WardrobeItem, pieceTypes: readonly PieceType[])
   return pieceTypes.length === 0 || pieceTypes.includes(item.piece.pieceType);
 }
 
-function listPieceColors(item: WardrobeItem): PieceColor[] {
-  const { color, secondaryColor } = item.piece;
-  return [color, secondaryColor].filter((pieceColor) => pieceColor !== null);
-}
-
 function matchesColors(item: WardrobeItem, colors: readonly PieceColor[]): boolean {
   return colors.length === 0 || listPieceColors(item).some((color) => colors.includes(color));
-}
-
-export function matchesSearch(item: WardrobeItem, search: string): boolean {
-  const { title, brand, size, tags, pieceType } = item.piece;
-  const colorLabels = listPieceColors(item).map((color) => PIECE_COLOR_LABELS[color]);
-  const words = [
-    title,
-    brand ?? '',
-    size,
-    ...colorLabels,
-    PIECE_TYPE_LABELS[pieceType],
-    ...tags,
-  ].join(' ');
-  return normalizeForSearch(words).includes(normalizeForSearch(search));
 }
 
 function matchesView(item: WardrobeItem, view: WardrobeView): boolean {

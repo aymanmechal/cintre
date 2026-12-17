@@ -1,5 +1,5 @@
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
-import { OutfitPieceThumbnail } from '../../../outfits/components/OutfitCard/OutfitPieceThumbnail';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
 import styles from './WornEntryPieces.module.css';
 
 interface WornEntryPiecesProps {

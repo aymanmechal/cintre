@@ -1,4 +1,4 @@
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { ME_LINKS, ME_SECTIONS, ME_SECTION_TITLES, MeCounter } from '../constants/meLinks';
 import type { MeSectionView } from '../types/me';
 import { selectVisibleMeLinks } from '../utils/meLinks';

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import { useWornLog } from '../context/useWornLog';
-import { isFutureDate } from '../../wardrobe/utils/wornDates';
-import { findOutfit } from '../utils/wornLog';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import { useWornLog } from '../../../entities/worn-log/context/useWornLog';
+import { isFutureDate } from '../../../entities/piece/utils/wornDates';
+import { findOutfit } from '../../../entities/worn-log/utils/wornLog';
 import { useToday } from '../../../shared/hooks/useToday';
 
 export function useSyncWornOutfits(): void {

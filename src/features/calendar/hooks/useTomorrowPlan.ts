@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useOutfits } from '../../outfits/context/useOutfits';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
 import { addDays } from '../../../shared/utils/dates';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { toIsoDate } from '../../../shared/utils/dates';
-import { useWornLog } from '../context/useWornLog';
+import { useWornLog } from '../../../entities/worn-log/context/useWornLog';
 import type { TomorrowPlan } from '../types/tomorrowPlan';
 import { buildTomorrowPlan } from '../utils/tomorrowPlan';
 

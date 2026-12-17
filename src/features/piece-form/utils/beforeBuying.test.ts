@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeWardrobeItem } from '../../../test/factories';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import { countOutfitsWithWanted, findSimilarOwned } from './beforeBuying';
 
 const wanted = makeWardrobeItem(

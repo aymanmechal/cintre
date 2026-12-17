@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredOutfits, renderApp } from '../../../test/renderApp';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { askStylist } from '../api/stylistApi';
 
 vi.mock('../api/stylistApi', () => ({ askStylist: vi.fn() }));

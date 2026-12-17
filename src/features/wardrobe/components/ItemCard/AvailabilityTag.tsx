@@ -1,5 +1,9 @@
-import { AVAILABILITY_LABELS, Availability, OwnershipStatus } from '../../constants/wardrobe';
-import type { WardrobeItem } from '../../types/wardrobe';
+import {
+  AVAILABILITY_LABELS,
+  Availability,
+  OwnershipStatus,
+} from '../../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import styles from './AvailabilityTag.module.css';
 
 interface AvailabilityTagProps {

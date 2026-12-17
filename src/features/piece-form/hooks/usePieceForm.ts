@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { INITIAL_PIECE_FORM_VALUES, SubmitStatus } from '../constants/pieceForm';
-import type { Piece } from '../../../shared/pieces/types/piece';
+import type { Piece } from '../../../entities/piece/types/piece';
 import type { ChangePieceFormField, PieceFormErrors, PieceFormValues } from '../types/pieceForm';
 import type { PhotoRecognition } from '../types/photoRecognition';
 import { toRecognizedValues } from '../utils/photoRecognition';

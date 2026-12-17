@@ -1,8 +1,8 @@
-import { AVAILABILITY_OPTIONS } from '../../../wardrobe/constants/selectOptions';
-import { OwnershipStatus, SHOW_AVAILABILITY } from '../../../wardrobe/constants/wardrobe';
-import { toAvailability } from '../../../wardrobe/utils/wardrobe';
-import { SEASON_OPTIONS, NO_SEASON } from '../../../../shared/pieces/constants/seasonOptions';
-import { toSeason } from '../../../../shared/pieces/utils/seasons';
+import { AVAILABILITY_OPTIONS } from '../../../../entities/piece/constants/selectOptions';
+import { OwnershipStatus, SHOW_AVAILABILITY } from '../../../../entities/piece/constants/wardrobe';
+import { toAvailability } from '../../../../entities/piece/utils/wardrobe';
+import { SEASON_OPTIONS, NO_SEASON } from '../../../../entities/piece/constants/seasonOptions';
+import { toSeason } from '../../../../entities/piece/utils/seasons';
 import type { ChangePieceFormField, PieceFormErrors, PieceFormValues } from '../../types/pieceForm';
 import { Disclosure } from '../../../../shared/ui/Disclosure/Disclosure';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';

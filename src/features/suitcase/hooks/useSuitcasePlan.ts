@@ -1,7 +1,7 @@
 import type { SuitcasePlan, Trip } from '../types/suitcase';
 import { buildSuitcasePlan } from '../utils/packing';
 import { listTripDates, toTripRange } from '../utils/tripDates';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { useWeatherForecast } from '../../weather/hooks/useWeatherForecast';
 import type { WeatherSummary } from '../../weather/types/weather';
 import { isWithinForecast } from '../../weather/utils/dateRange';

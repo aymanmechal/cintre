@@ -1,4 +1,4 @@
-import { PIECE_TYPE_LABELS } from '../../../../shared/pieces/constants/categories';
+import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
 import type { PieceFormValues } from '../../types/pieceForm';
 import { buildPiecePreview } from '../../utils/piecePreview';
 import { Badge } from '../../../../shared/ui/Badge/Badge';

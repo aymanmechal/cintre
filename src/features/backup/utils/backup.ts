@@ -1,7 +1,11 @@
-import { parseWornLog } from '../../calendar/utils/wornLogStorage';
-import { parseTastes } from '../../outfits/utils/tastes';
-import { parseOutfits } from '../../outfits/utils/outfitStorage';
-import { parseArchive, parseTrash, parseWardrobe } from '../../wardrobe/utils/wardrobeStorage';
+import { parseWornLog } from '../../../entities/worn-log/utils/wornLogStorage';
+import { parseTastes } from '../../../entities/outfit/utils/tastes';
+import { parseOutfits } from '../../../entities/outfit/utils/outfitStorage';
+import {
+  parseArchive,
+  parseTrash,
+  parseWardrobe,
+} from '../../../entities/piece/utils/wardrobeStorage';
 import { BACKUP_FILE_PREFIX, BACKUP_VERSION, READABLE_BACKUP_VERSIONS } from '../constants/backup';
 import type { Backup, BackupContent, PhotoDataUrls } from '../types/backup';
 

@@ -1,6 +1,6 @@
 import { TextField } from '../../../../../shared/ui/Form/TextField';
 import { Pagination } from '../../../../../shared/ui/Pagination/Pagination';
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { usePieceShelfList } from '../../../hooks/usePieceShelfList';
 import { PieceOptionGrid } from './PieceOptionGrid';
 import styles from './PieceOptions.module.css';

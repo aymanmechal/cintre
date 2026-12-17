@@ -1,4 +1,4 @@
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export interface TomorrowPlan {
   outfitName: string;

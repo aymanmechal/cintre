@@ -1,5 +1,5 @@
-import type { OutfitSlot } from '../../../constants/outfits';
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import type { OutfitSlot } from '../../../../../entities/outfit/constants/outfits';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { AddAnotherPieceButton } from './AddAnotherPieceButton';
 import { OutfitSlotRow } from './OutfitSlotRow';
 import styles from './OutfitSlotTile.module.css';

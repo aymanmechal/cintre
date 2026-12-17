@@ -1,8 +1,8 @@
-import type { Occasion } from '../../../constants/occasions';
+import type { Occasion } from '../../../../../entities/outfit/constants/occasions';
 import { FieldLayout } from '../../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../../shared/ui/Form/SelectField';
-import { NO_OCCASION, OCCASION_OPTIONS } from '../../../constants/occasions';
-import { toOccasion } from '../../../utils/occasions';
+import { NO_OCCASION, OCCASION_OPTIONS } from '../../../../../entities/outfit/constants/occasions';
+import { toOccasion } from '../../../../../entities/outfit/utils/occasions';
 import styles from './OutfitMoreOptions.module.css';
 
 interface OutfitMoreOptionsProps {

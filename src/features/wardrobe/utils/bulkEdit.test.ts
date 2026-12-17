@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
-import { Availability, OwnershipStatus } from '../constants/wardrobe';
-import type { WardrobeItem } from '../types/wardrobe';
+import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import {
   areAllFavorites,
   formatSelectionCount,

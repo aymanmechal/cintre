@@ -1,4 +1,4 @@
-import { useOutfits } from '../../../outfits/context/useOutfits';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 

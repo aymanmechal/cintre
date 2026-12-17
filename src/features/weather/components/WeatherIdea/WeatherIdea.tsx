@@ -2,8 +2,8 @@ import { buildWeatherTips } from '../../utils/weatherMessages';
 import { useWeatherOutfit } from '../../hooks/useWeatherOutfit';
 import type { WeatherSummary } from '../../types/weather';
 import { KeptOutfitMessage } from '../../../outfits/components/OutfitIdeas/KeptOutfitMessage';
-import { OutfitHarmony } from '../../../outfits/components/OutfitHarmony/OutfitHarmony';
-import { OutfitPieceThumbnail } from '../../../outfits/components/OutfitCard/OutfitPieceThumbnail';
+import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import styles from './WeatherIdea.module.css';
 

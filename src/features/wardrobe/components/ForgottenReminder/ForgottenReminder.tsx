@@ -1,5 +1,5 @@
 import { WardrobeSortOrder } from '../../constants/wardrobeView';
-import { formatForgottenMessage } from '../../utils/wornDates';
+import { formatForgottenMessage } from '../../../../entities/piece/utils/wornDates';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import styles from './ForgottenReminder.module.css';
 

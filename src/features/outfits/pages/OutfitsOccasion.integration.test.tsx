@@ -1,10 +1,10 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { openMoreOptions, openMyOutfitsTab, openOutfitMenu } from '../../../test/outfitsNavigation';
 import { readStoredOutfits, renderApp } from '../../../test/renderApp';
-import { Occasion } from '../constants/occasions';
+import { Occasion } from '../../../entities/outfit/constants/occasions';
 
 const WARDROBE = [
   makeWardrobeItem({ id: 1, title: 'Chemise lin' }),

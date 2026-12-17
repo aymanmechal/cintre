@@ -1,8 +1,8 @@
-import { OwnershipStatus } from '../../../wardrobe/constants/wardrobe';
-import { useOutfits } from '../../../outfits/context/useOutfits';
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { ROUTES } from '../../../../shared/routes';
-import { countItemsByStatus } from '../../../wardrobe/utils/wardrobe';
+import { countItemsByStatus } from '../../../../entities/piece/utils/wardrobe';
 import { StatCard } from './StatCard';
 import { StatTone } from './statTone';
 import styles from './HomeStats.module.css';

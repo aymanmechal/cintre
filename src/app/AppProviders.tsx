@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { AuthProvider } from '../features/auth/context/AuthProvider';
-import { WornLogProvider } from '../features/calendar/context/WornLogProvider';
-import { OutfitsProvider } from '../features/outfits/context/OutfitsProvider';
+import { WornLogProvider } from '../entities/worn-log/context/WornLogProvider';
+import { OutfitsProvider } from '../entities/outfit/context/OutfitsProvider';
 import { CloudSync } from '../features/sync/components/CloudSync/CloudSync';
 import { ThemeProvider } from '../features/theme/context/ThemeProvider';
-import { WardrobeProvider } from '../features/wardrobe/context/WardrobeProvider';
+import { WardrobeProvider } from '../entities/piece/context/WardrobeProvider';
 
 interface AppProvidersProps {
   children: ReactNode;

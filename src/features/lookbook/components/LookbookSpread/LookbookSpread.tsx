@@ -1,9 +1,9 @@
-import { OCCASION_LABELS } from '../../../outfits/constants/occasions';
-import type { Outfit } from '../../../outfits/types/outfit';
+import { OCCASION_LABELS } from '../../../../entities/outfit/constants/occasions';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import { OutfitImageButton } from '../../../outfits/components/OutfitCard/OutfitImageButton';
-import { OutfitPieceThumbnail } from '../../../outfits/components/OutfitCard/OutfitPieceThumbnail';
-import { OutfitHarmony } from '../../../outfits/components/OutfitHarmony/OutfitHarmony';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
+import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import styles from './LookbookSpread.module.css';
 
 interface LookbookSpreadProps {

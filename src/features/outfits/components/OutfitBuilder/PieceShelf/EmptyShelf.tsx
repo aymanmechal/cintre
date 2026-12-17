@@ -1,4 +1,7 @@
-import { OUTFIT_SLOT_LABELS, type OutfitSlot } from '../../../constants/outfits';
+import {
+  OUTFIT_SLOT_LABELS,
+  type OutfitSlot,
+} from '../../../../../entities/outfit/constants/outfits';
 import { ROUTES } from '../../../../../shared/routes';
 import { ButtonLink } from '../../../../../shared/ui/Button/ButtonLink';
 import { ButtonVariant } from '../../../../../shared/ui/Button/Button';

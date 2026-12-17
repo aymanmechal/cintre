@@ -1,5 +1,5 @@
-import { formatOutfitCount } from '../../../outfits/utils/outfits';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { formatOutfitCount } from '../../../../entities/outfit/utils/outfits';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { useBeforeBuying } from '../../hooks/useBeforeBuying';
 import styles from './BeforeBuyingSection.module.css';
 

@@ -1,6 +1,6 @@
 import { useToday } from '../../../shared/hooks/useToday';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import {
   buildDemoItems,
   buildDemoOutfits,

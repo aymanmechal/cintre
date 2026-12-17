@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { Availability, OwnershipStatus } from '../constants/wardrobe';
-import { useWardrobe } from '../context/useWardrobe';
-import type { WardrobeItem } from '../types/wardrobe';
+import type { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import {
   areAllFavorites,
   selectItemsByIds,

@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import type { OwnershipStatus } from '../constants/wardrobe';
+import type { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   INITIAL_WARDROBE_VIEW,
   NO_FILTERS,
   type WardrobeGrouping,
   type WardrobeSortOrder,
 } from '../constants/wardrobeView';
-import type { PieceType } from '../../../shared/pieces/constants/categories';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
-import type { Season } from '../../../shared/pieces/constants/seasons';
-import { useWardrobe } from '../context/useWardrobe';
+import type { PieceType } from '../../../entities/piece/constants/categories';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
+import type { Season } from '../../../entities/piece/constants/seasons';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { WardrobeGroup, WardrobeView } from '../types/wardrobeView';
-import { collectTags, countItemsByStatus } from '../utils/wardrobe';
+import { collectTags, countItemsByStatus } from '../../../entities/piece/utils/wardrobe';
 import { buildWardrobeGroups, resolveGrouping, toggleValue } from '../utils/wardrobeView';
 
 export interface WardrobeViewState {

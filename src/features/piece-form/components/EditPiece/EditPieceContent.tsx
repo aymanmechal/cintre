@@ -1,7 +1,7 @@
 import { EDIT_PIECE_FORM_LABELS } from '../../constants/pieceForm';
 import { useEditPiece } from '../../hooks/useEditPiece';
-import { OwnershipStatus } from '../../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { toPieceFormValues } from '../../utils/pieceFormValues';
 import { Disclosure } from '../../../../shared/ui/Disclosure/Disclosure';
 import { PageHeader } from '../../../../shared/ui/PageHeader/PageHeader';

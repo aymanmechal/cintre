@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
-import { SHOW_AVAILABILITY } from '../../wardrobe/constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 import { describe, expect, it } from 'vitest';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { renderApp } from '../../../test/renderApp';
-import { Availability } from '../../wardrobe/constants/wardrobe';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
 import { toIsoDate } from '../../../shared/utils/dates';
 import { addDays } from '../../../shared/utils/dates';
 

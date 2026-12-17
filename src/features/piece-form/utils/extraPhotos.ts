@@ -1,4 +1,4 @@
-import { MAX_EXTRA_PHOTOS } from '../../../shared/pieces/constants/photos';
+import { MAX_EXTRA_PHOTOS } from '../../../entities/piece/constants/photos';
 
 export interface PiecePhotos {
   photoId: string | null;

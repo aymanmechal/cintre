@@ -1,4 +1,4 @@
-import { useWardrobe } from '../../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
 import { useOutfitBuilder } from '../../hooks/useOutfitBuilder';
 import { OutfitPreview } from './OutfitPreview/OutfitPreview';
 import { PieceShelf } from './PieceShelf/PieceShelf';

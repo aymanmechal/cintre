@@ -6,7 +6,7 @@ import {
   selectEssentialNodes,
   selectIsolatedNodes,
 } from '../utils/compatibility';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 
 export interface CompatibilityState {
   nodes: CompatibilityNode[];

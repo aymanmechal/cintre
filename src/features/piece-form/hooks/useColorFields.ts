@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
 import type { ChangePieceFormField, PieceFormValues } from '../types/pieceForm';
 
 export interface ColorFieldsState {

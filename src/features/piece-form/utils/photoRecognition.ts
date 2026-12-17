@@ -1,6 +1,6 @@
-import { PIECE_TYPES } from '../../../shared/pieces/constants/categories';
-import { toPieceColor } from '../../../shared/pieces/utils/colors';
-import { toSeason } from '../../../shared/pieces/utils/seasons';
+import { PIECE_TYPES } from '../../../entities/piece/constants/categories';
+import { toPieceColor } from '../../../entities/piece/utils/colors';
+import { toSeason } from '../../../entities/piece/utils/seasons';
 import { isRecord } from '../../../shared/utils/isRecord';
 import type { PhotoRecognition } from '../types/photoRecognition';
 import type { PieceFormValues } from '../types/pieceForm';

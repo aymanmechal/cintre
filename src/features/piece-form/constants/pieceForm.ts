@@ -1,5 +1,5 @@
-import { DEFAULT_PIECE_TYPE } from '../../../shared/pieces/constants/categories';
-import { Availability, OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { DEFAULT_PIECE_TYPE } from '../../../entities/piece/constants/categories';
+import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { PieceFormLabels, PieceFormValues } from '../types/pieceForm';
 
 export enum SubmitStatus {

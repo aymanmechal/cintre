@@ -3,7 +3,7 @@ import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
 import { EmptyState } from '../../../shared/ui/EmptyState/EmptyState';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
-import { TRASH_RETENTION_DAYS } from '../../wardrobe/constants/wardrobe';
+import { TRASH_RETENTION_DAYS } from '../../../entities/piece/constants/wardrobe';
 import { EmptyTrashSection } from '../components/EmptyTrashSection/EmptyTrashSection';
 import { TrashList } from '../components/TrashList/TrashList';
 import { useTrash } from '../hooks/useTrash';

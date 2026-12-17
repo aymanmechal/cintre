@@ -1,14 +1,14 @@
 import { PERIOD_PREFIX_LENGTH, type WrappedPeriod } from '../constants/wrapped';
 import type { Wrapped, WornOutfit, WornPiece } from '../types/wrapped';
-import type { WornEntry } from '../../calendar/types/wornLog';
-import { countWearsByPiece } from '../../calendar/utils/wearCounts';
-import { OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../outfits/constants/outfits';
-import type { Outfit } from '../../outfits/types/outfit';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { isFutureDate } from '../../wardrobe/utils/wornDates';
+import type { WornEntry } from '../../../entities/worn-log/types/wornLog';
+import { countWearsByPiece } from '../../../entities/worn-log/utils/wearCounts';
+import { OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../../entities/outfit/constants/outfits';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { isFutureDate } from '../../../entities/piece/utils/wornDates';
 import { toIsoDate } from '../../../shared/utils/dates';
-import type { PieceColor } from '../../../shared/pieces/constants/colors';
+import type { PieceColor } from '../../../entities/piece/constants/colors';
 
 export function toPeriodPrefix(period: WrappedPeriod, today: Date): string {
   return toIsoDate(today).slice(0, PERIOD_PREFIX_LENGTH[period]);

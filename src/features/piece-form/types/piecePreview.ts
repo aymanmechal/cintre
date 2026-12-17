@@ -1,4 +1,4 @@
-import type { PieceType } from '../../../shared/pieces/constants/categories';
+import type { PieceType } from '../../../entities/piece/constants/categories';
 
 export interface PiecePreviewData {
   title: string;

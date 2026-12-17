@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
-import { OutfitReadiness } from '../constants/outfits';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { OutfitReadiness } from '../../../entities/outfit/constants/outfits';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import {
   buildComparedOutfit,
   formatOutfitScore,

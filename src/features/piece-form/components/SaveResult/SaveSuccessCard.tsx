@@ -1,6 +1,6 @@
 import { useRevealOnMount } from '../../../../shared/hooks/useRevealOnMount';
 import { ROUTES } from '../../../../shared/routes';
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import { formatBrand, formatPieceName, formatPrice } from '../../../../shared/utils/format';
 import { ButtonLink } from '../../../../shared/ui/Button/ButtonLink';
 import { ButtonVariant } from '../../../../shared/ui/Button/Button';

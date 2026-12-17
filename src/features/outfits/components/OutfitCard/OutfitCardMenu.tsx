@@ -1,5 +1,5 @@
-import type { Outfit } from '../../types/outfit';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import type { Outfit } from '../../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { ShareOutfitsButton } from '../../../sharing/components/ShareOutfitsButton/ShareOutfitsButton';
 import { useCanShare } from '../../../sharing/hooks/useCanShare';
 import { CompareOutfitToggle } from './CompareOutfitToggle';

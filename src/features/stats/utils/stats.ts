@@ -1,12 +1,12 @@
 import { RANKING_SIZE } from '../constants/stats';
 import type { PieceStat, WardrobeStats } from '../types/stats';
-import { getWearCount, type WearCounts } from '../../calendar/utils/wearCounts';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-
-export function computeCostPerWear(price: number, wearCount: number): number | null {
-  return wearCount > 0 ? price / wearCount : null;
-}
+import {
+  computeCostPerWear,
+  getWearCount,
+  type WearCounts,
+} from '../../../entities/worn-log/utils/wearCounts';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 function toPieceStat(item: WardrobeItem, counts: WearCounts): PieceStat {
   const wearCount = getWearCount(counts, item.piece.id);
@@ -57,9 +57,4 @@ export function buildWardrobeStats(
       .toSorted(byLeastAmortized)
       .slice(0, RANKING_SIZE),
   };
-}
-
-export function formatWearCount(wearCount: number): string {
-  if (wearCount === 0) return 'Jamais portée';
-  return wearCount === 1 ? 'Portée 1 fois' : `Portée ${wearCount} fois`;
 }

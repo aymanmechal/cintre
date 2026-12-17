@@ -1,6 +1,6 @@
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { formatPrice } from '../../../../shared/utils/format';
-import { sumPrices } from '../../utils/outfits';
+import { sumPrices } from '../../../../entities/outfit/utils/outfits';
 import styles from './MissingPiecesList.module.css';
 
 interface MissingPiecesListProps {

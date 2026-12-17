@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Occasion } from '../../outfits/constants/occasions';
+import { Occasion } from '../../../entities/outfit/constants/occasions';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { renderApp } from '../../../test/renderApp';
 

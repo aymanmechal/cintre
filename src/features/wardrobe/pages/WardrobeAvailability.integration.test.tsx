@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
-import { SHOW_AVAILABILITY } from '../constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { Availability } from '../constants/wardrobe';
+import { Availability } from '../../../entities/piece/constants/wardrobe';
 
 const CLEAN = makeWardrobeItem({ id: 1, title: 'Jean propre', thumbnail: '' });
 const DIRTY = makeWardrobeItem(

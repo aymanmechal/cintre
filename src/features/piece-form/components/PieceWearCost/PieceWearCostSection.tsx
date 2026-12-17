@@ -1,7 +1,8 @@
-import { useWearCounts } from '../../../calendar/hooks/useWearCounts';
-import { getWearCount } from '../../../calendar/utils/wearCounts';
-import { computeCostPerWear, formatWearCount } from '../../../stats/utils/stats';
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import { useWearCounts } from '../../../../entities/worn-log/hooks/useWearCounts';
+import { getWearCount } from '../../../../entities/worn-log/utils/wearCounts';
+import { formatWearCount } from '../../../../entities/worn-log/utils/wearCounts';
+import { computeCostPerWear } from '../../../../entities/worn-log/utils/wearCounts';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import { formatPrice } from '../../../../shared/utils/format';
 import styles from './PieceWearCostSection.module.css';
 

@@ -4,12 +4,12 @@ import {
   NEUTRAL_COLORS,
   OUTFIT_SLOT_BY_PIECE_TYPE,
   OutfitSlot,
-} from '../../outfits/constants/outfits';
-import { isWearable } from '../../outfits/utils/combinations';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+} from '../../../entities/outfit/constants/outfits';
+import { isWearable } from '../../../entities/outfit/utils/combinations';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import type { WeatherSummary } from '../../weather/types/weather';
 import { fitsWeather } from '../../weather/utils/weatherOutfit';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 
 function isDress(item: WardrobeItem): boolean {
   return item.piece.pieceType === PieceType.Dresses;

@@ -1,6 +1,6 @@
-import { usePieceOutfitStats } from '../../../outfits/hooks/usePieceOutfitStats';
-import { formatIdeaCount, formatOutfitCount } from '../../../outfits/utils/outfits';
-import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
+import { usePieceOutfitStats } from '../../../../entities/outfit/hooks/usePieceOutfitStats';
+import { formatIdeaCount, formatOutfitCount } from '../../../../entities/outfit/utils/outfits';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { buildOutfitIdeasUrl } from '../../../../shared/routes';
 import { ButtonLink } from '../../../../shared/ui/Button/ButtonLink';
 import styles from './PieceOutfitsSection.module.css';

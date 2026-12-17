@@ -1,10 +1,10 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { SHOW_AVAILABILITY } from '../../wardrobe/constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 import { describe, expect, it, vi } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredArchive, readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 const PHOTO = vi.hoisted(() => 'data:image/jpeg;base64,cGhvdG8=');
 

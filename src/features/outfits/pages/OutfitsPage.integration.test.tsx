@@ -1,11 +1,11 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { PieceType } from '../../../shared/pieces/constants/categories';
+import { PieceType } from '../../../entities/piece/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { openMyOutfitsTab, openOutfitMenu } from '../../../test/outfitsNavigation';
 import { readStoredOutfits, renderApp } from '../../../test/renderApp';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import { MAX_ACCESSORIES_PER_OUTFIT } from '../constants/outfits';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import { MAX_ACCESSORIES_PER_OUTFIT } from '../../../entities/outfit/constants/outfits';
 
 const SHIRT = makeWardrobeItem({ id: 1, title: 'Chemise lin', thumbnail: '' });
 const JEANS = makeWardrobeItem({

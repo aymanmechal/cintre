@@ -1,5 +1,5 @@
 import type { WardrobeView } from '../types/wardrobeView';
-import { OwnershipStatus } from './wardrobe';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 export enum WardrobeSortOrder {
   Recent = 'recentes',

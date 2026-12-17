@@ -1,4 +1,4 @@
-import { Season } from '../../../shared/pieces/constants/seasons';
+import { Season } from '../../../entities/piece/constants/seasons';
 
 export const WEATHER_PLACE_STORAGE_KEY = 'cintre.weatherPlace';
 

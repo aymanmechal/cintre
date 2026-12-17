@@ -1,4 +1,4 @@
-import { OUTFIT_SLOTS, type OutfitSlot } from '../../../constants/outfits';
+import { OUTFIT_SLOTS, type OutfitSlot } from '../../../../../entities/outfit/constants/outfits';
 import { SlotTab } from './SlotTab';
 import styles from './SlotTabs.module.css';
 

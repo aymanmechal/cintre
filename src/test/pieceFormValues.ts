@@ -1,4 +1,4 @@
-import { PieceType } from '../shared/pieces/constants/categories';
+import { PieceType } from '../entities/piece/constants/categories';
 import { INITIAL_PIECE_FORM_VALUES } from '../features/piece-form/constants/pieceForm';
 import type { PieceFormValues } from '../features/piece-form/types/pieceForm';
 

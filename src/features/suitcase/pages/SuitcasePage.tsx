@@ -1,8 +1,8 @@
 import { TripContent } from '../components/TripContent/TripContent';
 import { TripFormCard } from '../components/TripFormCard/TripFormCard';
 import { useSuitcase } from '../hooks/useSuitcase';
-import { EmptyWardrobe } from '../../wardrobe/components/EmptyWardrobe/EmptyWardrobe';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { EmptyWardrobe } from '../../../entities/piece/components/EmptyWardrobe/EmptyWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { PageHeader } from '../../../shared/ui/PageHeader/PageHeader';
 import { formatPageTitle } from '../../../shared/utils/format';
 

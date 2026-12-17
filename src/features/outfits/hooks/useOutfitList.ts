@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { clampPage, countPages, selectPage } from '../../../shared/utils/pagination';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { ALL_OCCASIONS } from '../constants/occasions';
-import { OUTFIT_LIST_PAGE_SIZE } from '../constants/outfits';
-import { useOutfits } from '../context/useOutfits';
-import type { Outfit } from '../types/outfit';
-import { filterOutfitsByOccasion, type OccasionFilter } from '../utils/occasions';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { ALL_OCCASIONS } from '../../../entities/outfit/constants/occasions';
+import { OUTFIT_LIST_PAGE_SIZE } from '../../../entities/outfit/constants/outfits';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import {
+  filterOutfitsByOccasion,
+  type OccasionFilter,
+} from '../../../entities/outfit/utils/occasions';
 import { filterOutfitsBySearch } from '../utils/outfitSearch';
 
 export interface OutfitListState {

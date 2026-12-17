@@ -1,7 +1,7 @@
-import { drawOutfitImage } from './outfitImageDraw';
-import { buildOutfitImageFileName } from './outfitImageLayout';
-import type { Outfit } from '../types/outfit';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { drawOutfitImage } from '../../../entities/outfit/utils/outfitImageDraw';
+import { buildOutfitImageFileName } from '../../../entities/outfit/utils/outfitImageLayout';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { downloadBlob } from '../../../shared/utils/download';
 
 function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {

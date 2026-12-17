@@ -1,5 +1,5 @@
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PIECE_COLOR_SWATCHES, PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PIECE_COLOR_SWATCHES, PieceColor } from '../../../entities/piece/constants/colors';
 
 export const ILLUSTRATION_BACKGROUND = '#f4efe6';
 export const ILLUSTRATION_STROKE = '#1f1f1f';

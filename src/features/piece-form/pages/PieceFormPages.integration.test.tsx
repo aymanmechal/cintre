@@ -1,5 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { SHOW_AVAILABILITY } from '../../wardrobe/constants/wardrobe';
+import { SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';

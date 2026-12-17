@@ -1,4 +1,4 @@
-import type { TrashedItem } from '../../../wardrobe/types/wardrobe';
+import type { TrashedItem } from '../../../../entities/piece/types/wardrobe';
 import { TrashedItemCard } from '../TrashedItemCard/TrashedItemCard';
 import styles from './TrashList.module.css';
 

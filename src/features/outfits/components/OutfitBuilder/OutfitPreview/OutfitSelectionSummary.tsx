@@ -1,11 +1,11 @@
-import type { WardrobeItem } from '../../../../wardrobe/types/wardrobe';
+import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { formatPrice } from '../../../../../shared/utils/format';
 import {
   formatPieceCount,
   getOutfitReadiness,
   selectMissingItems,
   sumPrices,
-} from '../../../utils/outfits';
+} from '../../../../../entities/outfit/utils/outfits';
 import { OutfitReadinessBadge } from '../../OutfitReadinessBadge/OutfitReadinessBadge';
 import styles from './OutfitSelectionSummary.module.css';
 

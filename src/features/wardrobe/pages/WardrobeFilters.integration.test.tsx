@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceColor } from '../../../entities/piece/constants/colors';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
 

@@ -1,8 +1,8 @@
-import { useOutfits } from '../context/useOutfits';
-import { buildOutfitIdeas } from '../utils/combinations';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { buildOutfitIdeas } from '../../../entities/outfit/utils/combinations';
 import { useIdeasList, type OutfitIdeasState } from './useIdeasList';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 export type { OutfitIdeasState };
 

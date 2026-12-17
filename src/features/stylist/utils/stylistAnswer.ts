@@ -1,6 +1,6 @@
 import { isRecord } from '../../../shared/utils/isRecord';
-import { isWearable, toIdea } from '../../outfits/utils/combinations';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { isWearable, toIdea } from '../../../entities/outfit/utils/combinations';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import type { StylistAnswer, StylistSuggestion } from '../types/stylist';
 
 export function parseStylistAnswer(value: unknown): StylistAnswer | null {

@@ -1,4 +1,4 @@
-import type { OwnershipStatus } from '../../constants/wardrobe';
+import type { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
 import {
   GROUPINGS_BY_STATUS,
   WARDROBE_GROUPING_LABELS,

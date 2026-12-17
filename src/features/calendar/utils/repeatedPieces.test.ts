@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Outfit } from '../../outfits/types/outfit';
+import type { Outfit } from '../../../entities/outfit/types/outfit';
 import { findRepeatedPieces } from './repeatedPieces';
 
 function outfit(id: string, pieceIds: number[]): Outfit {

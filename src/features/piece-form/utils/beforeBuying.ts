@@ -1,6 +1,6 @@
-import { buildOutfitIdeas } from '../../outfits/utils/combinations';
-import { Availability, OwnershipStatus } from '../../wardrobe/constants/wardrobe';
-import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
+import { buildOutfitIdeas } from '../../../entities/outfit/utils/combinations';
+import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
+import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
 function isSimilar(owned: WardrobeItem, wanted: WardrobeItem): boolean {
   const sameType = owned.piece.pieceType === wanted.piece.pieceType;

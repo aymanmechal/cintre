@@ -1,10 +1,10 @@
 import type { WardrobeViewState } from '../../hooks/useWardrobeView';
 import { useToday } from '../../../../shared/hooks/useToday';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
-import { useWardrobe } from '../../context/useWardrobe';
-import { OwnershipStatus } from '../../constants/wardrobe';
+import { useWardrobe } from '../../../../entities/piece/context/useWardrobe';
+import { OwnershipStatus } from '../../../../entities/piece/constants/wardrobe';
 import { WardrobeSortOrder } from '../../constants/wardrobeView';
-import { countForgottenItems } from '../../utils/wornDates';
+import { countForgottenItems } from '../../../../entities/piece/utils/wornDates';
 import { ForgottenReminder } from '../ForgottenReminder/ForgottenReminder';
 import { EmptyStatusTab } from '../EmptyWardrobe/EmptyStatusTab';
 import { NoMatchingWardrobeItems } from '../EmptyWardrobe/NoMatchingWardrobeItems';

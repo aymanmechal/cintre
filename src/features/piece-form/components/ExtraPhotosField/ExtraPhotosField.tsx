@@ -1,4 +1,4 @@
-import { MAX_EXTRA_PHOTOS } from '../../../../shared/pieces/constants/photos';
+import { MAX_EXTRA_PHOTOS } from '../../../../entities/piece/constants/photos';
 import { FieldError } from '../../../../shared/ui/Form/FieldError';
 import { PhotoPickerStatus, usePhotoPicker } from '../../hooks/usePhotoPicker';
 import type { ChangePieceFormField, PieceFormValues } from '../../types/pieceForm';

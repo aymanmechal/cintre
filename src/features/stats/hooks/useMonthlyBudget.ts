@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useToday } from '../../../shared/hooks/useToday';
 import { writeJsonToStorage } from '../../../shared/utils/storage';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { BUDGET_ERROR_MESSAGE, BUDGET_STORAGE_KEY } from '../constants/budget';
 import {
   calculateBudgetUsage,

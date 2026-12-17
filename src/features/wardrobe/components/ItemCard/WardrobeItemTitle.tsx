@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import { buildEditPieceUrl } from '../../../../shared/routes';
 import styles from './WardrobeItemTitle.module.css';
 

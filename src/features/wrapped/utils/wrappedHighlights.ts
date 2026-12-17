@@ -1,5 +1,5 @@
 import type { Wrapped } from '../types/wrapped';
-import { PIECE_COLOR_LABELS } from '../../../shared/pieces/constants/colors';
+import { PIECE_COLOR_LABELS } from '../../../entities/piece/constants/colors';
 import { ROUTES, buildEditPieceUrl } from '../../../shared/routes';
 import { formatPieceName, formatPrice } from '../../../shared/utils/format';
 

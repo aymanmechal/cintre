@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { WrappedPeriod } from '../constants/wrapped';
 import { buildWrapped, hasWornAnything, toPeriodPrefix } from './wrapped';
 import { buildWrappedHighlights } from './wrappedHighlights';
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 
 const TODAY = new Date(2026, 2, 15, 12, 0);

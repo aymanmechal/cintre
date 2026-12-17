@@ -1,4 +1,4 @@
-import type { Piece } from '../../../../shared/pieces/types/piece';
+import type { Piece } from '../../../../entities/piece/types/piece';
 import styles from './WardrobeItemTags.module.css';
 
 interface WardrobeItemTagsProps {

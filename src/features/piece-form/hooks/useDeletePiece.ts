@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { SubmitStatus } from '../constants/pieceForm';
-import { useOutfits } from '../../outfits/context/useOutfits';
-import { countOutfitsWithPiece } from '../../outfits/utils/combinations';
-import { useWardrobe } from '../../wardrobe/context/useWardrobe';
+import { useOutfits } from '../../../entities/outfit/context/useOutfits';
+import { countOutfitsWithPiece } from '../../../entities/outfit/utils/combinations';
+import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import { ROUTES } from '../../../shared/routes';
-import type { Piece } from '../../../shared/pieces/types/piece';
+import type { Piece } from '../../../entities/piece/types/piece';
 
 export interface DeletePieceState {
   isDialogOpen: boolean;

@@ -1,4 +1,4 @@
-import type { WardrobeItem } from '../../types/wardrobe';
+import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
 import { WardrobeItemCard } from './WardrobeItemCard';
 import styles from './WardrobeItemGrid.module.css';

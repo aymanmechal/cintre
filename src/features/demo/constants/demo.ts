@@ -1,8 +1,8 @@
-import { PieceType } from '../../../shared/pieces/constants/categories';
-import { PieceColor } from '../../../shared/pieces/constants/colors';
-import { Season } from '../../../shared/pieces/constants/seasons';
-import { Occasion } from '../../outfits/constants/occasions';
-import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceColor } from '../../../entities/piece/constants/colors';
+import { Season } from '../../../entities/piece/constants/seasons';
+import { Occasion } from '../../../entities/outfit/constants/occasions';
+import { OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 
 export const DEMO_OUTFIT_ID_PREFIX = 'demo-outfit-';
 
