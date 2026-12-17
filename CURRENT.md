@@ -2,6 +2,16 @@
 
 Dernière mise à jour : 17 décembre 2026, lots 1 à 8 faits et en production. Le plan complet est dans `PLAN.md`.
 
+## Nuit du 17 au 18/12
+
+Branche locale `nuit`, partie de `main`. Rien n'est poussé.
+
+- **Goûts** : un changement de goût seul lance maintenant une synchro. Test d'intégration ajouté.
+- **Horloge** : l'heure des changements locaux est corrigée avec l'en-tête `Date` des réponses Supabase (`src/shared/supabase/serverClock.ts`). L'écart n'est gardé que s'il dépasse 2 s, plus l'incertitude de la mesure.
+- **Icônes** : les graisses Phosphor `thin` et `light` sont retirées au build. JS principal : 392,5 kB → 372,7 kB (122,0 → 116,0 kB gzip). 15 captures identiques avant et après. Détail : `docs/architecture/performance.md`.
+- **npm audit** : vite 8.3.5 → 8.3.8 (faille critique du serveur de dev) et react-router 8.5.0 → 8.5.5 (2 failles hautes). `npm audit fix` montait vite en 8.4.4 : les E2E ne démarraient plus (nouveau verrou entre serveurs vite) et un test Vitest dépassait le temps. On a donc pris la dernière 8.3. Reste : zod 3 dans `@imgly/background-removal` (2 alertes hautes). Seule correction proposée : `--force`, qui revient à `@imgly/background-removal` 1.1.5. Non fait. Risque faible : zod y valide la configuration écrite par l'app, pas des données venues d'ailleurs.
+- **Relecture en ligne** (Playwright, téléphone 390 px et ordinateur 1366 px, 24 adresses) : sans compte, le site ne montre que l'écran de création de compte et la page de partage. Aucune erreur JS, aucun débordement, aucun lien interne cassé. Les pages de l'app ont été relues sur le build local avec des données de test : rien de cassé. Seul point : `/partage/<id qui n'est pas un uuid>` fait un appel `get_shared_look` qui répond 400 (une erreur dans la console). La page affiche bien « Ce lien n'existe plus ». Non corrigé : sans effet pour l'utilisateur. Les liens vers les sites de marques (H&M, Uniqlo…) répondent 403 ou 429 aux robots ; ils s'ouvrent dans un navigateur.
+
 ## Où on en est
 
 - **Lot 0, dépôt unique : fait.** Ce dépôt (`aymanmechal/cintre`, ex `cintre-app`) est le seul actif. L'ancien dépôt est archivé sous `aymanmechal/cintre-archive`, son site GitHub Pages est coupé. Une seule branche : `main`.
