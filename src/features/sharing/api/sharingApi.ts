@@ -1,10 +1,12 @@
 import { supabase } from '../../../shared/supabase/supabaseClient';
 import {
   GET_SHARED_LOOK_FUNCTION,
-  LOOK_VOTES_TABLE,
   SHARED_LOOKS_TABLE,
+  TOO_MANY_SHARES_ERROR,
+  VOTE_SHARED_LOOK_FUNCTION,
 } from '../constants/sharing';
 import type { SharedLook } from '../types/sharing';
+import { TooManySharesError } from '../utils/sharing';
 
 function requireSupabase() {
   if (!supabase) throw new Error('Supabase indisponible');
@@ -17,6 +19,7 @@ export async function createShare(title: string, looks: readonly SharedLook[]): 
     .insert({ title, looks })
     .select('id')
     .single();
+  if (error?.message === TOO_MANY_SHARES_ERROR) throw new TooManySharesError();
   if (error) throw error;
   return String(data.id);
 }
@@ -29,10 +32,12 @@ export async function fetchSharedOutfit(shareId: string): Promise<unknown> {
   return data;
 }
 
-export async function sendVote(shareId: string, choice: string): Promise<void> {
-  const { error } = await requireSupabase()
-    .from(LOOK_VOTES_TABLE)
-    .insert({ shared_id: shareId, choice });
+export async function sendVote(shareId: string, voterId: string, choice: string): Promise<void> {
+  const { error } = await requireSupabase().rpc(VOTE_SHARED_LOOK_FUNCTION, {
+    look_id: shareId,
+    voter_id: voterId,
+    vote_choice: choice,
+  });
   if (error) throw error;
 }
 

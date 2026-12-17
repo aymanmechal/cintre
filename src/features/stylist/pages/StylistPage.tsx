@@ -19,7 +19,12 @@ export function StylistPage() {
         title="Mon styliste"
         subtitle="Dis-lui ton envie, il compose une tenue avec ce que tu as déjà."
       />
-      {stylist.hasPieces ? (
+      {!stylist.isSignedIn ? (
+        <div className={styles.empty}>
+          <p>Le styliste est réservé aux comptes connectés.</p>
+          <ButtonLink to={ROUTES.account}>Me connecter</ButtonLink>
+        </div>
+      ) : stylist.hasPieces ? (
         <StylistForm
           wish={stylist.wish}
           isThinking={stylist.status === StylistStatus.Thinking}

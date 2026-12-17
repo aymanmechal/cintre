@@ -24,7 +24,8 @@ describe('Page de partage', () => {
     expect(await screen.findByRole('heading', { name: 'Brunch' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Tenue Brunch' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Trop stylé/ }));
-    expect(sendVote).toHaveBeenCalledWith('abc', 'fire');
+    const voterId = JSON.parse(localStorage.getItem('cintre.voterId') ?? 'null') as string;
+    expect(sendVote).toHaveBeenCalledWith('abc', voterId, 'fire');
     expect(screen.getByText('Merci pour ton avis 💛')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /J’adore/ })).toBeDisabled();
   });
@@ -38,7 +39,7 @@ describe('Page de partage', () => {
     });
     const { user } = renderApp('/partage/duel');
     await user.click(await screen.findByRole('button', { name: /Soirée/ }));
-    expect(sendVote).toHaveBeenCalledWith('duel', '1');
+    expect(sendVote).toHaveBeenCalledWith('duel', expect.any(String), '1');
   });
 
   it('prévient quand le lien n’existe plus', async () => {

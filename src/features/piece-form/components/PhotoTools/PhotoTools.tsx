@@ -1,4 +1,5 @@
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
+import { useAuth } from '../../../auth/context/useAuth';
 import { FAILED_PHOTO_TOOL_STATUSES, PHOTO_TOOL_MESSAGES } from '../../constants/photoTools';
 import { usePhotoTools } from '../../hooks/usePhotoTools';
 import type { PhotoRecognition } from '../../types/photoRecognition';
@@ -14,13 +15,16 @@ interface PhotoToolsProps {
 export function PhotoTools({ photoId, imageUrl, onPhotoChange, onRecognized }: PhotoToolsProps) {
   const tools = usePhotoTools({ photoId, imageUrl, onPhotoChange, onRecognized });
   const isFailed = FAILED_PHOTO_TOOL_STATUSES.includes(tools.status);
+  const isSignedIn = useAuth().user !== null;
 
   return (
     <div className={styles.tools}>
       <div className={styles.buttons}>
-        <Button variant={ButtonVariant.Ghost} disabled={tools.isBusy} onClick={tools.recognize}>
-          ✨ Remplir avec la photo
-        </Button>
+        {isSignedIn && (
+          <Button variant={ButtonVariant.Ghost} disabled={tools.isBusy} onClick={tools.recognize}>
+            ✨ Remplir avec la photo
+          </Button>
+        )}
         <Button variant={ButtonVariant.Ghost} disabled={tools.isBusy} onClick={tools.cutout}>
           🖼️ Détourer
         </Button>
