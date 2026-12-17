@@ -6,7 +6,8 @@ import { OUTFIT_SLOT_BY_PIECE_TYPE, OutfitSlot } from '../../outfits/constants/o
 import type { Outfit } from '../../outfits/types/outfit';
 import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
 import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { isFutureDate, toIsoDate } from '../../wardrobe/utils/wornDates';
+import { isFutureDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import type { PieceColor } from '../../../shared/pieces/constants/colors';
 
 export function toPeriodPrefix(period: WrappedPeriod, today: Date): string {

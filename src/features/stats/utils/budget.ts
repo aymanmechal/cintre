@@ -1,7 +1,7 @@
 import { MAX_MONTHLY_BUDGET } from '../constants/budget';
 import { OwnershipStatus } from '../../wardrobe/constants/wardrobe';
 import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { readJsonFromStorage } from '../../../shared/utils/storage';
 
 export interface BudgetUsage {

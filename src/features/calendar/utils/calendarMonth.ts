@@ -1,6 +1,6 @@
 import { DAYS_PER_WEEK } from '../constants/calendar';
 import type { CalendarDay, CalendarMonth } from '../types/calendar';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 
 function countDaysInMonth({ year, month }: CalendarMonth): number {
   return new Date(year, month + 1, 0).getDate();
@@ -39,12 +39,4 @@ export function shiftMonth({ year, month }: CalendarMonth, offset: number): Cale
 
 export function formatMonthTitle({ year, month }: CalendarMonth): string {
   return new Date(year, month, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
-}
-
-export function formatFullDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00`).toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
 }

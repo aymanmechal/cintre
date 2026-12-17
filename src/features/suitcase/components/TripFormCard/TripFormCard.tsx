@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { DEFAULT_TRIP_DAYS, TRIP_ERROR_MESSAGES, TripError } from '../../constants/suitcase';
 import type { TripForm } from '../../types/suitcase';
-import { toIsoDate } from '../../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../../shared/utils/dates';
 import { Button, ButtonVariant } from '../../../../shared/ui/Button/Button';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';

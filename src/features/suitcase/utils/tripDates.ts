@@ -1,12 +1,6 @@
 import type { Trip } from '../types/suitcase';
 import type { DateRange } from '../../weather/types/weather';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
-
-export function addDays(isoDate: string, dayCount: number): string {
-  const date = new Date(`${isoDate}T00:00:00`);
-  date.setDate(date.getDate() + dayCount);
-  return toIsoDate(date);
-}
+import { addDays } from '../../../shared/utils/dates';
 
 export function listTripDates(trip: Trip): string[] {
   return Array.from({ length: trip.dayCount }, (_, index) => addDays(trip.startDate, index));

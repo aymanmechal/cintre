@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { renderApp } from '../../../test/renderApp';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 
 const ITEM = makeWardrobeItem({ id: 7, title: 'Chemise 7' });
 

@@ -1,7 +1,7 @@
 import type { Outfit } from '../../../outfits/types/outfit';
 import type { WardrobeItem } from '../../../wardrobe/types/wardrobe';
 import type { WornEntry } from '../../types/wornLog';
-import { formatFullDate } from '../../utils/calendarMonth';
+import { formatFullDate } from '../../../../shared/utils/dates';
 import { isFutureDate } from '../../../wardrobe/utils/wornDates';
 import { DeleteWornEntryButton } from './DeleteWornEntryButton';
 import { WornEntryPieces } from './WornEntryPieces';

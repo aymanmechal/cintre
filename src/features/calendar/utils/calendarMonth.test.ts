@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildMonthGrid,
-  formatFullDate,
   formatMonthTitle,
   monthOfDate,
   monthOfIsoDate,
@@ -58,9 +57,5 @@ describe('navigation entre les mois', () => {
 describe('formats', () => {
   it('écrit le titre du mois', () => {
     expect(formatMonthTitle(OCTOBER_2026)).toBe('octobre 2026');
-  });
-
-  it('écrit la date en toutes lettres', () => {
-    expect(formatFullDate('2026-10-22')).toBe('jeudi 22 octobre');
   });
 });

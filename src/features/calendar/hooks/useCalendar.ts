@@ -7,7 +7,7 @@ import {
   monthOfIsoDate,
   shiftMonth,
 } from '../utils/calendarMonth';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { useToday } from '../../../shared/hooks/useToday';
 
 export interface CalendarState {

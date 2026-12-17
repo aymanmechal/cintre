@@ -3,7 +3,7 @@ import { downloadTextFile } from '../../../shared/utils/download';
 import { useWornLog } from '../../calendar/context/useWornLog';
 import { useOutfits } from '../../outfits/context/useOutfits';
 import { useWardrobe } from '../../wardrobe/context/useWardrobe';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { BACKUP_MIME_TYPE, BackupStatus } from '../constants/backup';
 import type { BackupContent } from '../types/backup';
 import { collectWardrobePhotoIds } from '../../wardrobe/utils/wardrobePhotos';

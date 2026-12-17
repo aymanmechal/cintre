@@ -1,4 +1,4 @@
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { collectWardrobePhotoIds } from '../../wardrobe/utils/wardrobePhotos';
 import { fetchCloudContent, fetchCloudUpdatedAt, pushCloudContent } from '../api/cloudApi';
 import type { CloudContent } from '../types/sync';

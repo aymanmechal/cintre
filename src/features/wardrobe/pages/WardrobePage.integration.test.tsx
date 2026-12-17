@@ -4,7 +4,7 @@ import { PieceType } from '../../../shared/pieces/constants/categories';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
 import { OwnershipStatus } from '../constants/wardrobe';
-import { toIsoDate } from '../utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 
 const TODAY = new Date(2026, 2, 15, 12, 0);
 

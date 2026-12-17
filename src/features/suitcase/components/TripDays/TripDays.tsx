@@ -1,5 +1,5 @@
 import type { SuitcaseDay } from '../../types/suitcase';
-import { formatFullDate } from '../../../calendar/utils/calendarMonth';
+import { formatFullDate } from '../../../../shared/utils/dates';
 import { OutfitPieceThumbnail } from '../../../outfits/components/OutfitCard/OutfitPieceThumbnail';
 import styles from './TripDays.module.css';
 

@@ -1,5 +1,5 @@
 import type { Outfit } from '../../outfits/types/outfit';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import { DAYS_PER_WEEK } from '../constants/calendar';
 import type { WornEntry } from '../types/wornLog';
 

@@ -1,7 +1,8 @@
 import { useOutfits } from '../../../outfits/context/useOutfits';
 import { useWornLog } from '../../context/useWornLog';
 import type { CalendarState } from '../../hooks/useCalendar';
-import { isFutureDate, toIsoDate } from '../../../wardrobe/utils/wornDates';
+import { isFutureDate } from '../../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../../shared/utils/dates';
 import { findOutfit, selectEntriesOfDate } from '../../utils/wornLog';
 import { CalendarDayCell } from './CalendarDayCell';
 import { WeekdayHeaders } from './WeekdayHeaders';

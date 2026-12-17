@@ -1,6 +1,6 @@
 import { useWornLog } from '../../context/useWornLog';
 import type { CalendarState } from '../../hooks/useCalendar';
-import { formatFullDate } from '../../utils/calendarMonth';
+import { formatFullDate } from '../../../../shared/utils/dates';
 import { selectEntriesOfDate } from '../../utils/wornLog';
 import { LogOutfitForm } from '../LogOutfitForm/LogOutfitForm';
 import { WornLogList } from '../WornLogList/WornLogList';

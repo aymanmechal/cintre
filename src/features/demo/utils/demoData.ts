@@ -1,7 +1,7 @@
 import type { Outfit } from '../../outfits/types/outfit';
 import { Availability } from '../../wardrobe/constants/wardrobe';
 import type { WardrobeItem } from '../../wardrobe/types/wardrobe';
-import { toIsoDate } from '../../wardrobe/utils/wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 import {
   DEMO_OUTFITS,
   DEMO_OUTFIT_ID_PREFIX,

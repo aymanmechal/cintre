@@ -12,8 +12,8 @@ import {
   isFutureDate,
   isNewerWornDate,
   selectMostForgottenItems,
-  toIsoDate,
 } from './wornDates';
+import { toIsoDate } from '../../../shared/utils/dates';
 
 const TODAY = new Date(2025, 2, 15, 14, 30);
 

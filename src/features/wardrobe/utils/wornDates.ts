@@ -1,13 +1,10 @@
+import { formatFullDate, toIsoDate } from '../../../shared/utils/dates';
 import { formatPieceCount } from '../../../shared/utils/format';
 import { FORGOTTEN_AFTER_DAYS, MILLISECONDS_PER_DAY, OwnershipStatus } from '../constants/wardrobe';
 import type { WardrobeItem } from '../types/wardrobe';
 
 function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-export function toIsoDate(date: Date): string {
-  return date.toLocaleDateString('sv-SE');
 }
 
 export function countDaysSince(isoDate: string, now: Date): number {
@@ -41,11 +38,7 @@ export function formatCalendarDate(isoDate: string, today: Date): string {
   if (days === 0) return "Aujourd'hui";
   if (days === 1) return 'Hier';
   if (days === -1) return 'Demain';
-  return new Date(`${isoDate}T00:00:00`).toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
+  return formatFullDate(isoDate);
 }
 
 export function formatForgottenMessage(forgottenCount: number): string {

@@ -14,6 +14,8 @@ import { OutfitIdeasPage } from '../features/outfits/pages/OutfitIdeasPage';
 import { OutfitsPage } from '../features/outfits/pages/OutfitsPage';
 import { AddPiecePage } from '../features/piece-form/pages/AddPiecePage';
 import { EditPiecePage } from '../features/piece-form/pages/EditPiecePage';
+import { SnapshotRecovery } from '../features/sync/components/SnapshotRecovery/SnapshotRecovery';
+import { SyncStatusText } from '../features/sync/components/SyncStatusText/SyncStatusText';
 import { SharedOutfitPage } from '../features/sharing/pages/SharedOutfitPage';
 import { StyleProfilePage } from '../features/profile/pages/StyleProfilePage';
 import { ShopsPage } from '../features/shops/pages/ShopsPage';
@@ -79,7 +81,12 @@ export function AppRoutes() {
           }
         />
         <Route path={ROUTES.styleProfile} element={<StyleProfilePage />} />
-        <Route path={ROUTES.account} element={<AccountPage />} />
+        <Route
+          path={ROUTES.account}
+          element={
+            <AccountPage syncStatus={<SyncStatusText />} snapshotRecovery={<SnapshotRecovery />} />
+          }
+        />
         <Route path={ROUTES.me} element={<MePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
