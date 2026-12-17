@@ -10,12 +10,19 @@ interface WrappedCardsProps {
 export function WrappedCards({ wrapped }: WrappedCardsProps) {
   return (
     <dl className={styles.cards}>
-      {buildWrappedHighlights(wrapped).map((highlight) => (
+      {buildWrappedHighlights(wrapped).map(({ icon: Icon, ...highlight }) => (
         <div key={highlight.label} className={styles.card} data-linked={highlight.to !== undefined}>
-          <span className={styles.icon} aria-hidden="true">
-            {highlight.icon}
+          <span className={styles.icon}>
+            <Icon weight="duotone" aria-hidden="true" />
           </span>
           <dd className={styles.value}>
+            {highlight.swatch && (
+              <span
+                className={styles.swatch}
+                style={{ background: highlight.swatch }}
+                aria-hidden="true"
+              />
+            )}
             {highlight.to ? <Link to={highlight.to}>{highlight.value}</Link> : highlight.value}
           </dd>
           <dt className={styles.label}>{highlight.label}</dt>

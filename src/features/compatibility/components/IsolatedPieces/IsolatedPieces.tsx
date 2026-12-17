@@ -13,7 +13,7 @@ export function IsolatedPieces({ nodes }: IsolatedPiecesProps) {
     <section className={styles.section}>
       <h2 className={styles.title}>Tes pièces isolées</h2>
       {nodes.length === 0 ? (
-        <p className={styles.hint}>{NO_ISOLATED_MESSAGE}</p>
+        <p className={styles.none}>{NO_ISOLATED_MESSAGE}</p>
       ) : (
         <>
           <p className={styles.hint}>{ISOLATED_HINT}</p>

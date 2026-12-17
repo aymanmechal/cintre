@@ -1,5 +1,7 @@
+import { CaretRightIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
 import { buildEditPieceUrl } from '../../../../shared/routes';
+import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import { formatPrice } from '../../../../shared/utils/format';
 import type { PieceStat } from '../../types/stats';
 import { formatWearCount } from '../../../../entities/worn-log/utils/wearCounts';
@@ -24,13 +26,25 @@ export function PieceRanking({ title, emptyMessage, pieceStats }: PieceRankingPr
         <p className={styles.empty}>{emptyMessage}</p>
       ) : (
         <ol className={styles.list}>
-          {pieceStats.map((stat) => (
+          {pieceStats.map((stat, index) => (
             <li key={stat.item.piece.id}>
               <Link className={styles.row} to={buildEditPieceUrl(stat.item.piece.id)}>
-                <span className={styles.name}>{stat.item.piece.title}</span>
-                <span className={styles.detail}>
-                  {formatWearCount(stat.wearCount)} · {describeCost(stat)}
+                <span className={styles.rank} aria-hidden="true">
+                  {index + 1}
                 </span>
+                <span className={styles.thumb}>
+                  <PieceImage
+                    imageUrl={stat.item.piece.thumbnail}
+                    photoId={stat.item.piece.photoId}
+                  />
+                </span>
+                <span className={styles.text}>
+                  <span className={styles.name}>{stat.item.piece.title}</span>
+                  <span className={styles.detail}>
+                    {formatWearCount(stat.wearCount)} · {describeCost(stat)}
+                  </span>
+                </span>
+                <CaretRightIcon className={styles.caret} aria-hidden="true" />
               </Link>
             </li>
           ))}

@@ -1,3 +1,5 @@
+import { CircleHalfIcon, RainbowIcon, SparkleIcon, type Icon } from '@phosphor-icons/react';
+
 export enum RiskLevel {
   Sober = 'sober',
   Touch = 'touch',
@@ -10,10 +12,10 @@ export const RISK_TITLES: Record<RiskLevel, string> = {
   [RiskLevel.Bold]: 'Audacieux',
 };
 
-export const RISK_EMOJIS: Record<RiskLevel, string> = {
-  [RiskLevel.Sober]: '🖤',
-  [RiskLevel.Touch]: '✨',
-  [RiskLevel.Bold]: '🌈',
+export const RISK_ICONS: Record<RiskLevel, Icon> = {
+  [RiskLevel.Sober]: CircleHalfIcon,
+  [RiskLevel.Touch]: SparkleIcon,
+  [RiskLevel.Bold]: RainbowIcon,
 };
 
 export const RISK_DESCRIPTIONS: Record<RiskLevel, string> = {

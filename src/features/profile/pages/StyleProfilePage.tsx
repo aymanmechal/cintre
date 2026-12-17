@@ -15,7 +15,7 @@ export function StyleProfilePage() {
       <title>{formatPageTitle('Mon profil de style')}</title>
       <PageHeader
         title="Mon profil de style"
-        subtitle="Ce que tes tenues et tes 👍 disent de toi."
+        subtitle="Ce que tes tenues et les idées que tu aimes disent de toi."
       />
       {profile ? (
         <StyleProfileCard profile={profile} />
@@ -23,7 +23,7 @@ export function StyleProfilePage() {
         <EmptyState
           icon={PaletteIcon}
           title="Pas encore assez de matière"
-          message="Garde quelques tenues ou aime des idées avec 👍 : ton profil apparaît tout seul."
+          message="Garde quelques tenues ou aime des idées de tenues : ton profil apparaît tout seul."
           action={<ButtonLink to={ROUTES.outfits}>Créer une tenue</ButtonLink>}
         />
       )}

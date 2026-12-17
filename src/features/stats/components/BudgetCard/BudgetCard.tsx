@@ -3,6 +3,7 @@ import { Button } from '../../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import { TextFieldType } from '../../../../shared/ui/Form/textFieldType';
+import { formatPrice } from '../../../../shared/utils/format';
 import { useMonthlyBudget } from '../../hooks/useMonthlyBudget';
 import { formatBudgetMessage } from '../../utils/budgetMessages';
 import styles from './BudgetCard.module.css';
@@ -22,6 +23,12 @@ export function BudgetCard() {
       </h2>
       {budget.budget !== null && (
         <div className={styles.progress}>
+          <p className={styles.figure}>
+            <span className={styles.spent} data-over={budget.usage.isOver}>
+              {formatPrice(budget.usage.spent)}
+            </span>
+            <span className={styles.limit}>sur {formatPrice(budget.budget)}</span>
+          </p>
           <progress
             className={styles.bar}
             data-over={budget.usage.isOver}
@@ -49,12 +56,16 @@ export function BudgetCard() {
           error={budget.errorMessage ?? undefined}
           onChange={setText}
         />
-        <Button onClick={submit}>{budget.budget === null ? 'Fixer le budget' : 'Modifier'}</Button>
-        {budget.budget !== null && (
-          <Button variant={ButtonVariant.Quiet} onClick={budget.removeBudget}>
-            Retirer le budget
+        <div className={styles.actions}>
+          <Button onClick={submit}>
+            {budget.budget === null ? 'Fixer le budget' : 'Modifier'}
           </Button>
-        )}
+          {budget.budget !== null && (
+            <Button variant={ButtonVariant.Quiet} onClick={budget.removeBudget}>
+              Retirer le budget
+            </Button>
+          )}
+        </div>
       </div>
     </section>
   );

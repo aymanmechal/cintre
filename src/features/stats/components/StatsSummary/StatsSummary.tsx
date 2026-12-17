@@ -11,15 +11,15 @@ export function StatsSummary({ stats }: StatsSummaryProps) {
 
   return (
     <dl className={styles.summary}>
-      <div className={styles.card}>
+      <div className={styles.stat}>
         <dd className={styles.value}>{formatPrice(stats.totalSpent)}</dd>
         <dt className={styles.label}>dépensés pour {stats.ownedCount} pièces</dt>
       </div>
-      <div className={styles.card}>
+      <div className={styles.stat}>
         <dd className={styles.value}>{average}</dd>
         <dt className={styles.label}>par port en moyenne</dt>
       </div>
-      <div className={styles.card}>
+      <div className={styles.stat}>
         <dd className={styles.value}>{stats.neverWornCount}</dd>
         <dt className={styles.label}>jamais portées</dt>
       </div>

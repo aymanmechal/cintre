@@ -1,5 +1,37 @@
 .switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--sunk);
+}
+
+.option {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.option:hover {
+  color: var(--ink);
+}
+
+.option:focus-visible {
+  outline-offset: 1px;
+}
+
+.option[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
 }

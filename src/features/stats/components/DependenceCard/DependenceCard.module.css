@@ -1,23 +1,69 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: var(--s-4);
   padding: var(--s-5);
-  border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
 }
 
 .title {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-size: var(--title-sm);
 }
 
 .message {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+  color: var(--accent-ink);
+  font-size: 20px;
+}
+
+.share {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px var(--s-4);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 40px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .detail {
   color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: var(--s-2);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--sunk);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
 }

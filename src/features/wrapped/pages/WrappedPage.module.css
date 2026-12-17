@@ -1,9 +1,5 @@
-.page {
+.content {
   display: flex;
   flex-direction: column;
   gap: var(--s-5);
-}
-
-.empty {
-  font-weight: 600;
 }

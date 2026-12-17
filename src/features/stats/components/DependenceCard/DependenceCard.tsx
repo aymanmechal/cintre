@@ -1,11 +1,11 @@
-import { DEPENDENCE_EMOJIS, DEPENDENCE_MESSAGES } from '../../constants/dependence';
+import { DEPENDENCE_ICONS, DEPENDENCE_MESSAGES } from '../../constants/dependence';
 import { useDependence } from '../../hooks/useDependence';
-import { formatPieceName } from '../../../../shared/utils/format';
 import styles from './DependenceCard.module.css';
 
 export function DependenceCard() {
   const dependence = useDependence();
   if (dependence === null) return null;
+  const LevelIcon = DEPENDENCE_ICONS[dependence.level];
 
   return (
     <section className={styles.card} aria-labelledby="dependence-title">
@@ -13,13 +13,21 @@ export function DependenceCard() {
         Toujours les mêmes ?
       </h2>
       <p className={styles.message}>
-        <span aria-hidden="true">{DEPENDENCE_EMOJIS[dependence.level]} </span>
+        <span className={styles.icon}>
+          <LevelIcon weight="duotone" aria-hidden="true" />
+        </span>
         {DEPENDENCE_MESSAGES[dependence.level]}
       </p>
-      <p className={styles.detail}>
-        Tes 3 pièces préférées font {dependence.topShare} % de tes ports :{' '}
-        {dependence.topPieces.map((stat) => formatPieceName(stat.item.piece.title)).join(', ')}.
-      </p>
+      <div className={styles.share}>
+        <span className={styles.value}>{dependence.topShare} %</span>
+        <p className={styles.detail}>
+          de tes ports pour tes 3 pièces préférées :{' '}
+          {dependence.topPieces.map((stat) => stat.item.piece.title).join(', ')}.
+        </p>
+        <span className={styles.bar} aria-hidden="true">
+          <span style={{ width: `${dependence.topShare}%` }} />
+        </span>
+      </div>
     </section>
   );
 }

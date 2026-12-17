@@ -1,3 +1,5 @@
+import { RainbowIcon, RepeatIcon, SmileyIcon, type Icon } from '@phosphor-icons/react';
+
 export enum DependenceLevel {
   Varied = 'varied',
   Habit = 'habit',
@@ -12,10 +14,10 @@ export const DEPENDENCE_HABIT_SHARE = 35;
 
 export const DEPENDENCE_STUCK_SHARE = 50;
 
-export const DEPENDENCE_EMOJIS: Record<DependenceLevel, string> = {
-  [DependenceLevel.Varied]: '🌈',
-  [DependenceLevel.Habit]: '🙂',
-  [DependenceLevel.Stuck]: '🔁',
+export const DEPENDENCE_ICONS: Record<DependenceLevel, Icon> = {
+  [DependenceLevel.Varied]: RainbowIcon,
+  [DependenceLevel.Habit]: SmileyIcon,
+  [DependenceLevel.Stuck]: RepeatIcon,
 };
 
 export const DEPENDENCE_MESSAGES: Record<DependenceLevel, string> = {
