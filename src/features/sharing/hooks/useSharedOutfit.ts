@@ -3,7 +3,7 @@ import { fetchSharedOutfit, sendVote } from '../api/sharingApi';
 import { SharedPageStatus } from '../constants/sharing';
 import type { SharedOutfit } from '../types/sharing';
 import { parseSharedOutfit } from '../utils/sharing';
-import { hasVotedFor, rememberVote } from '../utils/votedShares';
+import { hasVotedFor, readVoterId, rememberVote } from '../utils/votedShares';
 
 export interface SharedOutfitState {
   status: SharedPageStatus;
@@ -32,7 +32,7 @@ export function useSharedOutfit(shareId: string): SharedOutfitState {
     setHasVoted(true);
     rememberVote(shareId);
     setShared({ ...shared, votes: [...shared.votes, choice] });
-    await sendVote(shareId, choice).catch(() => undefined);
+    await sendVote(shareId, readVoterId(), choice).catch(() => undefined);
   }
 
   return { status, shared, hasVoted, vote: (choice) => void vote(choice) };

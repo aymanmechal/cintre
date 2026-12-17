@@ -17,8 +17,11 @@ async function mockSupabase(page: Page, sharedLook: object): Promise<string[]> {
     if (request.url().includes('get_shared_look')) {
       return route.fulfill({ json: sharedLook, headers: CORS_HEADERS });
     }
-    votes.push(JSON.parse(request.postData() ?? '{}').choice);
-    return route.fulfill({ status: 201, body: '', headers: CORS_HEADERS });
+    if (request.url().includes('vote_shared_look')) {
+      votes.push(JSON.parse(request.postData() ?? '{}').vote_choice);
+      return route.fulfill({ json: true, headers: CORS_HEADERS });
+    }
+    return route.fulfill({ status: 404, body: '', headers: CORS_HEADERS });
   });
   return votes;
 }

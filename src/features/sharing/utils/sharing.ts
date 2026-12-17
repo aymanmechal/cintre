@@ -3,6 +3,8 @@ import { buildSharedOutfitUrl } from '../../../shared/routes';
 import { POLL_EMOJIS, REACTION_EMOJIS, REACTION_LABELS, Reaction } from '../constants/sharing';
 import type { MyShare, SharedLook, SharedOutfit, VoteChoice } from '../types/sharing';
 
+export class TooManySharesError extends Error {}
+
 function toStrings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((entry) => typeof entry === 'string') : [];
 }

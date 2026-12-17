@@ -5,7 +5,7 @@ import { ShareStatus } from '../constants/sharing';
 import type { ShareEntry } from '../types/sharing';
 import { deliverShareLink } from '../utils/shareLink';
 import { renderSharedLook } from '../utils/shareSnapshot';
-import { buildShareTitle, buildShareUrl } from '../utils/sharing';
+import { buildShareTitle, buildShareUrl, TooManySharesError } from '../utils/sharing';
 
 export interface ShareOutfitsState {
   status: ShareStatus;
@@ -23,8 +23,8 @@ export function useShareOutfits(entries: readonly ShareEntry[]): ShareOutfitsSta
       const shareId = await createShare(title, looks);
       const url = buildShareUrl(window.location.origin, ROUTER_BASENAME, shareId);
       setStatus(await deliverShareLink(url, title));
-    } catch {
-      setStatus(ShareStatus.Failed);
+    } catch (error) {
+      setStatus(error instanceof TooManySharesError ? ShareStatus.TooMany : ShareStatus.Failed);
     }
   }
 

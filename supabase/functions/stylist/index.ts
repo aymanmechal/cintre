@@ -1,12 +1,9 @@
+import { CORS_HEADERS, refuseWithoutQuota, reply } from '../_shared/aiAccess.ts';
+
 const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 const MAX_WISH_LENGTH = 300;
 const MAX_PIECES = 400;
-
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
 
 const INSTRUCTIONS = `Tu es le styliste de l'app Cintré. On te donne l'envie de la personne et la liste des pièces qu'elle possède (JSON).
 Compose UNE tenue en utilisant uniquement des "id" de cette liste, n'invente jamais de pièce.
@@ -25,13 +22,6 @@ const RESPONSE_SCHEMA = {
 interface StylistRequest {
   wish: string;
   pieces: unknown[];
-}
-
-function reply(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-  });
 }
 
 function isValidRequest(value: unknown): value is StylistRequest {
@@ -77,10 +67,12 @@ Deno.serve(async (request) => {
   if (!apiKey) return reply({ error: 'missing_key' }, 500);
   const body: unknown = await request.json().catch(() => null);
   if (!isValidRequest(body)) return reply({ error: 'invalid_request' }, 400);
+  const refusal = await refuseWithoutQuota(request, 'stylist');
+  if (refusal) return refusal;
   try {
     return reply(await askGemini(body, apiKey));
   } catch (error) {
     console.error(error);
-    return reply({ error: 'ai_failed', detail: String(error) }, 502);
+    return reply({ error: 'ai_failed' }, 502);
   }
 });

@@ -12,6 +12,7 @@ import {
   PHOTO_TOOL_MESSAGES,
   PhotoToolStatus,
 } from '../../constants/photoTools';
+import { useAuth } from '../../../auth/context/useAuth';
 import { usePhotoTools } from '../../hooks/usePhotoTools';
 import type { PhotoRecognition } from '../../types/photoRecognition';
 import styles from './PhotoTools.module.css';
@@ -41,19 +42,22 @@ export function PhotoTools({ photoId, imageUrl, onPhotoChange, onRecognized }: P
     : tools.status === PhotoToolStatus.Recognized
       ? styles.done
       : styles.busy;
+  const isSignedIn = useAuth().user !== null;
 
   return (
     <div className={styles.tools}>
       <div className={styles.buttons}>
-        <Button
-          variant={ButtonVariant.Soft}
-          size={ButtonSize.Small}
-          disabled={tools.isBusy}
-          onClick={tools.recognize}
-        >
-          <SparkleIcon aria-hidden="true" />
-          Remplir avec la photo
-        </Button>
+        {isSignedIn && (
+          <Button
+            variant={ButtonVariant.Soft}
+            size={ButtonSize.Small}
+            disabled={tools.isBusy}
+            onClick={tools.recognize}
+          >
+            <SparkleIcon aria-hidden="true" />
+            Remplir avec la photo
+          </Button>
+        )}
         <Button
           variant={ButtonVariant.Soft}
           size={ButtonSize.Small}

@@ -1,8 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadPhoto } from '../../../shared/photos/utils/photoStore';
 import { cutoutPhoto } from '../../../shared/photos/utils/cutoutPhoto';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
+import { AiRefusal, AiRefusedError } from '../../../shared/supabase/aiFunctions';
+import { loadCurrentUser } from '../../auth/api/authApi';
 import { recognizePhoto } from '../api/recognizeApi';
 
 const PHOTO = vi.hoisted(() => 'data:image/jpeg;base64,cGhvdG8=');
@@ -11,6 +13,18 @@ const CUTOUT = 'data:image/webp;base64,ZGV0b3Vy';
 vi.mock('../../../shared/photos/utils/resizePhoto', () => ({ resizePhoto: async () => PHOTO }));
 vi.mock('../../../shared/photos/utils/cutoutPhoto', () => ({ cutoutPhoto: vi.fn() }));
 vi.mock('../api/recognizeApi', () => ({ recognizePhoto: vi.fn() }));
+const SIGNED_IN_USER = { id: 'u', email: 'a@b.fr', nickname: 'A' };
+
+vi.mock('../../auth/api/authApi', () => ({
+  isAuthAvailable: () => true,
+  listenToUserChanges: () => () => {},
+  loadCurrentUser: vi.fn(),
+}));
+vi.mock('../../sync/api/cloudApi', () => ({
+  fetchCloudContent: vi.fn().mockResolvedValue(null),
+  fetchCloudUpdatedAt: vi.fn().mockResolvedValue(null),
+  pushCloudContent: vi.fn().mockResolvedValue(undefined),
+}));
 
 function photoFile(): File {
   return new File(['photo'], 'pull.jpg', { type: 'image/jpeg' });
@@ -28,6 +42,8 @@ async function addPhoto() {
 }
 
 describe('Outils photo', () => {
+  beforeEach(() => vi.mocked(loadCurrentUser).mockResolvedValue(SIGNED_IN_USER));
+
   it('n’apparaissent qu’avec une photo', () => {
     renderApp('/ajouter');
     expect(screen.queryByRole('button', { name: /Détourer/ })).not.toBeInTheDocument();
@@ -68,6 +84,21 @@ describe('Outils photo', () => {
     const { user } = await addPhoto();
     await user.click(screen.getByRole('button', { name: /Remplir avec la photo/ }));
     expect(await screen.findByText(/Je n’ai pas reconnu la pièce/)).toBeInTheDocument();
+  });
+
+  it('préviennent quand la limite du jour est atteinte', async () => {
+    vi.mocked(recognizePhoto).mockRejectedValue(new AiRefusedError(AiRefusal.QuotaExceeded));
+    const { user } = await addPhoto();
+    await user.click(screen.getByRole('button', { name: /Remplir avec la photo/ }));
+    expect(await screen.findByText(/Limite du jour atteinte/)).toBeInTheDocument();
+  });
+
+  it('ne proposent la reconnaissance qu’aux comptes connectés', async () => {
+    vi.mocked(loadCurrentUser).mockResolvedValue(null);
+    const { user } = renderApp('/ajouter');
+    await user.upload(screen.getByTestId('piece-photo'), photoFile());
+    expect(await screen.findByRole('button', { name: /Détourer/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Remplir avec la photo/ })).not.toBeInTheDocument();
   });
 
   it('remplacent la photo par sa version détourée', async () => {

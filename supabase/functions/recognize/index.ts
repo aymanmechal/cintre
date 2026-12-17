@@ -1,3 +1,5 @@
+import { CORS_HEADERS, refuseWithoutQuota, reply } from '../_shared/aiAccess.ts';
+
 const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 const MAX_IMAGE_LENGTH = 2_000_000;
@@ -6,6 +8,7 @@ const DATA_URL_PATTERN = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/;
 const PIECE_TYPES = [
   'chemises',
   'hauts',
+  'vestes',
   'bas',
   'robes',
   'chaussures',
@@ -30,14 +33,9 @@ const COLORS = [
 ];
 const SEASONS = ['ete', 'mi-saison', 'hiver', 'toute-annee'];
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
-
 const INSTRUCTIONS = `Tu regardes la photo d'un vêtement ou d'un accessoire pour l'app Cintré.
 Donne un nom court en français (2 à 4 mots, ex. "Pull col roulé gris"), son type, sa couleur dominante et la saison où on le porte.
-"hauts" = t-shirts, pulls, vestes, manteaux ; "chemises" = chemises et chemisiers ; "bas" = pantalons, jeans, jupes, shorts.`;
+"hauts" = t-shirts, pulls, sweats ; "vestes" = vestes, blousons, manteaux ; "chemises" = chemises et chemisiers ; "bas" = pantalons, jeans, jupes, shorts.`;
 
 const RESPONSE_SCHEMA = {
   type: 'OBJECT',
@@ -49,13 +47,6 @@ const RESPONSE_SCHEMA = {
   },
   required: ['title', 'pieceType', 'color', 'season'],
 };
-
-function reply(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
-  });
-}
 
 function readImage(value: unknown): { mimeType: string; data: string } | null {
   if (typeof value !== 'object' || value === null) return null;
@@ -88,6 +79,8 @@ Deno.serve(async (request) => {
   if (!apiKey) return reply({ error: 'missing_key' }, 500);
   const image = readImage(await request.json().catch(() => null));
   if (!image) return reply({ error: 'invalid_request' }, 400);
+  const refusal = await refuseWithoutQuota(request, 'recognize');
+  if (refusal) return refusal;
   try {
     return reply(await askGemini(image, apiKey));
   } catch {

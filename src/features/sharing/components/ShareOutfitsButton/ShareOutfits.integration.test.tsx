@@ -4,6 +4,7 @@ import { makeOutfit, makeWardrobeItem } from '../../../../test/factories';
 import { openMyOutfitsTab, openOutfitMenu } from '../../../../test/outfitsNavigation';
 import { renderApp } from '../../../../test/renderApp';
 import { createShare, fetchMyShares } from '../../api/sharingApi';
+import { TooManySharesError } from '../../utils/sharing';
 
 vi.mock('../../../auth/api/authApi', () => ({
   isAuthAvailable: () => true,
@@ -36,6 +37,18 @@ describe('Partager une tenue', () => {
     expect(await screen.findByText(/Lien copié/)).toBeInTheDocument();
     expect(createShare).toHaveBeenCalledWith('Brunch', [{ name: 'Brunch', image: 'img' }]);
     expect(await navigator.clipboard.readText()).toMatch(/\/partage\/abc$/);
+  });
+
+  it('prévient quand il y a trop de liens actifs', async () => {
+    vi.mocked(createShare).mockRejectedValueOnce(new TooManySharesError());
+    const { user } = renderApp('/tenues', {
+      wardrobe: [makeWardrobeItem({ id: 1 })],
+      outfits: [makeOutfit({ name: 'Brunch', pieceIds: [1] })],
+    });
+    await openMyOutfitsTab(user);
+    await openOutfitMenu(user, 'Brunch');
+    await user.click(await screen.findByRole('button', { name: 'Partager la tenue Brunch' }));
+    expect(await screen.findByText(/Trop de liens actifs/)).toBeInTheDocument();
   });
 
   it('liste mes partages et permet de les arrêter', async () => {

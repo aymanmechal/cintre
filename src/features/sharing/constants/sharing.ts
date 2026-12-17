@@ -1,10 +1,15 @@
 export const SHARED_LOOKS_TABLE = 'shared_looks';
 
-export const LOOK_VOTES_TABLE = 'look_votes';
-
 export const GET_SHARED_LOOK_FUNCTION = 'get_shared_look';
 
+export const VOTE_SHARED_LOOK_FUNCTION = 'vote_shared_look';
+
+// Message levé par la base au-delà de 50 partages par compte.
+export const TOO_MANY_SHARES_ERROR = 'too_many_shares';
+
 export const VOTED_SHARES_STORAGE_KEY = 'cintre.votedShares';
+
+export const VOTER_ID_STORAGE_KEY = 'cintre.voterId';
 
 export const SHARE_IMAGE_MAX_WIDTH = 720;
 
@@ -36,6 +41,7 @@ export enum ShareStatus {
   Copied = 'copied',
   Shared = 'shared',
   Failed = 'failed',
+  TooMany = 'tooMany',
 }
 
 export const SHARE_STATUS_MESSAGES: Record<ShareStatus, string> = {
@@ -44,6 +50,7 @@ export const SHARE_STATUS_MESSAGES: Record<ShareStatus, string> = {
   [ShareStatus.Copied]: 'Lien copié, envoie-le à tes amis ✓',
   [ShareStatus.Shared]: 'Lien envoyé ✓',
   [ShareStatus.Failed]: 'Impossible de partager. Réessaie dans un instant.',
+  [ShareStatus.TooMany]: 'Trop de liens actifs. Arrête-en un dans « Mes tenues partagées ».',
 };
 
 export enum SharedPageStatus {
