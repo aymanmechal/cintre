@@ -29,7 +29,7 @@ select name, created_at from storage.objects
 where bucket_id = 'photos' and name like '<uuid>/%' order by created_at;
 ```
 
-`auth.sessions` et `auth.refresh_tokens` montrent l'activité par appareil. Il n'y a pas d'historique de `user_data`.
+`auth.sessions` et `auth.refresh_tokens` montrent l'activité par appareil. Depuis le 17/12/2026, chaque version remplacée de `user_data` est gardée 90 jours dans `user_data_history` (déclencheur `keep_user_data_history`, lisible seulement par le tableau de bord et la connexion `postgres`). Les anciennes versions d'un compte : `select replaced_at, jsonb_array_length(content->'wardrobe') from public.user_data_history where user_id = '<uuid>' order by replaced_at desc;`
 
 ## 3. Lire les données locales d'un navigateur
 

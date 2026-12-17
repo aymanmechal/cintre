@@ -62,7 +62,7 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 - Accès : voir `CURRENT.md`, section « Accès à la base ». La chaîne de connexion est dans `C:\Users\ayman\cintre-db.txt`, hors dépôt. Ne jamais l'afficher, la copier ni la commiter.
 - `Projets/Archives/Cintré/Cintré.txt` contient un ancien mot de passe en clair : ne pas l'utiliser, ne pas l'afficher.
 - `supabase/schema.sql` est la seule trace versionnée du schéma. Le garder identique à la base.
-- `user_data` n'a pas d'historique : avant toute écriture, garder une copie de la ligne.
+- Avant toute écriture dans `user_data`, garder quand même une copie de la ligne (l'historique `user_data_history` ne garde que 90 jours).
 
 ## Règles pour ne pas perdre de données
 

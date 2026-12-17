@@ -5,10 +5,10 @@ Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan co
 ## Où on en est
 
 - **Lot 0, dépôt unique : fait.** Ce dépôt (`aymanmechal/cintre`, ex `cintre-app`) est le seul actif. L'ancien dépôt est archivé sous `aymanmechal/cintre-archive`, son site GitHub Pages est coupé. Une seule branche : `main`.
-- **Lot 1, sécurité des données : partie appareil en ligne, reconstruction en attente de l'accord d'Ayman.**
+- **Lot 1, sécurité des données : fait**, garde-robe d'Ayman reconstruite.
 - **Lot 2, docs : fait** (voir plus bas).
-- **Lot 3, maquette : faite, choix de DA à valider par Ayman.**
-- **Lots 4 à 8 : pas commencés.** Le lot 7 (interface) attend la validation de la maquette.
+- **Lot 3, maquette : faite et validée par Ayman.**
+- **Lots 4 à 8 : pas commencés.**
 
 ## Lot 1 : ce qui est fait
 
@@ -31,7 +31,7 @@ En production depuis le 17 décembre 2026 (commit `5d868ab`, déploiement Vercel
 
 ## Lot 3 : ce qui est fait
 
-`maquette/cintre-ay.html` (détail dans `docs/design/README.md`). L'interface réelle n'est pas touchée. Choix à valider par Ayman :
+`maquette/cintre-ay.html` (détail dans `docs/design/README.md`). L'interface réelle n'est pas touchée. Choix validés par Ayman le 17/12/2026 :
 
 1. Navigation : barre latérale sur ordinateur ; onglets en bas sur téléphone (Accueil, Garde-robe, Tenues, Calendrier, Moi) et « Ajouter » en haut. Le catalogue passe dans Moi.
 2. Garde-robe : une seule grille (ajout récent) avec une pastille du type sur chaque carte, au lieu du regroupement par type. Nouveau sous-titre : « Tout ce que tu as, et tout ce qui te fait envie. » (l'actuel parle encore du rangement).
@@ -49,22 +49,19 @@ Cause la plus probable, vérifiée dans le code mais pas datée :
 - Une page ouverte avant le 29 octobre et jamais rechargée (app sur l'écran d'accueil de l'iPhone, ou onglet resté ouvert) garde l'ancien code. Quand elle relit le cloud, elle écarte toutes les pièces sans `location`, donc toutes, puis renvoie une garde-robe vide. Les tenues et le calendrier passent, car leur format n'a pas changé. C'est exactement l'état trouvé : 0 pièce, 0 corbeille, 0 archive, 9 tenues, 9 jours.
 - Preuve : test lancé sur le code d'avant `2fd60a9` : une pièce écrite par la version actuelle donne `wardrobe: 0, trash: 0, outfits: 1`.
 - Date : après le 13 novembre (les tenues n°8 et n°9, créées sur l'iPhone les 11 et 13 novembre, utilisent des pièces qui existaient encore). Sessions actives ensuite : app iPhone (15 et 24 novembre), Safari iPhone (20 novembre, 17 décembre), Chrome Windows (15 décembre). Sans historique, impossible de dire laquelle.
-- Le défaut de fond reste : `parseWardrobe` écarte sans bruit ce qu'il ne comprend pas, puis la liste réduite est renvoyée en ligne.
+- Défaut de fond corrigé au lot 1 : `parseWardrobe` n'écarte plus une pièce pour un champ manquant.
 
-## Reconstruction proposée (rien d'écrit en base)
+## Reconstruction : faite le 17/12/2026 à 19 h 05 UTC
 
-- Les 17 pièces citées par les tenues correspondent chacune à une photo envoyée 1 à 3 s après leur création (identifiant = `-Date.now()`).
-- 23 des 28 photos sont encore dans l'IndexedDB de Chrome sur ce PC (profil Default), identiques octet pour octet à celles du cloud. Les 5 autres (4 JPEG et `6c25694c`) ne sont qu'en ligne : sans doute d'anciennes versions de photos remplacées par une version détourée.
-- Brouillon : 24 pièces (17 avec leur identifiant d'origine, donc les 9 tenues redeviennent complètes ; 6 maillots du Barça ajoutés le 4 novembre ; 1 pièce « Photos à trier » qui porte les 3 JPEG jamais vus). Noms, types et couleurs lus sur les photos. Chaque pièce garde aussi `location: "armoire"` pour qu'une ancienne version encore ouverte ne la rejette pas. Le brouillon passe `parseBackup` (24 pièces, 9 tenues, 9 jours).
-- Fichiers hors dépôt, dans `%LOCALAPPDATA%\Temp\cintre-recup\` : `planche.png` (les 23 photos), `pieces-proposees.md`, `user_data-ayman-2026-12-17.json` (copie de la ligne actuelle, pour revenir en arrière), `user_data-ayman-propose.json` (contenu à écrire), `cintre-reconstruction-2026-12-17.json` (même chose au format sauvegarde, avec les photos).
-- Écriture : un seul `UPDATE public.user_data` sur le compte `e5358cdd…`, avec la copie actuelle gardée pour revenir en arrière. Les appareils récupèrent les pièces et téléchargent les photos à l'ouverture. L'import de sauvegarde de l'app est masqué en V1 (`AppFeature.Backup`), donc il ne sert pas ici sans changer le code.
-- Avant d'écrire : fermer de force l'app Cintré de l'écran d'accueil de l'iPhone et les vieux onglets, pour que chaque appareil charge la version en ligne.
+- 24 pièces écrites dans `user_data` du compte `e5358cdd…` (un seul `UPDATE`, conditionné à la date de la ligne lue). 17 gardent leur identifiant d'origine, donc les 9 tenues sont complètes ; 6 maillots du Barça ; 1 pièce « Photos à trier » avec les 3 JPEG jamais vus.
+- Noms, types et couleurs lus sur les photos. Chaque pièce a `location: "armoire"` : vérifié, le code d'avant `2fd60a9` lit les 24 pièces.
+- L'ancienne ligne (garde-robe vide) est dans `user_data_history`, et en copie dans `%LOCALAPPDATA%\Temp\cintre-recup\user_data-ayman-2026-12-17.json`.
+- Les appareils récupèrent les pièces à l'ouverture et téléchargent les photos depuis le bucket.
 
-## Lot 1 : ce qui reste
+## Lot 1 : terminé
 
-1. **Accord d'Ayman sur la reconstruction**, puis écriture et vérification sur un appareil.
-2. **Lecture tolérante (proposé).** Ne plus écarter une pièce pour un champ inconnu ou manquant, et ne jamais renvoyer en ligne une liste dont on a écarté des pièces. Code seulement, sans écriture en base.
-3. **Historique côté cloud.** Garder les versions précédentes de `user_data` avant chaque écrasement (table d'historique + déclencheur). Demande une écriture en base, donc l'accord d'Ayman.
+- Lecture tolérante et rangement gardé à l'envoi (commit `6e37b35`, en production, vérifié dans le JS en ligne). 837 tests verts.
+- Historique côté cloud : table `user_data_history` + déclencheur, 90 jours (aussi dans `supabase/schema.sql`).
 
 ## Accès à la base
 

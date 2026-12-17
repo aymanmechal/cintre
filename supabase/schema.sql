@@ -101,3 +101,41 @@ as $$
 $$;
 
 grant execute on function public.get_shared_look(uuid) to anon, authenticated;
+
+-- Historique : chaque version remplacée de user_data est gardée 90 jours.
+-- Pas de règle d'accès : seuls le tableau de bord et la connexion postgres la lisent.
+create table if not exists public.user_data_history (
+  id bigint generated always as identity primary key,
+  user_id uuid not null,
+  content jsonb not null,
+  updated_at timestamptz,
+  replaced_at timestamptz not null default now()
+);
+
+create index if not exists user_data_history_user_id_idx
+  on public.user_data_history (user_id, replaced_at desc);
+
+alter table public.user_data_history enable row level security;
+
+create or replace function public.keep_user_data_history()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'DELETE' or old.content is distinct from new.content then
+    insert into public.user_data_history (user_id, content, updated_at)
+    values (old.user_id, old.content, old.updated_at);
+    delete from public.user_data_history
+    where user_id = old.user_id and replaced_at < now() - interval '90 days';
+  end if;
+  return coalesce(new, old);
+end;
+$$;
+
+drop trigger if exists keep_user_data_history on public.user_data;
+
+create trigger keep_user_data_history
+  before update or delete on public.user_data
+  for each row execute function public.keep_user_data_history();

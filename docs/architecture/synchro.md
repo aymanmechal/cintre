@@ -26,8 +26,9 @@ Photos (`photoSync.ts`) : pour chaque photo citée par une pièce, l'app envoie 
 ## Limites connues
 
 - Le dernier qui écrit gagne. Il n'y a ni fusion ni contrôle de version avant l'envoi : un vieil onglet peut écraser le travail d'un autre appareil.
-- Pas d'historique en ligne (prévu au lot 1, puis lot 5).
-- Une pièce que `parseWardrobe` ne comprend pas est écartée sans bruit, et la liste réduite repart en ligne au prochain envoi.
+- Historique en ligne depuis le 17/12/2026 : chaque version remplacée de `user_data` est gardée 90 jours dans `user_data_history` (déclencheur `keep_user_data_history`, lisible seulement par le tableau de bord et la connexion `postgres`).
+- `parseWardrobe` ne rejette plus qu'une pièce sans `id` numérique ; les autres champs manquants prennent une valeur par défaut.
+- Chaque pièce envoyée garde `location: "armoire"` (`LEGACY_STORAGE_LOCATION`), pour qu'une version d'avant le 29/10/2026 encore ouverte ne la rejette pas. À retirer au lot 5.
 - Les copies ne contiennent pas les photos. Au démarrage suivant, `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket, puisque l'app n'y supprime rien.
 - Supprimer une tenue est définitif (pas de corbeille des tenues).
 
