@@ -74,6 +74,8 @@ La garde-robe d'Ayman a été vidée entre mi-novembre et mi-décembre 2026 (dé
 - Une lecture qui écarte des éléments ne doit pas renvoyer la liste réduite en ligne.
 - Tout changement de la synchro (`src/features/sync/`) ou du format (`parseWardrobe`, `parseOutfits`, `parseBackupValue`) demande des tests sur des données anciennes.
 - Pour tester sur les vraies données, lire, jamais écrire.
+- Synchro v2 (lot 5) : les lignes `pieces`, `outfits`, `worn_entries`, `user_settings` font foi. Jamais de `delete` : poser `deleted_at`. `user_data` reste écrit en miroir pour les anciennes versions ; ne pas retirer le miroir ni le déclencheur `import_legacy_user_data` tant que `legacy_writes` bouge.
+- Une migration SQL se teste dans `src/test/synchroV2Sql.test.ts` (Postgres en mémoire, `pglite`), puis dans une transaction annulée sur la vraie base.
 
 ## Couches (vérifiées par le lint et Vitest)
 

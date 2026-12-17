@@ -41,7 +41,7 @@ Garde-fous :
 
 ## Migration de l'ancien bloc
 
-Fonction SQL `migrate_user_data(user_id)`, idempotente : elle copie chaque élément du bloc dans sa ligne s'il n'y en a pas déjà une, sans rien modifier ni supprimer, puis note le compte dans `sync_migrations`. Les éléments passent tels quels (`location`, champs manquants compris). Le parent la lance pour les 5 comptes ; l'app v2 l'appelle aussi pour son compte à la première synchro (`migrate_my_user_data()`), sans effet si c'est déjà fait. `user_data` n'est jamais modifié par la migration.
+Fonction SQL `migrate_user_data(user_id)`, idempotente : elle copie chaque élément du bloc dans sa ligne s'il n'y en a pas déjà une, sans rien modifier ni supprimer, puis note le compte dans `sync_migrations`. Les éléments passent tels quels (`location`, champs manquants compris). Elle est lancée une fois pour les 5 comptes (`docs/runbooks/migrer-synchro-v2.md`) ; l'app v2 l'appelle aussi pour son compte à la première synchro (`migrate_my_user_data()`), sans effet si c'est déjà fait. `user_data` n'est jamais modifié par la migration.
 
 ## Anciennes versions encore ouvertes
 

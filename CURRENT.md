@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lots 6 et 7 faits et en production. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lots 6 et 7 en production, lot 5 fait sur la branche `lot5`. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -11,7 +11,20 @@ Dernière mise à jour : 17 décembre 2026, lots 6 et 7 faits et en production. 
 - **Lot 4, architecture front : fait et en production** (commits `f8950d5` à `df142fd`).
 - **Lot 6, backend : fait et en production** (fusionné dans `main`, branche `lot6` supprimée).
 - **Lot 7, interface Ay : fait et en production** (commits `333acbe` à `db616a3`, déployé le 17/12/2026).
-- **Lots 5 et 8 : pas commencés.**
+- **Lot 5, synchro v2 : fait sur la branche locale `lot5`, pas poussé.** Schéma appliqué en ligne ; migration des données à lancer (`docs/runbooks/migrer-synchro-v2.md`) avant de pousser l'app.
+- **Lot 8 : pas commencé.**
+
+## Lot 5 : ce qui est fait
+
+Branche locale `lot5`, non poussée. Plan et choix : `docs/architecture/synchro-v2.md` ; fonctionnement : `docs/architecture/synchro.md`. Copie de la base avant changement : `%TEMP%\cintre-lot5\`.
+
+- **Base** (migration `20261217210000_synchro_v2.sql`, appliquée en ligne le 17/12/2026, ajouts seulement) : tables `pieces`, `outfits`, `worn_entries`, `user_settings` (une ligne par élément, `deleted_at`, `updated_at` posé par la base), `sync_migrations`, `legacy_writes`. Règles : chaque compte lit, crée et modifie ses lignes ; pas de suppression ; rien pour `anon`. `user_data` n'est pas modifié.
+- **Migration des données** : `migrate_user_data` (rejouable), lancée par `supabase/migrer-donnees-v2.sql`. **Pas encore lancée.** Essai dans une transaction annulée sur la vraie base : 5 comptes identiques au bloc, pièce par pièce et tenue par tenue (Ayman : 24 pièces, 9 tenues, 9 jours ; `9a25118a…` : 9 pièces avec `location` gardé, 1 tenue).
+- **Anciennes versions** : la v2 réécrit `user_data` en miroir (`syncVersion: 2`) ; le déclencheur `import_legacy_user_data` reprend dans les lignes ce qu'une ancienne version écrit (ajouts, modifications sans conflit), sans jamais effacer. Trace dans `legacy_writes`.
+- **App** : synchro ligne par ligne (`rowSync.ts`, `mergeRecords.ts`, `cintre.sync`), le dernier écrit gagne par ligne, copies `cintre.snapshots` gardées. Corbeille des tenues (`cintre.outfitTrash`, 30 jours) dans la page Corbeille ; sauvegarde avec `outfitTrash`.
+- **Tests** : SQL de la migration et de la reprise sur une vraie base Postgres en mémoire (`@electric-sql/pglite`, `src/test/synchroV2Sql.test.ts`), fusion, état de synchro, corbeille des tenues.
+
+Reste : lancer la migration des données, puis pousser `lot5` sur `main`. Plus tard, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.
 
 ## Lot 7 : ce qui est fait
 

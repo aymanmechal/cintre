@@ -1,35 +1,59 @@
 # Synchro
 
-Code : `src/features/sync/`. Lancée par `<CloudSync />` dans `AppProviders`. Elle ne tourne que si Supabase est configuré et qu'un compte est connecté.
+Code : `src/features/sync/`. Lancée par `<CloudSync />` dans `AppProviders`. Elle ne tourne que si Supabase est configuré et qu'un compte est connecté. Depuis le lot 5 (synchro v2), une ligne par élément. Plan et choix : `synchro-v2.md`.
 
 ## Ce qui est synchronisé
 
-Un seul bloc JSON par compte dans `user_data.content` : pièces, corbeille, archives, tenues, calendrier et goûts (format de sauvegarde, voir `modele-donnees.md`). Les photos vont à part dans le bucket `photos`.
+Une ligne par élément, dans quatre tables (détail : `modele-donnees.md`) :
 
-## Les moments de synchro
+- `pieces` : garde-robe (`list = active`), corbeille (`trash`) et archives (`archive`) ;
+- `outfits` : tenues (`active`) et corbeille des tenues (`trash`) ;
+- `worn_entries` : jours portés ou prévus ;
+- `user_settings` : goûts sur les idées (`id = tastes`).
 
-1. **Connexion** (`pullOrUploadContent`). L'app lit le bloc en ligne.
-   - Pas de bloc lisible : l'appareil envoie le sien.
-   - Bloc vide (0 pièce et 0 tenue) et appareil non vide : l'appareil envoie le sien aussi.
-   - Sinon le bloc en ligne **remplace** tout le local.
-2. **Chaque changement local** : 1,5 s après le dernier changement (`SYNC_DELAY_MS`), l'app envoie tout le bloc (`upsert`), puis les photos qui manquent en ligne.
-3. **Retour sur l'app** (onglet visible ou fenêtre active) : l'app compare `updated_at` à la dernière version connue. S'il a changé, le bloc en ligne remplace le local.
+`data` garde l'élément au format de l'app (celui de `localStorage`). Aucune ligne n'est effacée : une suppression pose `deleted_at`. Les photos vont à part dans le bucket `photos`.
 
-Photos (`photoSync.ts`) : pour chaque photo citée par une pièce, l'app envoie celle qui manque en ligne et télécharge celle qui manque sur l'appareil. Elle ne supprime jamais rien dans le bucket.
+L'app continue de lire et d'écrire en local (mêmes clés). `cintre.sync` garde, pour le compte connecté, l'empreinte de chaque ligne vue à la dernière synchro (`shadow`) et l'heure des changements locaux pas encore envoyés (`pending`).
 
-## Protections (lot 1)
+## Une synchro (`rowSync.ts`)
 
-- Avant que le bloc en ligne remplace le local, si des pièces, tenues ou jours disparaîtraient, une copie du local est gardée dans `cintre.snapshots` (8 au plus, rangées par compte).
-- Page Mon compte, « Données mises de côté » : le bouton Récupérer ajoute ce qui manque (pièces, tenues, jours) sans rien enlever. Une tenue qui a les mêmes pièces qu'une tenue existante n'est pas rajoutée.
-- Une session perdue toute seule ne vide plus l'appareil. Seul le bouton « Me déconnecter » le vide, et seulement si la dernière synchro a réussi. Les copies restent.
+Lancée à la connexion, au retour sur l'app (onglet visible ou fenêtre active) et 1,5 s après un changement local (`SYNC_DELAY_MS`). Une seule à la fois.
+
+1. Première synchro du compte sur l'appareil : appel de `migrate_my_user_data()` (copie de l'ancien bloc, sans effet si c'est fait).
+2. Lecture de toutes les lignes du compte, supprimées comprises (par pages de 1000).
+3. Fusion ligne par ligne (`mergeRecords.ts`) :
+   - rien n'a changé ici depuis la dernière synchro : la version en ligne s'applique, suppression comprise ;
+   - changé ici seulement : la version locale est envoyée ;
+   - changé des deux côtés : le dernier écrit gagne (heure du changement local contre `updated_at`, posé par la base).
+4. Envoi : `upsert` par paquets de 500 ; une suppression pose `deleted_at`.
+5. Si le contenu local a changé pendant les échanges, rien n'est appliqué et la synchro est relancée. Sinon le résultat remplace le local et `cintre.sync` est mis à jour.
+6. Miroir pour les anciennes versions : le bloc `user_data` est réécrit à partir des lignes (voir plus bas), seulement s'il a changé.
+7. Photos (`photoSync.ts`) : l'app envoie celles qui manquent en ligne et télécharge celles qui manquent ici. Elle ne supprime jamais rien dans le bucket.
+
+Ordre des listes : les éléments déjà sur l'appareil gardent leur place ; un élément nouveau arrive en fin de liste (garde-robe, calendrier) ou en tête (tenues, corbeilles, archives), comme dans l'app.
+
+## Protections
+
+- **Première synchro d'un appareil** : si le compte a des lignes, elles remplacent le local ; sinon le local est envoyé. Un autre compte ouvert sur l'appareil ne reçoit donc pas les données d'ici.
+- **Appareil vide** (0 pièce, 0 tenue, 0 jour) : il n'envoie jamais de suppression.
+- **Ligne illisible** par l'app : ni affichée, ni supprimée, ni écrasée.
+- **Copies** : avant qu'une synchro fasse disparaître des pièces, tenues ou jours, une copie du local est gardée dans `cintre.snapshots` (8 au plus, par compte). Page Mon compte, « Données mises de côté » : Récupérer ajoute ce qui manque sans rien enlever.
+- **Déconnexion** : seul « Me déconnecter » vide l'appareil et `cintre.sync`, et seulement si la dernière synchro a réussi. Une session perdue toute seule ne vide rien. Les copies restent.
+
+## Anciennes versions encore ouvertes
+
+Une version d'avant le lot 5 ne connaît que le bloc `user_data`.
+
+- **Miroir** : après chaque synchro, la v2 réécrit le bloc complet à partir des lignes telles qu'en ligne, avec `location: "armoire"` sur chaque pièce (sinon une version d'avant le 29/10/2026 la rejette) et la marque `syncVersion: 2`. Les tenues en corbeille n'y sont pas.
+- **Reprise** : le déclencheur `import_legacy_user_data` repère un bloc écrit sans la marque, pour un compte migré. Il compare l'ancien et le nouveau bloc : un élément ajouté devient une ligne ; un élément modifié met à jour sa ligne seulement si elle n'a pas changé depuis ; un élément retiré est ignoré. Une erreur ne bloque jamais l'écriture du bloc.
+- Chaque écriture reprise est notée dans `legacy_writes` (`applied`, `ignored`). Le bloc remplacé reste 90 jours dans `user_data_history`.
+
+Une ancienne version ne peut donc ni effacer ni écraser les lignes. Ce qu'elle ajoute arrive dans la v2 ; ce qu'elle retire ou modifie en conflit est ignoré, mais reste lisible dans `user_data_history`.
 
 ## Limites connues
 
-- Le dernier qui écrit gagne. Il n'y a ni fusion ni contrôle de version avant l'envoi : un vieil onglet peut écraser le travail d'un autre appareil.
-- Historique en ligne depuis le 17/12/2026 : chaque version remplacée de `user_data` est gardée 90 jours dans `user_data_history` (déclencheur `keep_user_data_history`, lisible seulement par le tableau de bord et la connexion `postgres`).
-- `parseWardrobe` ne rejette plus qu'une pièce sans `id` numérique ; les autres champs manquants prennent une valeur par défaut.
-- Chaque pièce envoyée garde `location: "armoire"` (`LEGACY_STORAGE_LOCATION`), pour qu'une version d'avant le 29/10/2026 encore ouverte ne la rejette pas. À retirer au lot 5.
-- Les copies ne contiennent pas les photos. Au démarrage suivant, `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket, puisque l'app n'y supprime rien.
-- Supprimer une tenue est définitif (pas de corbeille des tenues).
-
-La refonte (une ligne par pièce, tenue et port, suppression douce) est le lot 5 de `PLAN.md`.
+- Le dernier écrit gagne par ligne, d'après l'horloge de l'appareil : un appareil très en avance peut gagner à tort.
+- Les goûts ne déclenchent pas de synchro : ils partent à la suivante (retour sur l'app, autre changement).
+- Entre la lecture et l'écriture du miroir, une écriture d'une ancienne version peut être recouverte dans le bloc. Elle est déjà dans les lignes (reprise) et revient au miroir suivant.
+- Les copies ne contiennent pas les photos. Au démarrage suivant, `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket.
+- Fin de la transition, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.
