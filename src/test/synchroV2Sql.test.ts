@@ -209,6 +209,18 @@ describe('ancienne version qui écrit après la migration', () => {
     expect(await readLegacyWrites(userId)).toEqual([{ applied: 2, ignored: 1 }]);
   });
 
+  it('reprend le premier bloc écrit pour un compte migré sans bloc', async () => {
+    const userId = await createUser();
+    await migrate(userId);
+
+    await writeBlock(userId, BLOCK);
+
+    const migrated = await migratedUser();
+    const ids = async (owner: string) => (await readRows('pieces', owner)).map((row) => row.id);
+    expect(await ids(userId)).toEqual(await ids(migrated));
+    expect(await readLegacyWrites(userId)).toEqual([{ applied: 8, ignored: 0 }]);
+  });
+
   it('garde la version de la v2 quand la ligne a changé depuis', async () => {
     const userId = await migratedUser();
     await asUser(userId, (tx) =>

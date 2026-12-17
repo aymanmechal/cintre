@@ -11,6 +11,7 @@ export const EMPTY_CONTENT: CloudContent = {
   archive: [],
   outfits: [],
   wornLog: [],
+  outfitTrash: [],
 };
 
 export interface LocalContent {
@@ -20,7 +21,7 @@ export interface LocalContent {
 
 export function useLocalContent(): LocalContent {
   const { items, trash, archive, replaceWardrobe } = useWardrobe();
-  const { outfits, replaceOutfits } = useOutfits();
+  const { outfits, trash: outfitTrash, replaceOutfits } = useOutfits();
   const { entries, replaceEntries } = useWornLog();
 
   const content = useMemo(
@@ -29,16 +30,17 @@ export function useLocalContent(): LocalContent {
       trash,
       archive,
       outfits,
+      outfitTrash,
       wornLog: entries,
       tastes: readStoredTastes(),
     }),
-    [items, trash, archive, outfits, entries],
+    [items, trash, archive, outfits, outfitTrash, entries],
   );
 
   const applyCloudContent = useMemo(
     () => (cloud: CloudContent) => {
       replaceWardrobe({ items: cloud.wardrobe, trash: cloud.trash, archive: cloud.archive });
-      replaceOutfits(cloud.outfits);
+      replaceOutfits(cloud.outfits, cloud.outfitTrash);
       replaceEntries(cloud.wornLog);
       if (cloud.tastes) saveTastes(cloud.tastes);
     },

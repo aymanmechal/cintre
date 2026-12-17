@@ -2,8 +2,8 @@ import { screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { fetchCloudContent, pushCloudContent } from '../../sync/api/cloudApi';
-import { buildCloudContent } from '../../sync/utils/cloudContent';
+import { readServerRows, resetServerRows, seedServerRows } from '../../../test/fakeRowsApi';
+import { pushCloudContent } from '../../sync/api/cloudApi';
 import { loadCurrentUser, signIn, signOut, signUp } from '../api/authApi';
 import { AuthOutcome } from '../constants/auth';
 
@@ -15,11 +15,8 @@ vi.mock('../api/authApi', () => ({
   signIn: vi.fn(),
   signOut: vi.fn(),
 }));
-vi.mock('../../sync/api/cloudApi', () => ({
-  fetchCloudContent: vi.fn(),
-  fetchCloudUpdatedAt: vi.fn().mockResolvedValue(null),
-  pushCloudContent: vi.fn(),
-}));
+vi.mock('../../sync/api/cloudApi', () => ({ pushCloudContent: vi.fn() }));
+vi.mock('../../sync/api/rowsApi', () => import('../../../test/fakeRowsApi'));
 
 const LEA = { id: 'user-1', email: 'lea@mail.fr', nickname: 'Léa' };
 const LOCAL_ITEM = makeWardrobeItem({ id: 1, title: 'Pull local' });
@@ -28,7 +25,7 @@ const CLOUD_ITEM = makeWardrobeItem({ id: 2, title: 'Pull en ligne' });
 describe('Mon compte', () => {
   beforeEach(() => {
     vi.mocked(loadCurrentUser).mockResolvedValue(null);
-    vi.mocked(fetchCloudContent).mockResolvedValue(null);
+    resetServerRows();
     vi.mocked(pushCloudContent).mockResolvedValue();
     vi.mocked(signOut).mockResolvedValue();
   });
@@ -73,12 +70,13 @@ describe('Mon compte', () => {
 
   it('récupère la garde-robe en ligne à la connexion', async () => {
     vi.mocked(loadCurrentUser).mockResolvedValue(LEA);
-    vi.mocked(fetchCloudContent).mockResolvedValue(
-      buildCloudContent(
-        { wardrobe: [CLOUD_ITEM], trash: [], archive: [], outfits: [], wornLog: [] },
-        '2025-03-10',
-      ),
-    );
+    seedServerRows(LEA.id, {
+      wardrobe: [CLOUD_ITEM],
+      trash: [],
+      archive: [],
+      outfits: [],
+      wornLog: [],
+    });
     renderApp('/compte', { wardrobe: [LOCAL_ITEM] });
     expect(await screen.findByText(/Garde-robe synchronisée/)).toBeInTheDocument();
     await waitFor(() => expect(readStoredWardrobe()).toEqual([CLOUD_ITEM]));
@@ -87,6 +85,11 @@ describe('Mon compte', () => {
   it('envoie la garde-robe locale si rien n’est en ligne, puis l’efface à la déconnexion', async () => {
     vi.mocked(loadCurrentUser).mockResolvedValue(LEA);
     const { user } = renderApp('/compte', { wardrobe: [LOCAL_ITEM] });
+    await waitFor(() =>
+      expect(readServerRows(LEA.id)).toContainEqual(
+        expect.objectContaining({ id: '1', data: LOCAL_ITEM }),
+      ),
+    );
     await waitFor(() =>
       expect(pushCloudContent).toHaveBeenCalledWith(
         'user-1',

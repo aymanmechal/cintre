@@ -1,6 +1,6 @@
 import { parseWornLog } from '../../../entities/worn-log/utils/wornLogStorage';
 import { parseTastes } from '../../../entities/outfit/utils/tastes';
-import { parseOutfits } from '../../../entities/outfit/utils/outfitStorage';
+import { parseOutfitTrash, parseOutfits } from '../../../entities/outfit/utils/outfitStorage';
 import {
   parseArchive,
   parseTrash,
@@ -45,6 +45,9 @@ export function parseBackupValue(value: unknown): BackupContent | null {
     wornLog: parseWornLog(value.wornLog),
     photos: parsePhotos(value.photos),
     ...(value.tastes === undefined ? {} : { tastes: parseTastes(value.tastes) }),
+    ...(value.outfitTrash === undefined
+      ? {}
+      : { outfitTrash: parseOutfitTrash(value.outfitTrash) }),
   };
 }
 

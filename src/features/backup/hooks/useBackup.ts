@@ -22,7 +22,7 @@ export interface BackupState {
 
 export function useBackup(): BackupState {
   const { items, trash, archive, replaceWardrobe } = useWardrobe();
-  const { outfits, replaceOutfits } = useOutfits();
+  const { outfits, trash: outfitTrash, replaceOutfits } = useOutfits();
   const { entries, replaceEntries } = useWornLog();
   const [status, setStatus] = useState(BackupStatus.Idle);
   const [pendingBackup, setPendingBackup] = useState<BackupContent | null>(null);
@@ -40,6 +40,7 @@ export function useBackup(): BackupState {
         wornLog: entries,
         photos,
         tastes: readStoredTastes(),
+        outfitTrash,
       },
       today,
     );
@@ -64,7 +65,7 @@ export function useBackup(): BackupState {
     setStatus(BackupStatus.Working);
     await writePhotos(backup.photos);
     replaceWardrobe({ items: backup.wardrobe, trash: backup.trash, archive: backup.archive });
-    replaceOutfits(backup.outfits);
+    replaceOutfits(backup.outfits, backup.outfitTrash);
     replaceEntries(backup.wornLog);
     if (backup.tastes) saveTastes(backup.tastes);
     setStatus(BackupStatus.Imported);

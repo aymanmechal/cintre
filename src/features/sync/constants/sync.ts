@@ -1,4 +1,9 @@
 export const CLOUD_TABLE = 'user_data';
+export const SYNC_STATE_STORAGE_KEY = 'cintre.sync';
+export const ROWS_PAGE_SIZE = 1000;
+export const ROWS_PUSH_CHUNK_SIZE = 500;
+// Marque du bloc user_data écrit en miroir par la v2 : le déclencheur de reprise l'ignore.
+export const MIRROR_SYNC_VERSION = 2;
 export const SYNC_DELAY_MS = 1500;
 export const CLOUD_PHOTO_BUCKET = 'photos';
 export const CLOUD_PHOTO_LIST_LIMIT = 10000;

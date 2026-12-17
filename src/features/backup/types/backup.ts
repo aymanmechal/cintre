@@ -1,6 +1,6 @@
 import type { WornEntry } from '../../../entities/worn-log/types/wornLog';
 import type { Tastes } from '../../../entities/outfit/types/tastes';
-import type { Outfit } from '../../../entities/outfit/types/outfit';
+import type { Outfit, TrashedOutfit } from '../../../entities/outfit/types/outfit';
 import type {
   ArchivedItem,
   TrashedItem,
@@ -19,6 +19,7 @@ export interface Backup {
   wornLog: WornEntry[];
   photos: PhotoDataUrls;
   tastes?: Tastes;
+  outfitTrash?: TrashedOutfit[];
 }
 
 export type BackupContent = Omit<Backup, 'version' | 'exportedOn'>;
