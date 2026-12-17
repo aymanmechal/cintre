@@ -26,3 +26,6 @@ dist-ssr
 
 playwright-report
 test-results
+
+# Supabase CLI
+supabase/.temp
