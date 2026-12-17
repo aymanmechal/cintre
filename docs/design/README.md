@@ -8,7 +8,12 @@
 
 ## La maquette (lot 3)
 
-Un fichier HTML avec 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre. Elle doit être validée par Ayman avant de toucher à l'interface réelle (lot 7). Son emplacement sera noté ici quand elle existera.
+Un fichier HTML avec 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre. Elle doit être validée par Ayman avant de toucher à l'interface réelle (lot 7).
+
+- Fichier : `maquette/cintre-ay.html`, à ouvrir dans un navigateur, sans réseau. Polices dans `maquette/fonts/` (licences OFL), icônes Phosphor intégrées.
+- Barre du haut : écran, téléphone (390 px) ou ordinateur (1440 px), clair ou sombre. Aussi par l'URL : `?ecran=…&theme=clair|sombre&appareil=telephone|ordinateur`.
+- Vérifiée en 390, 768, 1024 et 1440 px : aucun débordement, contraste AA sur tout le texte visible.
+- Choix à valider : liste dans `CURRENT.md`, section « Lot 3 ».
 
 ## L'interface actuelle
 

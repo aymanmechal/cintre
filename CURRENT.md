@@ -7,8 +7,8 @@ Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan co
 - **Lot 0, dépôt unique : fait.** Ce dépôt (`aymanmechal/cintre`, ex `cintre-app`) est le seul actif. L'ancien dépôt est archivé sous `aymanmechal/cintre-archive`, son site GitHub Pages est coupé. Une seule branche : `main`.
 - **Lot 1, sécurité des données : partie appareil en ligne, reconstruction en attente de l'accord d'Ayman.**
 - **Lot 2, docs : fait** (voir plus bas).
-- **Lot 3, maquette : en cours.**
-- **Lots 4 à 8 : pas commencés.**
+- **Lot 3, maquette : faite, choix de DA à valider par Ayman.**
+- **Lots 4 à 8 : pas commencés.** Le lot 7 (interface) attend la validation de la maquette.
 
 ## Lot 1 : ce qui est fait
 
@@ -28,6 +28,18 @@ En production depuis le 17 décembre 2026 (commit `5d868ab`, déploiement Vercel
 - Base relue en lecture seule : règles d'accès, tables, `get_shared_look` et bucket identiques à `supabase/schema.sql`. Aucun déclencheur. Bucket `photos` sans limite de taille ni de type.
 - Trouvé : les copies « Données mises de côté » ne gardent pas les photos, et `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket et reviennent à la récupération si elles y ont été envoyées.
 - À vérifier par Ayman : réglages Vercel (variables, déploiement auto), déploiement des fonctions Supabase et `verify_jwt`, sauvegardes Supabase (Database > Backups).
+
+## Lot 3 : ce qui est fait
+
+`maquette/cintre-ay.html` (détail dans `docs/design/README.md`). L'interface réelle n'est pas touchée. Choix à valider par Ayman :
+
+1. Navigation : barre latérale sur ordinateur ; onglets en bas sur téléphone (Accueil, Garde-robe, Tenues, Calendrier, Moi) et « Ajouter » en haut. Le catalogue passe dans Moi.
+2. Garde-robe : une seule grille (ajout récent) avec une pastille du type sur chaque carte, au lieu du regroupement par type. Nouveau sous-titre : « Tout ce que tu as, et tout ce qui te fait envie. » (l'actuel parle encore du rangement).
+3. Accueil : la bande défilante des types est remplacée par des chips « Par type » ; la tenue météo devient le bloc principal.
+4. Fiche pièce : une page de lecture (photo, infos, coût par port, tenues) avec « Modifier », au lieu d'ouvrir directement le formulaire.
+5. Tenues : étoiles visibles sur la carte. Moi : listes au lieu de tuiles, pastille « Connecté ».
+6. Calendrier : points sur téléphone, noms des tenues sur ordinateur.
+7. Polices en local, teintes dérivées des jetons Ay sans en modifier aucun, textes d'exemple écrits pour la maquette.
 
 ## Pourquoi la garde-robe s'est vidée
 
