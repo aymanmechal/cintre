@@ -5,7 +5,7 @@ import {
   PIECE_COLOR_LABELS,
   PIECE_COLOR_SWATCHES,
 } from '../../../../entities/piece/constants/colors';
-import { buildEditPieceUrl } from '../../../../shared/routes';
+import { buildPieceUrl } from '../../../../shared/routes';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import { formatBrand } from '../../../../shared/utils/format';
 import { RISK_DESCRIPTIONS, RISK_ICONS, RISK_TITLES } from '../../constants/profile';
@@ -73,7 +73,7 @@ export function StyleProfileCard({ profile }: StyleProfileCardProps) {
         <ul className={styles.list}>
           {profile.favoritePieces.map(({ piece }) => (
             <li key={piece.id}>
-              <Link to={buildEditPieceUrl(piece.id)} className={styles.row}>
+              <Link to={buildPieceUrl(piece.id)} className={styles.row}>
                 <span className={styles.thumb}>
                   <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
                 </span>

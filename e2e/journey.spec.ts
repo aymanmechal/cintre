@@ -23,6 +23,7 @@ test('parcours complet : de l’ajout des pièces à la tenue portée', async ({
   await shelf.getByRole('button', { name: /Derby 10/ }).click();
   await page.getByLabel('Nom de la tenue').fill('Sortie du samedi');
   await page.getByRole('button', { name: 'Créer la tenue' }).click();
+  await page.getByRole('tab', { name: 'Mes tenues' }).click();
   await expect(page.getByRole('heading', { name: 'Sortie du samedi' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Calendrier' }).click();

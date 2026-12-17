@@ -37,7 +37,7 @@ test.describe('Calendrier', () => {
     await page.getByRole('button', { name: /^18/ }).click();
     await expect(page.getByRole('heading', { name: 'Que prévois-tu ?' })).toBeVisible();
     await page.getByRole('button', { name: 'Prévoir cette tenue' }).click();
-    await expect(page.getByText('Prévue')).toBeVisible();
+    await expect(page.getByText('Prévue', { exact: true })).toBeVisible();
 
     await page.reload();
     await expect(page.getByRole('button', { name: /^18/ })).toContainText('Sortie du samedi');

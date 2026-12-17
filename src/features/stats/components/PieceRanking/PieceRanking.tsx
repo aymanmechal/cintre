@@ -1,6 +1,6 @@
 import { CaretRightIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
-import { buildEditPieceUrl } from '../../../../shared/routes';
+import { buildPieceUrl } from '../../../../shared/routes';
 import { PieceImage } from '../../../../shared/ui/PieceImage/PieceImage';
 import { formatPrice } from '../../../../shared/utils/format';
 import type { PieceStat } from '../../types/stats';
@@ -28,7 +28,7 @@ export function PieceRanking({ title, emptyMessage, pieceStats }: PieceRankingPr
         <ol className={styles.list}>
           {pieceStats.map((stat, index) => (
             <li key={stat.item.piece.id}>
-              <Link className={styles.row} to={buildEditPieceUrl(stat.item.piece.id)}>
+              <Link className={styles.row} to={buildPieceUrl(stat.item.piece.id)}>
                 <span className={styles.rank} aria-hidden="true">
                   {index + 1}
                 </span>

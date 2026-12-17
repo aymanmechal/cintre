@@ -28,8 +28,8 @@ test('idées de tenues autour d’une couleur', async ({ page }) => {
 test('profil de style', async ({ page }) => {
   await seedStorage(page, { 'cintre.wardrobe': wardrobe, 'cintre.outfits': outfits });
 
-  await page.goto('/');
-  await page.getByRole('link', { name: /Mon profil de style/ }).click();
+  await page.goto('/moi');
+  await page.getByRole('link', { name: /Mon style/ }).click();
 
   await expect(page.getByRole('heading', { name: 'Mon profil de style' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Tes pièces fétiches' })).toBeVisible();

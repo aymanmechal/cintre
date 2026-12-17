@@ -16,7 +16,7 @@ test('bilan du mois et lookbook', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Mon bilan' })).toBeVisible();
   await expect(page.getByText('Cosy')).toBeVisible();
   await page.getByRole('button', { name: 'Cette année' }).click();
-  await expect(page.getByText('Pull chaud')).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'Pull chaud' })).toBeVisible();
   await expect(page.getByText(/ton vêtement le plus porté/)).toBeVisible();
 
   await page.getByRole('link', { name: 'Moi', exact: true }).click();

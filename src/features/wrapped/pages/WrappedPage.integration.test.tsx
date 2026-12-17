@@ -40,7 +40,7 @@ describe('Mon bilan', () => {
     const { user } = renderApp('/bilan', { wardrobe, outfits, wornLog });
 
     await user.click(screen.getByRole('link', { name: 'Pull rouge' }));
-    expect(screen.getByDisplayValue('Pull rouge')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Pull rouge' })).toBeInTheDocument();
   });
 
   it('invite à noter des tenues quand rien n’est porté', () => {

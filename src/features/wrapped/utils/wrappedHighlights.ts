@@ -10,7 +10,7 @@ import {
 } from '@phosphor-icons/react';
 import type { Wrapped } from '../types/wrapped';
 import { PIECE_COLOR_LABELS, PIECE_COLOR_SWATCHES } from '../../../entities/piece/constants/colors';
-import { ROUTES, buildEditPieceUrl } from '../../../shared/routes';
+import { ROUTES, buildPieceUrl } from '../../../shared/routes';
 import { formatPrice } from '../../../shared/utils/format';
 
 export interface WrappedHighlight {
@@ -41,7 +41,7 @@ export function buildWrappedHighlights(wrapped: Wrapped): WrappedHighlight[] {
         ? `ta paire la plus portée, ${formatTimes(topPair.wearCount)}`
         : 'ta paire la plus portée',
       value: topPair ? topPair.item.piece.title : NOTHING,
-      to: topPair ? buildEditPieceUrl(topPair.item.piece.id) : undefined,
+      to: topPair ? buildPieceUrl(topPair.item.piece.id) : undefined,
     },
     {
       icon: TShirtIcon,
@@ -49,7 +49,7 @@ export function buildWrappedHighlights(wrapped: Wrapped): WrappedHighlight[] {
         ? `ton vêtement le plus porté, ${formatTimes(topClothing.wearCount)}`
         : 'ton vêtement le plus porté',
       value: topClothing ? topClothing.item.piece.title : NOTHING,
-      to: topClothing ? buildEditPieceUrl(topClothing.item.piece.id) : undefined,
+      to: topClothing ? buildPieceUrl(topClothing.item.piece.id) : undefined,
     },
     {
       icon: StarIcon,

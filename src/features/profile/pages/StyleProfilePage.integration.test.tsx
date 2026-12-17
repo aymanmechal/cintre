@@ -33,7 +33,7 @@ describe('Mon profil de style', () => {
     expect(screen.getByText('Rouge')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Jean noir/ })).toHaveAttribute(
       'href',
-      '/garde-robe/2/modifier',
+      '/garde-robe/2',
     );
   });
 });

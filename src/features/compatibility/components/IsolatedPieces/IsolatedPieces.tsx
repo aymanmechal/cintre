@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ISOLATED_HINT, NO_ISOLATED_MESSAGE } from '../../constants/compatibility';
 import type { CompatibilityNode } from '../../types/compatibility';
-import { buildEditPieceUrl } from '../../../../shared/routes';
+import { buildPieceUrl } from '../../../../shared/routes';
 import styles from './IsolatedPieces.module.css';
 
 interface IsolatedPiecesProps {
@@ -20,7 +20,7 @@ export function IsolatedPieces({ nodes }: IsolatedPiecesProps) {
           <ul className={styles.list}>
             {nodes.map((node) => (
               <li key={node.item.piece.id}>
-                <Link className={styles.link} to={buildEditPieceUrl(node.item.piece.id)}>
+                <Link className={styles.link} to={buildPieceUrl(node.item.piece.id)}>
                   {node.item.piece.title}
                 </Link>
               </li>

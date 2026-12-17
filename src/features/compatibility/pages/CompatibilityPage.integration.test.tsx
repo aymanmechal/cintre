@@ -41,10 +41,7 @@ describe('Mes associations', () => {
       makeWardrobeItem({ id: 4, title: 'Baskets', pieceType: PieceType.Shoes }),
     ];
     renderApp('/associations', { wardrobe });
-    expect(screen.getByRole('link', { name: 'Jean' })).toHaveAttribute(
-      'href',
-      '/garde-robe/3/modifier',
-    );
+    expect(screen.getByRole('link', { name: 'Jean' })).toHaveAttribute('href', '/garde-robe/3');
     expect(screen.queryByText('Tes pièces indispensables')).not.toBeInTheDocument();
   });
 

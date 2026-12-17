@@ -32,6 +32,7 @@ test.describe('Ajouter, modifier, supprimer une pièce', () => {
 
     await page.getByRole('link', { name: 'Voir ma garde-robe' }).click();
     await page.getByRole('link', { name: 'Veste en jean', exact: true }).click();
+    await page.getByRole('link', { name: 'Modifier' }).click();
 
     await page.getByTestId('piece-title').fill('Veste rénovée');
     await page.getByRole('button', { name: 'Enregistrer' }).click();
