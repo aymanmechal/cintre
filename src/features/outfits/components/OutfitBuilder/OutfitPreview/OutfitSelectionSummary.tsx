@@ -17,7 +17,7 @@ export function OutfitSelectionSummary({ selectedItems }: OutfitSelectionSummary
   const missingItems = selectMissingItems(selectedItems);
 
   if (selectedItems.length === 0) {
-    return <p className={styles.hint}>Clique sur une pièce à droite pour commencer.</p>;
+    return <p className={styles.hint}>Choisis une pièce dans la liste pour commencer.</p>;
   }
 
   return (

@@ -5,6 +5,7 @@ import { OutfitsTabPanel } from '../OutfitsTabPanel/OutfitsTabPanel';
 import { OutfitsTabs } from '../OutfitsTabs/OutfitsTabs';
 import { OutfitsTab } from '../../constants/outfitsTab';
 import { useOutfitsTab } from '../../hooks/useOutfitsTab';
+import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import { MySharesPanel } from '../../../sharing/components/MySharesPanel/MySharesPanel';
 import { useCanShare } from '../../../sharing/hooks/useCanShare';
 import styles from './OutfitsWorkspace.module.css';
@@ -12,10 +13,11 @@ import styles from './OutfitsWorkspace.module.css';
 export function OutfitsWorkspace() {
   const canShare = useCanShare();
   const { activeTab, selectTab } = useOutfitsTab();
+  const { outfits } = useOutfits();
 
   return (
     <div className={styles.workspace}>
-      <OutfitsTabs activeTab={activeTab} onSelect={selectTab} />
+      <OutfitsTabs activeTab={activeTab} outfitCount={outfits.length} onSelect={selectTab} />
       <OutfitsTabPanel tab={OutfitsTab.Create} activeTab={activeTab}>
         <OutfitBuilder />
       </OutfitsTabPanel>

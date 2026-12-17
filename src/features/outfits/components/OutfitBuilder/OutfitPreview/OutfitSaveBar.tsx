@@ -1,6 +1,6 @@
 import { buildMissingPiecesHint } from '../../../../../entities/outfit/utils/outfits';
 import { Button } from '../../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize, ButtonVariant } from '../../../../../shared/ui/Button/buttonStyle';
 import { FormFeedback } from '../../../../../shared/ui/FormFeedback/FormFeedback';
 import { FeedbackTone } from '../../../../../shared/ui/FormFeedback/feedbackTone';
 import styles from './OutfitSaveBar.module.css';
@@ -25,6 +25,7 @@ export function OutfitSaveBar({
       <Button
         type="submit"
         variant={ButtonVariant.Primary}
+        size={ButtonSize.Large}
         className={styles.submit}
         disabled={isMissingPieces || isDuplicate}
         aria-describedby={isMissingPieces ? HINT_ID : undefined}
@@ -43,7 +44,7 @@ export function OutfitSaveBar({
       )}
       {hasJustSaved && (
         <FormFeedback tone={FeedbackTone.Success}>
-          Tenue créée, retrouve-la juste en dessous.
+          Tenue créée, retrouve-la dans Mes tenues.
         </FormFeedback>
       )}
     </div>

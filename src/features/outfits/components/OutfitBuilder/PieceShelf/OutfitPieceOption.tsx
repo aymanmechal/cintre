@@ -1,3 +1,4 @@
+import { CheckIcon } from '@phosphor-icons/react';
 import type { WardrobeItem } from '../../../../../entities/piece/types/wardrobe';
 import { PieceImage } from '../../../../../shared/ui/PieceImage/PieceImage';
 import { OwnershipTag } from '../../OwnershipTag/OwnershipTag';
@@ -22,12 +23,17 @@ export function OutfitPieceOption({ item, isSelected, onToggle }: OutfitPieceOpt
     >
       <span className={styles.media}>
         <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
-        <span className={styles.tag}>
-          <OwnershipTag status={item.status} />
-        </span>
       </span>
-      <span className={styles.brand}>{piece.brand}</span>
-      <span className={styles.title}>{piece.title}</span>
+      <span className={styles.tag}>
+        <OwnershipTag status={item.status} />
+      </span>
+      <span className={styles.check}>
+        <CheckIcon weight="bold" aria-hidden="true" />
+      </span>
+      <span className={styles.caption}>
+        <span className={styles.title}>{piece.title}</span>
+        {piece.brand && <span className={styles.brand}>{piece.brand}</span>}
+      </span>
     </button>
   );
 }

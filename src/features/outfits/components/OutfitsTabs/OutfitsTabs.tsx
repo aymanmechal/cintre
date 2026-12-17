@@ -2,17 +2,18 @@ import {
   OUTFITS_TABS,
   OUTFITS_TAB_LABELS,
   OUTFITS_TABS_LABEL,
-  type OutfitsTab,
+  OutfitsTab,
 } from '../../constants/outfitsTab';
 import { toOutfitsPanelId, toOutfitsTabId } from '../../utils/outfitsTab';
 import styles from './OutfitsTabs.module.css';
 
 interface OutfitsTabsProps {
   activeTab: OutfitsTab;
+  outfitCount: number;
   onSelect: (tab: OutfitsTab) => void;
 }
 
-export function OutfitsTabs({ activeTab, onSelect }: OutfitsTabsProps) {
+export function OutfitsTabs({ activeTab, outfitCount, onSelect }: OutfitsTabsProps) {
   return (
     <div className={styles.tabs} role="tablist" aria-label={OUTFITS_TABS_LABEL}>
       {OUTFITS_TABS.map((tab) => (
@@ -27,6 +28,11 @@ export function OutfitsTabs({ activeTab, onSelect }: OutfitsTabsProps) {
           onClick={() => onSelect(tab)}
         >
           {OUTFITS_TAB_LABELS[tab]}
+          {tab === OutfitsTab.List && outfitCount > 0 && (
+            <span className={styles.count} aria-hidden="true">
+              {outfitCount}
+            </span>
+          )}
         </button>
       ))}
     </div>

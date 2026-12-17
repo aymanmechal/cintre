@@ -4,14 +4,15 @@
   gap: var(--s-4);
   min-width: 0;
   padding: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
+  border-radius: var(--r-win);
   background: var(--surface);
 }
 
+.header {
+  display: grid;
+  gap: var(--s-3);
+}
+
 .title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
+  font-size: var(--title-sm);
 }

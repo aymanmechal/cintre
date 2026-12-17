@@ -14,7 +14,7 @@ import {
 } from '../constants/outfitImage';
 import type { Outfit } from '../types/outfit';
 import { buildOutfitImageLayout, fitContain } from './outfitImageLayout';
-import { formatPieceCount, formatPieceName } from '../../../shared/utils/format';
+import { formatPieceCount } from '../../../shared/utils/format';
 import type { WardrobeItem } from '../../piece/types/wardrobe';
 import { loadPhoto } from '../../../shared/photos/utils/photoStore';
 import type { Piece } from '../../piece/types/piece';
@@ -88,7 +88,7 @@ function drawTile(
   context.fillStyle = OUTFIT_IMAGE_INK;
   context.font = `600 ${CAPTION_FONT_SIZE}px ${OUTFIT_IMAGE_FONT}`;
   context.fillText(
-    fitText(context, formatPieceName(item.piece.title), size),
+    fitText(context, item.piece.title, size),
     x,
     y + size + OUTFIT_IMAGE_CAPTION_HEIGHT * 0.6,
   );

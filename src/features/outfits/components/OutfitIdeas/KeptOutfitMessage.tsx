@@ -1,3 +1,4 @@
+import { CheckCircleIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
 import { ROUTES } from '../../../../shared/routes';
 import styles from './KeptOutfitMessage.module.css';
@@ -11,7 +12,8 @@ export function KeptOutfitMessage({ outfitName }: KeptOutfitMessageProps) {
     <p className={styles.message} role="status">
       {outfitName && (
         <>
-          ✓ « {outfitName} » est dans tes tenues. <Link to={ROUTES.outfits}>Voir mes tenues</Link>
+          <CheckCircleIcon className={styles.icon} weight="fill" aria-hidden="true" />« {outfitName}{' '}
+          » est dans tes tenues. <Link to={ROUTES.outfits}>Voir mes tenues</Link>
         </>
       )}
     </p>

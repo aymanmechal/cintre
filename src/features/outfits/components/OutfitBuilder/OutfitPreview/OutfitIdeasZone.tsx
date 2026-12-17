@@ -16,10 +16,12 @@ export function OutfitIdeasZone({ pieceIds, hasNoRandomIdea, onRandom }: OutfitI
       <h3 id="outfit-ideas-title" className={styles.title}>
         Besoin d’idées ?
       </h3>
-      <RandomOutfitButton hasNoIdea={hasNoRandomIdea} onClick={onRandom} />
-      <StylistLink />
-      <KeepPiecesLink pieceIds={pieceIds} />
-      <ColorIdeasPicker />
+      <div className={styles.actions}>
+        <RandomOutfitButton hasNoIdea={hasNoRandomIdea} onClick={onRandom} />
+        <StylistLink />
+        <KeepPiecesLink pieceIds={pieceIds} />
+        <ColorIdeasPicker />
+      </div>
     </section>
   );
 }

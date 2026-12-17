@@ -1,3 +1,4 @@
+import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react';
 import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { ShareOutfitsButton } from '../../../sharing/components/ShareOutfitsButton/ShareOutfitsButton';
@@ -25,30 +26,24 @@ export function OutfitCardMenu({
   onToggleCompare,
 }: OutfitCardMenuProps) {
   const canShare = useCanShare();
+  const label = `Plus d’actions pour la tenue ${outfit.name}`;
 
   return (
     <details className={styles.menu}>
-      <summary
-        className={styles.summary}
-        aria-label={`Plus d’actions pour la tenue ${outfit.name}`}
-      >
-        ⋯
+      <summary className={styles.summary} aria-label={label} title="Plus d’actions">
+        <DotsThreeIcon weight="bold" aria-hidden="true" />
       </summary>
       <div className={styles.content}>
         <OutfitOccasionField outfit={outfit} />
         <OutfitNotes outfit={outfit} />
         <div className={styles.exports}>
-          <OutfitImageButton
-            outfit={outfit}
-            outfitItems={outfitItems}
-            className={styles.exportButton}
-          />
+          <OutfitImageButton outfit={outfit} outfitItems={outfitItems} />
           {canShare && (
             <ShareOutfitsButton
               entries={[{ outfit, items: outfitItems }]}
+              icon={ShareNetworkIcon}
               label="Partager"
               accessibleLabel={`Partager la tenue ${outfit.name}`}
-              className={styles.exportButton}
             />
           )}
         </div>

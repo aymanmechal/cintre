@@ -25,7 +25,7 @@ describe('Page de partage', () => {
     expect(screen.getByRole('img', { name: 'Tenue Brunch' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Trop stylé/ }));
     expect(sendVote).toHaveBeenCalledWith('abc', 'fire');
-    expect(screen.getByText('Merci pour ton avis 💛')).toBeInTheDocument();
+    expect(screen.getByText('Merci pour ton avis')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /J’adore/ })).toBeDisabled();
   });
 

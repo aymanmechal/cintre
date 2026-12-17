@@ -6,7 +6,7 @@ export function NoOutfits() {
     <EmptyState
       icon={CoatHangerIcon}
       title="Aucune tenue pour l’instant"
-      message="Choisis au moins deux pièces au-dessus pour créer ta première tenue."
+      message="Choisis au moins deux pièces dans l’onglet Créer pour faire ta première tenue."
     />
   );
 }

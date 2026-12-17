@@ -1,3 +1,4 @@
+import { CaretDownIcon, PaletteIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
 import {
   PIECE_COLOR_LABELS,
@@ -15,7 +16,11 @@ export function ColorIdeasPicker() {
 
   return (
     <details className={styles.picker}>
-      <summary className={styles.summary}>🎨 Une tenue autour d’une couleur</summary>
+      <summary className={styles.summary}>
+        <PaletteIcon aria-hidden="true" />
+        Une tenue autour d’une couleur
+        <CaretDownIcon className={styles.caret} aria-hidden="true" />
+      </summary>
       <ul className={styles.colors}>
         {colors.map((color) => (
           <li key={color}>

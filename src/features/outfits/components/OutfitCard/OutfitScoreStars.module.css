@@ -1,0 +1,10 @@
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--accent-ink);
+  font-size: 14px;
+}
+
+.off {
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+}

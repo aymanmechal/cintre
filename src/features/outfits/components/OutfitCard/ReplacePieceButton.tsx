@@ -1,3 +1,4 @@
+import { ArrowsClockwiseIcon } from '@phosphor-icons/react';
 import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import {
@@ -30,7 +31,7 @@ export function ReplacePieceButton({ outfit, item }: ReplacePieceButtonProps) {
         updateOutfit(replacePieceInOutfit(outfit, item.piece.id, replacement.piece.id))
       }
     >
-      <span aria-hidden="true">↻</span>
+      <ArrowsClockwiseIcon aria-hidden="true" />
     </button>
   );
 }

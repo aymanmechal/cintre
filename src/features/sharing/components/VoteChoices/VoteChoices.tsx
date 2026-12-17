@@ -1,4 +1,5 @@
 import type { VoteChoice } from '../../types/sharing';
+import { VoteChoiceIcon } from './VoteChoiceIcon';
 import styles from './VoteChoices.module.css';
 
 interface VoteChoicesProps {
@@ -19,11 +20,9 @@ export function VoteChoices({ choices, counts, hasVoted, onVote }: VoteChoicesPr
             disabled={hasVoted}
             onClick={() => onVote(choice.value)}
           >
-            <span className={styles.emoji} aria-hidden="true">
-              {choice.emoji}
-            </span>
+            <VoteChoiceIcon choice={choice.value} />
             <span>{choice.label}</span>
-            <strong className={styles.count}>{counts[choice.value] ?? 0}</strong>
+            <span className={styles.count}>{counts[choice.value] ?? 0}</span>
           </button>
         </li>
       ))}

@@ -9,13 +9,9 @@ interface MissingPiecesListProps {
 
 export function MissingPiecesList({ missingItems }: MissingPiecesListProps) {
   return (
-    <div className={styles.missing}>
-      <p className={styles.label}>À obtenir · {formatPrice(sumPrices(missingItems))}</p>
-      <ul className={styles.list}>
-        {missingItems.map((item) => (
-          <li key={item.piece.id}>{item.piece.title}</li>
-        ))}
-      </ul>
-    </div>
+    <p className={styles.missing}>
+      <b className={styles.label}>À obtenir · {formatPrice(sumPrices(missingItems))}</b>
+      {missingItems.map((item) => ` · ${item.piece.title}`)}
+    </p>
   );
 }

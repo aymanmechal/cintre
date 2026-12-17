@@ -44,7 +44,7 @@ describe('Partager une tenue', () => {
       outfits: [makeOutfit({ name: 'Brunch', pieceIds: [1] })],
     });
     await openMyOutfitsTab(user);
-    await user.click(await screen.findByText('🔗 Mes tenues partagées'));
+    await user.click(await screen.findByText('Mes tenues partagées'));
     expect(fetchMyShares).toHaveBeenCalled();
     await user.click(await screen.findByRole('button', { name: 'Arrêter le partage de Brunch' }));
     expect(

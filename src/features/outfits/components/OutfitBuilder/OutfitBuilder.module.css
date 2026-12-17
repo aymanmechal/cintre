@@ -1,12 +1,12 @@
 .builder {
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
   align-items: start;
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
-@media (max-width: 900px) {
+@media (min-width: 900px) {
   .builder {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    gap: var(--s-5);
   }
 }

@@ -1,25 +1,32 @@
+/* Largeur réglable par le parent : --thumb-size (100 % dans une grille). */
 .thumbnail {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
-  width: 96px;
+  display: grid;
+  gap: 4px;
+  width: var(--thumb-size, 96px);
+  min-width: 0;
 }
 
 .media {
   display: block;
   overflow: hidden;
-  border-radius: var(--r-card);
+  border-radius: var(--r-ctl);
   background: var(--pedestal);
 }
 
+.media img {
+  padding: 12%;
+}
+
 .thumbnail[data-status='wanted'] .media {
-  outline: 2px dashed var(--accent-ink);
-  outline-offset: 2px;
+  outline: 1.5px dashed var(--accent-ink);
+  outline-offset: -1.5px;
 }
 
 .caption {
   overflow: hidden;
-  font-size: 0.75rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.3;
   white-space: nowrap;
   text-overflow: ellipsis;
 }

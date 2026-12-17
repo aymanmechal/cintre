@@ -128,7 +128,6 @@ describe('Tenues : menu de la carte', () => {
   it('replie les actions et les montre après clic sur le menu', async () => {
     const { user } = renderApp('/tenues', { wardrobe: WARDROBE, outfits: [OUTFIT] });
     await openMyOutfitsTab(user);
-    expect(outfitMenuSummary('Sortie')).toHaveTextContent('⋯');
     expect(outfitMenuSummary('Sortie').closest('details')).not.toHaveAttribute('open');
     expect(screen.getByRole('button', { name: 'Supprimer la tenue Sortie' })).not.toBeVisible();
 

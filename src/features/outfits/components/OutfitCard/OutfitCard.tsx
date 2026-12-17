@@ -1,9 +1,12 @@
 import type { Outfit } from '../../../../entities/outfit/types/outfit';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
+import { OCCASION_LABELS } from '../../../../entities/outfit/constants/occasions';
 import { getOutfitReadiness, selectMissingItems } from '../../../../entities/outfit/utils/outfits';
+import { Badge } from '../../../../shared/ui/Badge/Badge';
 import { MissingPiecesList } from './MissingPiecesList';
 import { OutfitCardMenu } from './OutfitCardMenu';
 import { OutfitPieceThumbnail } from '../../../../entities/outfit/components/OutfitPieceThumbnail/OutfitPieceThumbnail';
+import { OutfitScoreStars } from './OutfitScoreStars';
 import { ReplacePieceButton } from './ReplacePieceButton';
 import { OutfitHarmony } from '../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import { OutfitReadinessBadge } from '../OutfitReadinessBadge/OutfitReadinessBadge';
@@ -34,21 +37,27 @@ export function OutfitCard({
       </header>
       <ul className={styles.pieces}>
         {outfitItems.map((item) => (
-          <li key={item.piece.id}>
+          <li key={item.piece.id} className={styles.piece}>
             <OutfitPieceThumbnail item={item} />
-            <ReplacePieceButton outfit={outfit} item={item} />
+            <span className={styles.replace}>
+              <ReplacePieceButton outfit={outfit} item={item} />
+            </span>
           </li>
         ))}
       </ul>
       <OutfitHarmony items={outfitItems} />
       {missingItems.length > 0 && <MissingPiecesList missingItems={missingItems} />}
-      <OutfitCardMenu
-        outfit={outfit}
-        outfitItems={outfitItems}
-        isCompared={isCompared}
-        canCompare={canCompare}
-        onToggleCompare={onToggleCompare}
-      />
+      <footer className={styles.footer}>
+        {outfit.occasion && <Badge label={OCCASION_LABELS[outfit.occasion]} />}
+        <OutfitScoreStars score={outfit.score} />
+        <OutfitCardMenu
+          outfit={outfit}
+          outfitItems={outfitItems}
+          isCompared={isCompared}
+          canCompare={canCompare}
+          onToggleCompare={onToggleCompare}
+        />
+      </footer>
     </article>
   );
 }

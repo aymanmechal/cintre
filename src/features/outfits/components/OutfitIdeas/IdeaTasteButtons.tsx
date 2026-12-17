@@ -1,3 +1,4 @@
+import { ThumbsDownIcon, ThumbsUpIcon } from '@phosphor-icons/react';
 import styles from './IdeaTasteButtons.module.css';
 
 interface IdeaTasteButtonsProps {
@@ -8,7 +9,7 @@ interface IdeaTasteButtonsProps {
 
 export function IdeaTasteButtons({ isLiked, onToggleLike, onDislike }: IdeaTasteButtonsProps) {
   return (
-    <>
+    <span className={styles.tastes}>
       <button
         type="button"
         className={styles.taste}
@@ -16,7 +17,7 @@ export function IdeaTasteButtons({ isLiked, onToggleLike, onDislike }: IdeaTaste
         aria-pressed={isLiked}
         onClick={onToggleLike}
       >
-        👍
+        <ThumbsUpIcon weight={isLiked ? 'fill' : 'regular'} aria-hidden="true" />
       </button>
       <button
         type="button"
@@ -24,8 +25,8 @@ export function IdeaTasteButtons({ isLiked, onToggleLike, onDislike }: IdeaTaste
         aria-label="Pas pour moi, masquer cette idée"
         onClick={onDislike}
       >
-        👎
+        <ThumbsDownIcon aria-hidden="true" />
       </button>
-    </>
+    </span>
   );
 }

@@ -1,5 +1,8 @@
+import { HeartIcon, LinkBreakIcon } from '@phosphor-icons/react';
 import { Link, useParams } from 'react-router';
 import { ROUTES } from '../../../shared/routes';
+import { ButtonLink } from '../../../shared/ui/Button/ButtonLink';
+import { ButtonVariant } from '../../../shared/ui/Button/buttonStyle';
 import { formatPageTitle } from '../../../shared/utils/format';
 import { SharedLooks } from '../components/SharedLooks/SharedLooks';
 import { VoteChoices } from '../components/VoteChoices/VoteChoices';
@@ -11,8 +14,15 @@ import styles from './SharedOutfitPage.module.css';
 function SharedOutfitContent({ shareId }: { shareId: string }) {
   const { status, shared, hasVoted, vote } = useSharedOutfit(shareId);
 
-  if (status === SharedPageStatus.Loading) return <p>Un instant…</p>;
-  if (shared === null) return <h1 className={styles.title}>Ce lien n’existe plus 🙈</h1>;
+  if (status === SharedPageStatus.Loading) return <p className={styles.question}>Un instant…</p>;
+  if (shared === null) {
+    return (
+      <div className={styles.missing}>
+        <LinkBreakIcon className={styles.missingIcon} weight="duotone" aria-hidden="true" />
+        <h1 className={styles.title}>Ce lien n’existe plus</h1>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -28,7 +38,12 @@ function SharedOutfitContent({ shareId }: { shareId: string }) {
         hasVoted={hasVoted}
         onVote={vote}
       />
-      {hasVoted && <p className={styles.thanks}>Merci pour ton avis 💛</p>}
+      {hasVoted && (
+        <p className={styles.thanks}>
+          <HeartIcon weight="fill" aria-hidden="true" />
+          Merci pour ton avis
+        </p>
+      )}
     </>
   );
 }
@@ -42,9 +57,9 @@ export function SharedOutfitPage() {
         Cintré
       </Link>
       <SharedOutfitContent shareId={id} />
-      <Link to={ROUTES.home} className={styles.cta}>
+      <ButtonLink to={ROUTES.home} variant={ButtonVariant.Primary} className={styles.cta}>
         Crée ta garde-robe sur Cintré
-      </Link>
+      </ButtonLink>
     </main>
   );
 }

@@ -7,9 +7,10 @@
 
 .message {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
+/* Reste dans l’arbre d’accessibilité pour annoncer le prochain message. */
 .message:empty {
-  display: none;
+  position: absolute;
 }

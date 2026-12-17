@@ -15,7 +15,7 @@ interface OutfitIdeasViewProps {
 
 export function OutfitIdeasView({ ideas, subtitle }: OutfitIdeasViewProps) {
   return (
-    <>
+    <div className={styles.view}>
       <PageHeader title="Idées de tenues" subtitle={subtitle} />
       <KeptOutfitMessage outfitName={ideas.keptOutfitName} />
       {ideas.visibleIdeas.length === 0 ? (
@@ -40,6 +40,6 @@ export function OutfitIdeasView({ ideas, subtitle }: OutfitIdeasViewProps) {
           Encore des idées
         </Button>
       )}
-    </>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
+import { ShuffleIcon } from '@phosphor-icons/react';
 import { Button } from '../../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize } from '../../../../../shared/ui/Button/buttonStyle';
 import styles from './RandomOutfitButton.module.css';
 
 interface RandomOutfitButtonProps {
@@ -9,13 +10,14 @@ interface RandomOutfitButtonProps {
 
 export function RandomOutfitButton({ hasNoIdea, onClick }: RandomOutfitButtonProps) {
   return (
-    <div className={styles.wrapper}>
-      <Button variant={ButtonVariant.Quiet} onClick={onClick}>
-        🎲 Tenue aléatoire
+    <>
+      <Button size={ButtonSize.Small} onClick={onClick}>
+        <ShuffleIcon aria-hidden="true" />
+        Tenue aléatoire
       </Button>
       <p className={styles.message} role="status">
         {hasNoIdea && 'Pas assez de pièces disponibles pour une idée.'}
       </p>
-    </div>
+    </>
   );
 }

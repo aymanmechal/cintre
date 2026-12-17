@@ -23,7 +23,7 @@ const wardrobe = [
 describe('Tenue autour d’une couleur', () => {
   it('propose les couleurs de la garde-robe puis des idées', async () => {
     const { user } = renderApp('/tenues', { wardrobe });
-    await user.click(await screen.findByText('🎨 Une tenue autour d’une couleur'));
+    await user.click(await screen.findByText('Une tenue autour d’une couleur'));
     await user.click(screen.getByRole('link', { name: 'Rouge' }));
     expect(await screen.findByText('Des tenues construites autour du rouge')).toBeInTheDocument();
     expect(screen.getByText('Haut rouge')).toBeInTheDocument();

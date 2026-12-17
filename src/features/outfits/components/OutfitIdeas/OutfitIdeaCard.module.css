@@ -1,21 +1,26 @@
 .card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-5);
+  gap: var(--s-4);
   height: 100%;
-  padding: var(--s-5);
-  border: 1px solid var(--line);
+  padding: var(--s-4);
   border-radius: var(--r-card);
   background: var(--surface);
+  transition: box-shadow var(--dur-mid) var(--ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-2);
 }
 
 .pieces {
+  --thumb-size: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-2);
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-4);
 }
 
 .actions {
@@ -24,4 +29,6 @@
   align-items: center;
   gap: var(--s-2);
   margin-top: auto;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
 }

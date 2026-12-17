@@ -1,0 +1,29 @@
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px 2px 4px;
+  border-radius: var(--r-pill);
+  background: var(--sunk);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry > svg {
+  margin-left: 4px;
+  font-size: 16px;
+}
+
+.none {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

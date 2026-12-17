@@ -1,5 +1,4 @@
 .workspace {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-7);
+  display: grid;
+  gap: var(--s-5);
 }

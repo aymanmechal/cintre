@@ -7,5 +7,5 @@ interface ClearSlotButtonProps {
 }
 
 export function ClearSlotButton({ pieceTitle, onClear }: ClearSlotButtonProps) {
-  return <IconButton icon={XIcon} label={`Retirer ${pieceTitle}`} onClick={onClear} />;
+  return <IconButton icon={XIcon} label={`Retirer ${pieceTitle}`} onClick={onClear} isSmall />;
 }

@@ -1,3 +1,4 @@
+import { CaretDownIcon, SparkleIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
 import { useOutfits } from '../../../../entities/outfit/context/useOutfits';
 import { selectOrphanItems } from '../../../../entities/outfit/utils/combinations';
@@ -14,13 +15,17 @@ export function OrphanPieces() {
 
   return (
     <details className={styles.details}>
-      <summary className={styles.summary}>Pièces sans tenue ({orphanItems.length})</summary>
+      <summary className={styles.summary}>
+        Pièces sans tenue ({orphanItems.length})
+        <CaretDownIcon className={styles.caret} aria-hidden="true" />
+      </summary>
       <p className={styles.message}>Elles ne sont dans aucune tenue. Trouve-leur une idée !</p>
       <ul className={styles.list}>
         {orphanItems.map((item) => (
           <li key={item.piece.id}>
             <Link className={styles.link} to={buildOutfitIdeasUrl(item.piece.id)}>
-              ✨ {item.piece.title}
+              <SparkleIcon aria-hidden="true" />
+              {item.piece.title}
             </Link>
           </li>
         ))}

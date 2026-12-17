@@ -28,14 +28,16 @@ export function PieceShelf({
 
   return (
     <section className={styles.shelf} aria-labelledby="piece-shelf-title">
-      <h3 id="piece-shelf-title" className={styles.title}>
-        {OUTFIT_SLOT_PROMPTS[activeSlot]}
-      </h3>
-      <SlotTabs
-        activeSlot={activeSlot}
-        countOfSlot={(slot) => selectItemsForSlot(items, slot).length}
-        onSelect={onSelectSlot}
-      />
+      <div className={styles.header}>
+        <h3 id="piece-shelf-title" className={styles.title}>
+          {OUTFIT_SLOT_PROMPTS[activeSlot]}
+        </h3>
+        <SlotTabs
+          activeSlot={activeSlot}
+          countOfSlot={(slot) => selectItemsForSlot(items, slot).length}
+          onSelect={onSelectSlot}
+        />
+      </div>
       {shelfItems.length === 0 ? (
         <EmptyShelf slot={activeSlot} />
       ) : (

@@ -1,17 +1,19 @@
 import {
   OUTFIT_READINESS_LABELS,
-  type OutfitReadiness,
+  OutfitReadiness,
 } from '../../../../entities/outfit/constants/outfits';
-import styles from './OutfitReadinessBadge.module.css';
+import { Badge } from '../../../../shared/ui/Badge/Badge';
+import { BadgeTone } from '../../../../shared/ui/Badge/badgeTone';
+
+const READINESS_TONES: Record<OutfitReadiness, BadgeTone> = {
+  [OutfitReadiness.Ready]: BadgeTone.Mint,
+  [OutfitReadiness.Goal]: BadgeTone.Accent,
+};
 
 interface OutfitReadinessBadgeProps {
   readiness: OutfitReadiness;
 }
 
 export function OutfitReadinessBadge({ readiness }: OutfitReadinessBadgeProps) {
-  return (
-    <span className={`${styles.badge} ${styles[readiness]}`}>
-      {OUTFIT_READINESS_LABELS[readiness]}
-    </span>
-  );
+  return <Badge label={OUTFIT_READINESS_LABELS[readiness]} tone={READINESS_TONES[readiness]} />;
 }

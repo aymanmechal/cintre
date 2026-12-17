@@ -7,6 +7,7 @@ import {
   selectSlotItems,
   toPieceIds,
 } from '../../../../../entities/outfit/utils/outfits';
+import { BadgeTone } from '../../../../../shared/ui/Badge/badgeTone';
 import { TextField } from '../../../../../shared/ui/Form/TextField';
 import { OutfitHarmony } from '../../../../../entities/outfit/components/OutfitHarmony/OutfitHarmony';
 import { OutfitIdeasZone } from './OutfitIdeasZone';
@@ -48,15 +49,17 @@ export function OutfitPreview({ items, builder }: OutfitPreviewProps) {
         ))}
       </ul>
       <OutfitSelectionSummary selectedItems={selectedItems} />
-      <OutfitHarmony items={selectedItems} />
-      <TextField
-        id="outfit-name"
-        label="Nom de la tenue"
-        value={builder.name}
-        placeholder={builder.defaultName}
-        onChange={builder.changeName}
-      />
-      <OutfitMoreOptions occasion={builder.occasion} onChangeOccasion={builder.changeOccasion} />
+      <OutfitHarmony items={selectedItems} badgeTone={BadgeTone.Accent} />
+      <div className={styles.fields}>
+        <TextField
+          id="outfit-name"
+          label="Nom de la tenue"
+          value={builder.name}
+          placeholder={builder.defaultName}
+          onChange={builder.changeName}
+        />
+        <OutfitMoreOptions occasion={builder.occasion} onChangeOccasion={builder.changeOccasion} />
+      </div>
       <OutfitSaveBar
         missingPieceCount={builder.missingPieceCount}
         isDuplicate={builder.isDuplicate}

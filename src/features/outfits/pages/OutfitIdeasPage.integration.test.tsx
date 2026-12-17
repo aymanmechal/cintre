@@ -28,7 +28,7 @@ function ideaCards(): HTMLElement[] {
 describe('Idées de tenues autour d’une pièce', () => {
   it('propose une tenue avec chaque bas disponible', () => {
     renderApp('/tenues/idees/1', { wardrobe: WARDROBE });
-    expect(screen.getByText('Autour de « CHEMISE LIN »')).toBeInTheDocument();
+    expect(screen.getByText('Autour de « Chemise lin »')).toBeInTheDocument();
     expect(ideaCards()).toHaveLength(2);
   });
 
@@ -66,7 +66,7 @@ describe('Pièces sans tenue', () => {
     await openMyOutfitsTab(user);
     await user.click(screen.getByText('Pièces sans tenue (1)'));
     await user.click(screen.getByRole('link', { name: /Chino beige/ }));
-    expect(screen.getByText('Autour de « CHINO BEIGE »')).toBeInTheDocument();
+    expect(screen.getByText('Autour de « Chino beige »')).toBeInTheDocument();
   });
 });
 
@@ -75,7 +75,7 @@ describe('Fiche pièce : tenues et idées', () => {
     const outfit = makeOutfit({ pieceIds: [1, 2] });
     renderApp('/garde-robe/1/modifier', { wardrobe: WARDROBE, outfits: [outfit] });
     expect(screen.getByText('Dans 1 tenue. Encore 1 idée avec ce que tu as.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '✨ Voir les idées' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Voir les idées/ })).toHaveAttribute(
       'href',
       '/tenues/idees/1',
     );
