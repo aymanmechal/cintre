@@ -1,6 +1,6 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production, lot 8 fait sur la branche locale `lot8`. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 17 décembre 2026, lots 1 à 8 faits et en production. Le plan complet est dans `PLAN.md`.
 
 ## Où on en est
 
@@ -12,11 +12,11 @@ Dernière mise à jour : 17 décembre 2026, lots 5, 6 et 7 en production, lot 8 
 - **Lot 6, backend : fait et en production** (fusionné dans `main`, branche `lot6` supprimée).
 - **Lot 7, interface Ay : fait et en production** (commits `333acbe` à `db616a3`, déployé le 17/12/2026).
 - **Lot 5, synchro v2 : fait et en production** (commits `b0fc3e2` à `5577d7d`). Données des 5 comptes migrées le 17/12/2026 et comparées élément par élément (`docs/runbooks/migrer-synchro-v2.md`).
-- **Lot 8, performance et CI : fait sur la branche locale `lot8`, pas encore poussé.**
+- **Lot 8, performance et CI : fait et en production** (commit `7a128e1`). Premier passage de la CI vert (checks et E2E). Service worker vérifié en ligne : 111 fichiers en cache, l'app s'ouvre hors ligne.
 
 ## Lot 8 : ce qui est fait
 
-Branche locale `lot8` (depuis `b457724`), pas encore poussée. Détail : `docs/architecture/performance.md` et `docs/runbooks/ci.md`.
+En production depuis le 17/12/2026. Détail : `docs/architecture/performance.md` et `docs/runbooks/ci.md`.
 
 - **Poids** : supabase-js chargé à part (`getSupabase()`). JS principal de 606,5 kB à 392,0 kB (176,8 à 121,8 kB gzip) ; supabase-js fait 214,4 kB (55,2 kB gzip) à part. Avec un compte, il est quand même chargé au démarrage : le total ne baisse pas, mais le premier affichage a 35 % de JS en moins à lire.
 - **Service worker** : écrit au build depuis `src/app/sw.js`, un cache par version. Il met en cache tous les fichiers du build à l'installation (sauf le moteur de détourage) et efface les caches des anciennes versions. Avant, `cintre-v1` gardait les fichiers de toutes les versions. Vérifié dans Chromium : 111 fichiers en cache, l'app s'ouvre hors ligne.
