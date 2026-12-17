@@ -9,7 +9,7 @@ test('mes associations : pièces indispensables et liens', async ({ page }) => {
     ],
   });
 
-  await page.goto('/');
+  await page.goto('/moi');
   await page.getByRole('link', { name: /Mes associations/ }).click();
   await expect(page.getByRole('heading', { name: 'Mes associations', level: 1 })).toBeVisible();
   await expect(page.getByText('Tes pièces indispensables')).toBeVisible();
