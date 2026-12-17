@@ -1,0 +1,23 @@
+# Accueil, navigation et réglages
+
+Dossiers : `home`, `me`, `shops`, `demo`, `theme`, plus `src/app/layout/` et `src/shared/pwa/`.
+
+| Route        | Page        | V1  |
+| ------------ | ----------- | --- |
+| `/`          | `HomePage`  | oui |
+| `/catalogue` | `ShopsPage` | oui |
+| `/moi`       | `MePage`    | oui |
+
+## Ce que ça fait
+
+- En-tête : logo, menu principal (Ma garde-robe, Mes tenues, Calendrier, Catalogue, Moi), bouton thème, bouton Ajouter. Pied de page : indicateur d'enregistrement.
+- Accueil : carte météo, chiffres rapides, pièces « À ressortir cette semaine ». La carte du mode démo est masquée en V1 (`Demo`).
+- Page Moi : liens vers Mon style, Mes chiffres, Mon bilan, Mon lookbook (et Associations, Styliste, Valise quand ils sont visibles), puis Mon compte, Archives, Corbeille (et Sauvegarde). Bouton d'installation de l'app quand le navigateur le permet. Liens dans `me/constants/meLinks.ts`.
+- Catalogue (`shops`) : 18 boutiques qui ouvrent le site de l'enseigne. Icônes par le service de favicons de Google, lettre en secours.
+- Démo (`demo`, masquée) : 9 pièces fictives (id négatifs) et des tenues `demo-outfit-*`, retirables en un clic.
+- Thème clair ou sombre (`theme`), gardé dans `cintre.theme`.
+- PWA : `public/manifest.webmanifest` et `public/sw.js`, enregistré en production seulement. Changer `CACHE_NAME` dans `sw.js` force une purge du cache.
+
+## Fonctions visibles en V1
+
+`src/shared/constants/features.ts` : Catalogue, Garde-robe, Tenues, Calendrier, Chiffres, Bilan, Lookbook, Profil de style, Compte, Moi. Masquées : Valise, Associations, Styliste, Sauvegarde, Démo. Voir `docs/architecture/decisions.md`.

@@ -33,8 +33,7 @@ Ordre : 1, puis 2 et 3 en parallèle, puis 4, puis 5 et 6, puis 7, puis 8.
 
 ## Problèmes connus à traiter
 
-- **Cycles entre features :** `auth` et `sync`, `calendar` et `suitcase`, `outfits` et `sharing`. `piece-form` dépend de cinq autres features. (Lot 4)
-- **Docs fausses :** le README annonce « pas de compte, pas de serveur, aucune variable d'environnement ». `docs/FONCTIONS.md` est une archive en partie dépassée. (Lot 2)
+- **Cycles entre features :** `auth` et `sync`, `calendar` et `suitcase`, `outfits` et `sharing`. Ensemble ils forment une boucle de 8 features ; couper `outfits→sharing`, `auth→sync` et `calendar→suitcase` les supprime toutes. `piece-form` dépend de cinq autres features. (Lot 4)
 - **Fonctions Gemini** (`supabase/functions`) : appelables sans compte ni quota ; `recognize` ignore le type « vestes ». (Lot 6)
 - **Votes de partage :** `look_votes` accepte des insertions anonymes illimitées. (Lot 6)
 - **Pas de CI** ni de `.env.example`. (Lots 6 et 8)

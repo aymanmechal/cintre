@@ -1,0 +1,48 @@
+# Modèle de données
+
+## Sur l'appareil
+
+Tout passe par `src/shared/utils/storage.ts` (JSON dans `localStorage`). Une écriture ratée (quota plein, navigation privée) s'affiche dans le pied de page (`SaveIndicator`).
+
+| Clé `localStorage`    | Contenu                                        | Feature    | Dans le cloud |
+| --------------------- | ---------------------------------------------- | ---------- | ------------- |
+| `cintre.wardrobe`     | pièces (`WardrobeItem[]`)                      | `wardrobe` | oui           |
+| `cintre.trash`        | corbeille (`TrashedItem[]`), purgée après 30 j | `wardrobe` | oui           |
+| `cintre.archive`      | pièces vendues ou données (`ArchivedItem[]`)   | `wardrobe` | oui           |
+| `cintre.outfits`      | tenues (`Outfit[]`)                            | `outfits`  | oui           |
+| `cintre.wornlog`      | calendrier (`WornEntry[]`)                     | `calendar` | oui           |
+| `cintre.tastes`       | 👍/👎 sur les idées (`liked`, `disliked`)      | `outfits`  | oui           |
+| `cintre.snapshots`    | copies avant écrasement (8 max, par compte)    | `sync`     | non           |
+| `cintre.budget`       | budget du mois                                 | `stats`    | non           |
+| `cintre.suitcase`     | voyage et pièces cochées                       | `suitcase` | non           |
+| `cintre.weatherPlace` | lieu choisi pour la météo                      | `weather`  | non           |
+| `cintre.votedShares`  | partages déjà votés                            | `sharing`  | non           |
+| `cintre.theme`        | clair ou sombre                                | `theme`    | non           |
+
+Photos : IndexedDB, base `cintre-photos`, magasin `photos`. Clé = identifiant de photo (`crypto.randomUUID()`), valeur = data URL (JPEG de 800 px maximum, ou WebP transparent après détourage). Code : `src/shared/photos/`.
+
+## Les types principaux
+
+- `Piece` (`src/shared/pieces/types/piece.ts`) : `id` (nombre), `title`, `brand`, `pieceType`, `price`, `thumbnail`, `photoId`, `extraPhotoIds` (3 max), `color`, `secondaryColor`, `season`, `size`, `material`, `boughtOn`, `productUrl`, `isFavorite`, `tags`.
+- `WardrobeItem` : `piece`, `status` (`owned` « Je l'ai » ou `wanted` « Envie »), `availability` (masquée à l'écran par `SHOW_AVAILABILITY = false`), `lastWornOn`.
+- `TrashedItem` = `item` + `deletedOn`. `ArchivedItem` = `item` + `reason` (`vendue`, `donnee`) + `archivedOn`.
+- `Outfit` : `id` (UUID), `name`, `pieceIds`, `note`, `score`, `occasion`.
+- `WornEntry` : `id` (UUID), `date` (`AAAA-MM-JJ`), `outfitId`. Date passée = portée, date future = prévue.
+
+Identifiants des pièces : `-Date.now()` pour une pièce créée (`piece-form/utils/customPiece.ts`), négatifs aussi pour la démo. D'anciennes pièces ont un id positif. Les tenues citent les pièces par `id` : une pièce disparue rend la tenue incomplète.
+
+## Lecture des données
+
+- `parseWardrobe`, `parseTrash`, `parseArchive` (`wardrobe/utils/wardrobeStorage.ts`) gardent une pièce seulement si `id` et `price` sont des nombres, `title` un texte, `pieceType` connu et `status` connu. Le reste est écarté sans message. C'est ce qui a vidé la garde-robe d'Ayman (voir `CURRENT.md`).
+- `toPiece` (`shared/pieces/utils/pieceMigration.ts`) complète les anciens formats de pièce.
+- Le type `vestes` existe dans l'app mais pas dans la fonction `recognize`.
+
+## Format de sauvegarde (aussi utilisé par le cloud)
+
+`src/features/backup/` : `{ version, exportedOn, wardrobe, trash, archive, outfits, wornLog, photos, tastes? }`. Version écrite : 2. Versions lues : 1 et 2. `photos` contient les data URL dans un fichier exporté, et reste vide `{}` dans le cloud.
+
+## Dans le cloud (Supabase)
+
+- `public.user_data` : une ligne par compte (`user_id`, `content` jsonb, `updated_at`). `content` = format de sauvegarde ci-dessus, sans photos. Aucun historique : chaque envoi remplace la ligne.
+- Bucket privé `photos` : un fichier par photo, chemin `<user_id>/<photoId>`.
+- `shared_looks` et `look_votes` : partage de tenues (voir `docs/backend/supabase.md`).

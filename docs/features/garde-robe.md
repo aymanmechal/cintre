@@ -1,0 +1,27 @@
+# Garde-robe
+
+Dossiers : `wardrobe`, `piece-form`, `trash`, `archive`. Visible en V1.
+
+| Route                      | Page            |
+| -------------------------- | --------------- |
+| `/garde-robe`              | `WardrobePage`  |
+| `/ajouter`                 | `AddPiecePage`  |
+| `/garde-robe/:id/modifier` | `EditPiecePage` |
+| `/corbeille`               | `TrashPage`     |
+| `/archives`                | `ArchivePage`   |
+
+## Ce que ça fait
+
+- Pièces « Je l'ai » ou « Envie ». Recherche (nom, marque, taille, couleurs, type, tags), filtres (type, couleur, saison, tags, favoris), tri (récentes, nom, prix, oubliées) et regroupement par type.
+- Mode « Sélectionner » : favoris et tags en une fois (`wardrobe/utils/bulkEdit.ts`), sur les pièces visibles.
+- Pièce oubliée : pas portée depuis 30 jours (`FORGOTTEN_AFTER_DAYS`).
+- Fiche d'une pièce (`piece-form`) : photo principale et 3 autres au plus, recadrage, détourage, « Remplir avec la photo » (fonction `recognize`, compte connecté nécessaire), coût par port, tenues qui l'utilisent, « Avant d'acheter » sur une envie (tenues rendues possibles, pièces proches déjà possédées).
+- Partage d'un lien vers l'app installée : `share_target` du manifeste ouvre `/ajouter?title=&text=&url=`, qui préremplit une envie (`piece-form/utils/sharedPiece.ts`).
+- Supprimer envoie à la corbeille, gardée 30 jours puis purgée au chargement. Vendue ou donnée envoie aux archives, d'où la pièce peut revenir.
+- La disponibilité (à laver, au lavage, prêtée, en réparation) existe dans les données mais est masquée (`SHOW_AVAILABILITY = false`).
+
+## À savoir
+
+- `wardrobe` est la base : il n'importe aucune autre feature, presque toutes l'importent.
+- `piece-form` dépend de 5 features (voir `docs/architecture/vue-ensemble.md`).
+- Lecture stricte des pièces et purge des photos orphelines : voir `docs/architecture/modele-donnees.md` et `synchro.md`.

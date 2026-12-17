@@ -1,0 +1,50 @@
+# Restaurer des données
+
+Du plus simple au plus lourd. Le cas réel de décembre 2026 est décrit dans `CURRENT.md`.
+
+## 1. Sur l'appareil : « Données mises de côté »
+
+Avant que le cloud remplace les données d'un appareil, l'app copie ce qui disparaîtrait (`cintre.snapshots`, 8 copies au plus, par compte). Cela n'existe que depuis le lot 1 (17 décembre 2026).
+
+1. Sur l'appareil qui avait les données, se connecter au même compte.
+2. Mon compte > « Données mises de côté » > Récupérer.
+3. L'app ajoute les pièces, tenues et jours qui manquent, sans rien enlever, puis envoie le tout en ligne.
+
+Les copies ne gardent pas les photos. Une photo revient si elle est encore dans le bucket `photos` (l'app n'y supprime jamais rien).
+
+## 2. Lire la base en lecture seule
+
+Procédure et pièges dans `CURRENT.md`, section « Accès à la base » (fichier de connexion hors dépôt, à ne jamais afficher). Toujours commencer par `SET default_transaction_read_only = on`.
+
+Requêtes utiles :
+
+```sql
+select updated_at,
+       jsonb_array_length(content->'wardrobe') as pieces,
+       jsonb_array_length(content->'outfits') as tenues,
+       jsonb_array_length(content->'wornLog') as jours
+from public.user_data where user_id = '<uuid>';
+
+select name, created_at from storage.objects
+where bucket_id = 'photos' and name like '<uuid>/%' order by created_at;
+```
+
+`auth.sessions` et `auth.refresh_tokens` montrent l'activité par appareil. Il n'y a pas d'historique de `user_data`.
+
+## 3. Lire les données locales d'un navigateur
+
+Chrome garde `localStorage` et IndexedDB dans `%LOCALAPPDATA%\Google\Chrome\User Data\Default\`. Copier le dossier avant de le lire. Un lecteur LevelDB écrit au lot 1 est dans `%LOCALAPPDATA%\Temp\cintre-recup\ldb_dump.py` (dépend de `cramjam`). Les photos d'IndexedDB sont des data URL.
+
+## 4. Reconstruire et réécrire en base
+
+Seulement avec l'accord d'Ayman.
+
+1. Préparer le nouveau `content` hors du dépôt. Il doit passer `parseBackup` (version 1 ou 2 ; chaque pièce avec `id` et `price` nombres, `title`, un `pieceType` et un `status` connus). Garder les `id` d'origine pour que les tenues retrouvent leurs pièces.
+2. Garder une copie de la ligne actuelle pour pouvoir revenir en arrière.
+3. Faire fermer de force l'app sur l'écran d'accueil de l'iPhone et recharger les vieux onglets (voir `deployer.md`).
+4. Un seul `UPDATE public.user_data` sur le compte concerné.
+5. Ouvrir l'app sur un appareil et vérifier les pièces, les tenues et les photos.
+
+L'import d'une sauvegarde par l'app est masqué en V1 (`AppFeature.Backup`). Il ne sert pas sans changer `V1_FEATURES`.
+
+Sauvegardes Supabase (Database > Backups) : non vérifiées.

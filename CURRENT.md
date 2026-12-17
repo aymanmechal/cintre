@@ -6,7 +6,9 @@ Dernière mise à jour : 17 décembre 2026, fin du lot 1 côté code. Le plan co
 
 - **Lot 0, dépôt unique : fait.** Ce dépôt (`aymanmechal/cintre`, ex `cintre-app`) est le seul actif. L'ancien dépôt est archivé sous `aymanmechal/cintre-archive`, son site GitHub Pages est coupé. Une seule branche : `main`.
 - **Lot 1, sécurité des données : partie appareil en ligne, reconstruction en attente de l'accord d'Ayman.**
-- **Lots 2 à 8 : pas commencés.**
+- **Lot 2, docs : fait** (voir plus bas).
+- **Lot 3, maquette : en cours.**
+- **Lots 4 à 8 : pas commencés.**
 
 ## Lot 1 : ce qui est fait
 
@@ -16,6 +18,16 @@ En production depuis le 17 décembre 2026 (commit `5d868ab`, déploiement Vercel
 - La page Mon compte affiche « Données mises de côté » avec un bouton Récupérer, qui ajoute ce qui manque sans rien enlever.
 - Une session perdue toute seule ne vide plus l'appareil. Seul le bouton « Me déconnecter » le fait, et les copies restent.
 - Code : `src/features/sync/` (`utils/snapshots.ts`, `utils/snapshotStore.ts`, `hooks/useSnapshotRecovery.ts`, `components/SnapshotRecovery/`, `hooks/useCloudSync.ts`) et `src/features/auth/context/authReducer.ts` (`hasSignedOut`).
+
+## Lot 2 : ce qui est fait
+
+- `AGENTS.md` (règles et pièges, ce que le code ne dit pas) et `CLAUDE.md` qui l'importe.
+- `README.md` réécrit : compte Supabase, Vercel, variables d'environnement réelles, fonctions visibles en V1.
+- `docs/` : `architecture/` (couches, liens entre features, modèle de données, synchro, décisions), `features/` (6 fichiers), `backend/` (Supabase, fonctions Gemini, sécurité), `design/`, `runbooks/` (déployer, restaurer des données). `docs/FONCTIONS.md` supprimé, le juste est repris dans `docs/features/`.
+- Carte des liens entre features tirée de `scan.mjs` de Floorplan, lancé à la main hors du dépôt. Les étapes suivantes de Floorplan demandent un fichier écrit par une IA : pas utilisées.
+- Base relue en lecture seule : règles d'accès, tables, `get_shared_look` et bucket identiques à `supabase/schema.sql`. Aucun déclencheur. Bucket `photos` sans limite de taille ni de type.
+- Trouvé : les copies « Données mises de côté » ne gardent pas les photos, et `usePurgeOrphanPhotos` efface du téléphone les photos qu'aucune pièce n'utilise. Elles restent dans le bucket et reviennent à la récupération si elles y ont été envoyées.
+- À vérifier par Ayman : réglages Vercel (variables, déploiement auto), déploiement des fonctions Supabase et `verify_jwt`, sauvegardes Supabase (Database > Backups).
 
 ## Pourquoi la garde-robe s'est vidée
 

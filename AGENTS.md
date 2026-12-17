@@ -1,0 +1,84 @@
+# AGENTS.md
+
+Guide pour les agents qui travaillent sur Cintré. Il ne contient que ce que le code ne dit pas.
+
+- Réponds et écris en français : phrases courtes, mots courants.
+- Lis d'abord `CURRENT.md` (où on en est) et `PLAN.md` (plan de refonte, lots, décisions).
+- Mets `CURRENT.md` à jour à la fin de chaque étape. Garde ce fichier sous 200 lignes.
+
+## Où trouver quoi
+
+| Sujet                                    | Fichier                               |
+| ---------------------------------------- | ------------------------------------- |
+| Dossiers, couches, liens entre features  | `docs/architecture/vue-ensemble.md`   |
+| Clés `localStorage`, types, format cloud | `docs/architecture/modele-donnees.md` |
+| Synchro avec Supabase et ses limites     | `docs/architecture/synchro.md`        |
+| Choix déjà faits dans le code            | `docs/architecture/decisions.md`      |
+| Une fonction de l'app                    | `docs/features/*.md`                  |
+| Tables, bucket, fonctions, sécurité      | `docs/backend/`                       |
+| DA et maquette                           | `docs/design/README.md`               |
+| Déployer, restaurer des données          | `docs/runbooks/`                      |
+
+## Commandes
+
+```bash
+npm install
+npm run dev              # http://localhost:5173
+npm run lint             # oxlint, 1 avertissement connu (ButtonVariant)
+npx tsc -b               # types
+npm run format:check     # Prettier ; npx prettier --write <fichiers> pour corriger
+npx vitest run --reporter=dot   # environ 70 s
+npm run build
+npm run test:e2e         # Playwright ; la première fois : npx playwright install chromium
+```
+
+- `npm run check` enchaîne lint, format, types et Vitest (sans build).
+- Sans `.env.local`, l'app tourne sans Supabase : pas de compte, pas de synchro, tout reste local. Pour tester le compte, créer `.env.local` (ignoré par git) avec `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`. Ne jamais commiter de clé.
+- `VITE_SHOW_ALL_FEATURES=true` montre les fonctions masquées en V1. Vitest le fixe déjà dans `vite.config.ts`.
+- Playwright lance deux serveurs : port 4173 sans Supabase, port 4174 avec un faux Supabase (pour `sharing-vote.spec.ts`).
+- `build:pages`, `scripts/createSpaFallback.mjs` et `VITE_BASE_PATH` servaient à GitHub Pages, qui est coupé.
+
+## Pièges de Windows (machine d'Ayman)
+
+- Git Bash : `C:\Program Files\Git\bin\bash.exe`. Node : `C:\Program Files\nodejs`.
+- Lancer `npm` et `npx` avec `< /dev/null` et la sortie dans un fichier. Sinon la commande peut ne jamais rendre la main (surtout `npx vitest run | ...` dans PowerShell).
+- `gh` n'est pas dans le PATH : `C:\Program Files\GitHub CLI\gh.exe`, connecté au compte `aymanmechal`.
+- Python écrit en cp1252 par défaut : commencer par `sys.stdout.reconfigure(encoding='utf-8')`.
+- Écrire les accents tels quels en UTF-8, pas de `\uXXXX`. Fins de ligne LF (Prettier).
+- `git grep` ne voit que les fichiers suivis : faire `git add` avant de chercher dans un nouveau fichier.
+- Serveur Vite resté ouvert : `netstat -ano | findstr :PORT` puis `taskkill /PID <pid> /T /F`.
+
+## Git et production
+
+- Une seule branche : `main`. Pas de CI.
+- **Pousser sur `main` publie en production** sur Vercel (`cintre-app.vercel.app`), l'app qu'Ayman utilise.
+- Pousser seulement si lint, types, Prettier, Vitest et build sont au vert. Détail : `docs/runbooks/deployer.md`.
+- Petits commits. Messages au format `type(portée): texte court`, en français sans accents (`feat`, `fix`, `docs`, `test`, `style`, `chore`).
+- Pas besoin de demander à Ayman avant un commit ou un push (décision de `PLAN.md`).
+
+## Base de données (Supabase)
+
+- Lecture libre, en lecture seule. **Toute écriture demande l'accord d'Ayman** : données, schéma, règles d'accès, bucket, fonctions.
+- Accès : voir `CURRENT.md`, section « Accès à la base ». La chaîne de connexion est dans `C:\Users\ayman\cintre-db.txt`, hors dépôt. Ne jamais l'afficher, la copier ni la commiter.
+- `Projets/Archives/Cintré/Cintré.txt` contient un ancien mot de passe en clair : ne pas l'utiliser, ne pas l'afficher.
+- `supabase/schema.sql` est la seule trace versionnée du schéma. Le garder identique à la base.
+- `user_data` n'a pas d'historique : avant toute écriture, garder une copie de la ligne.
+
+## Règles pour ne pas perdre de données
+
+La garde-robe d'Ayman a été vidée entre mi-novembre et mi-décembre 2026 (détail dans `CURRENT.md`). D'où ces règles :
+
+- Ne jamais rendre un champ obligatoire à la lecture, ni retirer un champ qu'une ancienne version exige, sans plan de migration. De vieilles versions restent ouvertes des semaines (app de l'écran d'accueil de l'iPhone).
+- Une lecture qui écarte des éléments ne doit pas renvoyer la liste réduite en ligne.
+- Tout changement de la synchro (`src/features/sync/`) ou du format (`parseWardrobe`, `parseOutfits`, `parseBackupValue`) demande des tests sur des données anciennes.
+- Pour tester sur les vraies données, lire, jamais écrire.
+
+## Règles de code non vérifiées par le lint
+
+- `src/shared/` n'importe jamais `src/app/` ni une feature.
+- Ne pas créer de nouveau lien entre features sans raison. Les cycles connus sont listés dans `docs/architecture/vue-ensemble.md` (à casser au lot 4).
+- Dans une feature, ranger le code dans les sous-dossiers habituels (`pages`, `components`, `hooks`, `utils`, `constants`, `types`, `context`, `api` pour les appels réseau). Un dossier par composant, avec son CSS Module.
+- Choix en enums, libellés en `Record<Enum, string>`. Logique dans les hooks et `utils`. Pas de commentaire qui répète le code.
+- Tests à côté du code : `*.test.ts` pour la logique, `*.integration.test.tsx` pour une page. Le client Supabase est mocké à `null` dans `src/test/setup.ts`.
+- Masquer une fonction en V1 : `src/shared/constants/features.ts`, pas de suppression de code.
+- Interface : suivre la DA Ay (skill `ma-da`), voir `docs/design/README.md`.
