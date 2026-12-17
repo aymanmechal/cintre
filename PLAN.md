@@ -17,17 +17,17 @@ Remettre Cintré au propre de bout en bout : données sûres, architecture nette
 
 ## Lots
 
-| Lot                     | Contenu                                                                                                                                             | Dépend de   | État                                    |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------- |
-| 0. Dépôt unique         | Un seul dépôt, ancien archivé                                                                                                                       | rien        | fait                                    |
-| 1. Sécurité des données | Copies avant écrasement, session perdue sans effacement, recherche des tenues en base, historique cloud                                             | source DB   | fait                                    |
-| 2. Cartographie et docs | Carte du projet, `AGENTS.md`, `docs/`, README exact                                                                                                 | lot 0       | fait                                    |
-| 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | fait                                    |
-| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | fait                                    |
-| 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | fait (branche `lot5`, données à migrer) |
-| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | fait                                    |
-| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | fait                                    |
-| 8. Performance et CI    | Poids du bundle avant/après, GitHub Actions, tests de synchro et de migration                                                                       | lots 4 à 7  | à faire                                 |
+| Lot                     | Contenu                                                                                                                                             | Dépend de   | État    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------- |
+| 0. Dépôt unique         | Un seul dépôt, ancien archivé                                                                                                                       | rien        | fait    |
+| 1. Sécurité des données | Copies avant écrasement, session perdue sans effacement, recherche des tenues en base, historique cloud                                             | source DB   | fait    |
+| 2. Cartographie et docs | Carte du projet, `AGENTS.md`, `docs/`, README exact                                                                                                 | lot 0       | fait    |
+| 3. Maquette Ay          | 7 écrans (accueil, garde-robe, fiche pièce, ajout, tenues et composeur, calendrier, Moi), téléphone et ordinateur, clair et sombre, un fichier HTML | rien        | fait    |
+| 4. Architecture front   | Couches `app → features → entities → shared`, cycles cassés, règles vérifiées par le lint, pages chargées à la demande, code mort retiré            | lot 2       | fait    |
+| 5. Synchro v2           | Une ligne par pièce, tenue et port, suppression douce, corbeille des tenues, migration de l'ancien bloc JSON                                        | lots 1 et 4 | fait    |
+| 6. Backend              | Migrations versionnées, règles d'accès revues, votes limités, fonctions Gemini réservées aux comptes connectés avec quota, `.env.example`           | source DB   | fait    |
+| 7. Interface Ay         | Jetons Ay, icônes Phosphor à la place des emoji, audit des 22 features, contraste AA, 390 à 1440 px                                                 | lots 3 et 4 | fait    |
+| 8. Performance et CI    | Poids du bundle avant/après, GitHub Actions, tests de synchro et de migration                                                                       | lots 4 à 7  | à faire |
 
 Ordre : 1, puis 2 et 3 en parallèle, puis 4, puis 5 et 6, puis 7, puis 8.
 
