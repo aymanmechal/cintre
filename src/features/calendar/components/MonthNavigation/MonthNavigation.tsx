@@ -1,6 +1,8 @@
+import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import type { CalendarState } from '../../hooks/useCalendar';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { ButtonSize, ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
+import { IconButton } from '../../../../shared/ui/IconButton/IconButton';
 import styles from './MonthNavigation.module.css';
 
 interface MonthNavigationProps {
@@ -12,23 +14,15 @@ export function MonthNavigation({ calendar }: MonthNavigationProps) {
     <div className={styles.navigation}>
       <h2 className={styles.title}>{calendar.monthTitle}</h2>
       <div className={styles.buttons}>
-        <Button
-          variant={ButtonVariant.Quiet}
-          aria-label="Mois précédent"
+        <IconButton
+          icon={CaretLeftIcon}
+          label="Mois précédent"
           onClick={calendar.goToPreviousMonth}
-        >
-          ←
-        </Button>
-        <Button variant={ButtonVariant.Quiet} onClick={calendar.goToToday}>
+        />
+        <Button variant={ButtonVariant.Quiet} size={ButtonSize.Small} onClick={calendar.goToToday}>
           Aujourd'hui
         </Button>
-        <Button
-          variant={ButtonVariant.Quiet}
-          aria-label="Mois suivant"
-          onClick={calendar.goToNextMonth}
-        >
-          →
-        </Button>
+        <IconButton icon={CaretRightIcon} label="Mois suivant" onClick={calendar.goToNextMonth} />
       </div>
     </div>
   );

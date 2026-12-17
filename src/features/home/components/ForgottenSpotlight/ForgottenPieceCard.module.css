@@ -1,28 +1,58 @@
 .card {
   display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
   color: inherit;
   text-decoration: none;
 }
 
-.media {
-  display: block;
-  margin-bottom: var(--s-2);
-  overflow: hidden;
-  border-radius: var(--r-card);
-  background: var(--pedestal);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+.card:focus-visible {
+  border-radius: var(--r-ctl);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.card:hover .media {
+.media {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--pedestal);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.media > * {
+  height: 100%;
+  padding: var(--s-1);
+}
+
+@media (hover: hover) {
+  .card:hover .media {
+    transform: scale(1.05);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .title {
+  font-size: var(--text-md);
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .worn {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
+}
+
+.caret {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
 }

@@ -1,0 +1,28 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.worn,
+.planned {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.worn {
+  background: var(--accent-ink);
+}
+
+.planned {
+  box-shadow: inset 0 0 0 1.5px var(--accent-ink);
+}

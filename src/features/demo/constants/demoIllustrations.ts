@@ -1,8 +1,8 @@
 import { PieceType } from '../../../entities/piece/constants/categories';
 import { PIECE_COLOR_SWATCHES, PieceColor } from '../../../entities/piece/constants/colors';
 
-export const ILLUSTRATION_BACKGROUND = '#f4efe6';
-export const ILLUSTRATION_STROKE = '#1f1f1f';
+/** Trait brun encre, comme le texte de l'app ; le fond reste transparent pour laisser voir le socle. */
+export const ILLUSTRATION_STROKE = '#2b1b14';
 
 export const ILLUSTRATION_COLORS: Record<PieceColor, string> = {
   ...PIECE_COLOR_SWATCHES,

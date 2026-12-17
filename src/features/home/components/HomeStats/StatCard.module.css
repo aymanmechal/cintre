@@ -1,56 +1,54 @@
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
-  padding: var(--s-5);
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--s-4);
   border-radius: var(--r-card);
   color: var(--ink);
   text-decoration: none;
   touch-action: manipulation;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: background var(--dur-fast);
 }
 
-@media (hover: hover) {
-  .card:hover {
-    transform: rotate(-2deg) scale(1.03);
-  }
+.card + .card {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
 }
 
-.card:active {
-  transform: scale(0.96);
+.card:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 
-.blue {
-  background: var(--accent-soft);
-}
-
-.green {
-  background: var(--accent-soft);
-}
-
-.pink {
-  background: var(--accent-soft);
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .value {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 7vw, 5.5rem);
-  font-weight: 800;
-  line-height: 0.9;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .label {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.2;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.35;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 900px) {
   .card {
-    padding: var(--s-4);
+    padding: var(--s-5);
+  }
+
+  .value {
+    font-size: 44px;
   }
 
   .label {
-    font-size: 0.8125rem;
+    font-size: var(--text-md);
   }
 }

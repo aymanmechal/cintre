@@ -1,0 +1,8 @@
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}

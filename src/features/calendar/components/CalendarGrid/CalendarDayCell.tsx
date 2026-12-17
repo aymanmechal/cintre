@@ -19,7 +19,8 @@ export function CalendarDayCell({
   isPlanned,
   onSelect,
 }: CalendarDayCellProps) {
-  const hiddenCount = outfitNames.length - MAX_OUTFITS_SHOWN_PER_DAY;
+  const shownNames = outfitNames.slice(0, MAX_OUTFITS_SHOWN_PER_DAY);
+  const hiddenCount = outfitNames.length - shownNames.length;
 
   return (
     <button
@@ -32,8 +33,16 @@ export function CalendarDayCell({
       onClick={() => onSelect(day.isoDate)}
     >
       <span className={styles.number}>{day.dayNumber}</span>
+      {outfitNames.length > 0 && (
+        <span className={styles.dots} aria-hidden="true">
+          {shownNames.map((name, index) => (
+            <span key={`${name}-${index}`} className={styles.dot} />
+          ))}
+        </span>
+      )}
+      {/* Sur téléphone les noms restent lus par les lecteurs d'écran, on n'affiche que des points. */}
       <span className={styles.outfits}>
-        {outfitNames.slice(0, MAX_OUTFITS_SHOWN_PER_DAY).map((name, index) => (
+        {shownNames.map((name, index) => (
           <span key={`${name}-${index}`} className={styles.outfit}>
             {name}
           </span>

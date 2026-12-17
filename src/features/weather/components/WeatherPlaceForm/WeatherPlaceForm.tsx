@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { MapPinIcon } from '@phosphor-icons/react';
 import { Button } from '../../../../shared/ui/Button/Button';
-import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
 import { TextField } from '../../../../shared/ui/Form/TextField';
 import styles from './WeatherPlaceForm.module.css';
 
@@ -20,17 +20,20 @@ export function WeatherPlaceForm({ isSearching, onLocate, onSearch }: WeatherPla
 
   return (
     <div className={styles.place}>
-      <Button variant={ButtonVariant.Primary} disabled={isSearching} onClick={onLocate}>
-        📍 Utiliser ma position
+      <Button disabled={isSearching} onClick={onLocate}>
+        <MapPinIcon aria-hidden="true" />
+        Utiliser ma position
       </Button>
       <form className={styles.form} onSubmit={submit}>
-        <TextField
-          id="weather-city"
-          label="Ou ta ville"
-          placeholder="Ex. Lyon"
-          value={city}
-          onChange={setCity}
-        />
+        <div className={styles.field}>
+          <TextField
+            id="weather-city"
+            label="Ou ta ville"
+            placeholder="Ex. Lyon"
+            value={city}
+            onChange={setCity}
+          />
+        </div>
         <Button type="submit" disabled={isSearching || city.trim() === ''}>
           Voir la météo
         </Button>

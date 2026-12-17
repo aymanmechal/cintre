@@ -1,11 +1,6 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-5);
-}
-
-@media (max-width: 720px) {
-  .stats {
-    gap: var(--s-2);
-  }
+  border-radius: var(--r-card);
+  background: var(--surface);
 }

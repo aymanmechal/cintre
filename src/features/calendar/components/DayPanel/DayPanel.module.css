@@ -1,18 +1,16 @@
 .panel {
-  position: sticky;
-  top: 96px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .title {
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-size: var(--title-sm);
 }
 
-@media (max-width: 900px) {
-  .panel {
-    position: static;
-  }
+.title::first-letter {
+  text-transform: uppercase;
 }

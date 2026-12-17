@@ -1,19 +1,24 @@
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  align-items: start;
   gap: var(--s-5);
 }
 
 .month {
   display: flex;
   flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.side {
+  display: grid;
   gap: var(--s-4);
   min-width: 0;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 1200px) {
   .workspace {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
   }
 }

@@ -1,7 +1,21 @@
 .pieces {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-4);
+  gap: 6px;
   padding: 0;
   list-style: none;
+}
+
+.piece {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  background: var(--pedestal);
+}
+
+.piece > :first-child {
+  height: 100%;
+  padding: 3px;
+  font-size: 0;
 }

@@ -1,3 +1,4 @@
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
 import { useLogOutfitWorn } from '../../hooks/useLogOutfitWorn';
 import { Button } from '../../../../shared/ui/Button/Button';
 import { ButtonVariant } from '../../../../shared/ui/Button/buttonStyle';
@@ -19,7 +20,8 @@ export function LogOutfitForm({ date }: LogOutfitFormProps) {
       <OutfitSelect value={form.outfitId} onChange={form.changeOutfit} />
       {form.repeatedLabels.length > 0 && (
         <p className={styles.repeat}>
-          🔁 Déjà portés cette semaine : {form.repeatedLabels.join(', ')}
+          <ArrowCounterClockwiseIcon className={styles.repeatIcon} aria-hidden="true" />
+          <span>Déjà portés cette semaine : {form.repeatedLabels.join(', ')}</span>
         </p>
       )}
       <Button type="submit" variant={ButtonVariant.Primary}>

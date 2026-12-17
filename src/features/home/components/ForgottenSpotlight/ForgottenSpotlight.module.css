@@ -1,24 +1,41 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .title {
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: var(--title-sm);
 }
 
-.grid {
+.list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-5);
-  padding: 0;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
   list-style: none;
 }
 
-@media (max-width: 720px) {
-  .grid {
-    grid-template-columns: 1fr;
+.item + .item {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .title {
+    font-size: 22px;
+  }
+}
+
+/* Entre 900 et 1200 px, la section prend toute la largeur : trois colonnes. */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--s-2) var(--s-4);
+  }
+
+  .item + .item {
+    padding-left: var(--s-4);
+    border-top: 0;
+    border-left: 1px solid var(--line);
   }
 }

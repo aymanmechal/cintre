@@ -3,15 +3,20 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-4);
+  gap: var(--s-3);
 }
 
 .title {
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: var(--title-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.title::first-letter {
+  text-transform: uppercase;
 }
 
 .buttons {
   display: flex;
-  gap: var(--s-2);
+  align-items: center;
+  gap: var(--s-1);
 }

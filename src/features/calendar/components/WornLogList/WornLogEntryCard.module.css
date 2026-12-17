@@ -1,33 +1,29 @@
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  padding: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  background: var(--surface);
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-ctl);
+  background: var(--bg);
+}
+
+:global([data-theme='dark']) .card {
+  background: var(--sunk);
 }
 
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--s-4);
+  gap: var(--s-2);
 }
 
-.status {
-  color: var(--accent-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.card[data-planned='true'] {
-  border-style: dashed;
-  border-color: var(--accent-ink);
+.heading {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
 }
 
 .name {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: var(--text-lg);
 }

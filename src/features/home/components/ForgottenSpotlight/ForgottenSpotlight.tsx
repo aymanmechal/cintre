@@ -18,9 +18,9 @@ export function ForgottenSpotlight() {
       <h2 id="forgotten-spotlight-title" className={styles.title}>
         À ressortir cette semaine
       </h2>
-      <ul className={styles.grid}>
+      <ul className={styles.list}>
         {forgottenItems.map((item) => (
-          <li key={item.piece.id}>
+          <li key={item.piece.id} className={styles.item}>
             <ForgottenPieceCard item={item} today={today} to={ROUTES.wardrobe} />
           </li>
         ))}
