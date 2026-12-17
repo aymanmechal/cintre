@@ -47,4 +47,10 @@ Garder une copie de la ligne avant d'écrire.
 
 L'import d'une sauvegarde par l'app est masqué en V1 (`AppFeature.Backup`). Il ne sert pas sans changer `V1_FEATURES`.
 
-Sauvegardes Supabase (Database > Backups) : non vérifiées.
+## 5. Depuis une sauvegarde du PC
+
+Une copie est faite chaque jour dans `C:\Users\ayman\Documents\Cintré-sauvegardes\` (voir `sauvegarder.md`). Supabase n'en fait aucune sur l'offre gratuite.
+
+1. Choisir le dossier du jour voulu. `user_data.json` contient une ligne par compte (`user_id`, `content`, `updated_at`).
+2. Reprendre le `content` du compte, puis suivre l'étape 4 ci-dessus (copie de la ligne actuelle, un seul `UPDATE`).
+3. Une photo perdue du bucket se renvoie depuis `photos\photos\<user_id>\<photoId>`, au même chemin dans le bucket `photos`.
