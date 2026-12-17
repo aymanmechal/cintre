@@ -4,13 +4,13 @@
 
 ## Problèmes restants
 
-| Problème                                                                                      | Où                             | Risque                                                                                                |
-| --------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `user_data` : le dernier qui écrit gagne.                                                     | base                           | Une écriture fausse remplace tout. L'ancienne version reste 90 jours dans `user_data_history`. Lot 5. |
-| Les votes sont liés à un identifiant de navigateur, pas à une personne.                       | `vote_shared_look`             | En vidant son navigateur, on peut revoter. Plafond de 500 votes par partage.                          |
-| CORS ouvert à tous (`*`) sur les fonctions Gemini.                                            | `supabase/functions/_shared/`  | Faible : il faut un compte, et le quota borne le coût.                                                |
-| Sauvegarde seulement sur le PC d'Ayman, sans les comptes (`auth.users`).                      | `docs/runbooks/sauvegarder.md` | PC perdu = copies perdues. Le dépôt est public : pas de sauvegarde par GitHub Actions dans ce dépôt.  |
-| Un mot de passe Supabase est en clair dans `Projets/Archives/Cintré/Cintré.txt` (hors dépôt). | disque d'Ayman                 | Ayman doit le changer. Ne pas l'utiliser.                                                             |
+| Problème                                                                                    | Où                             | Risque                                                                                                                |
+| ------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `user_data` : le dernier qui écrit gagne.                                                   | base                           | Une écriture fausse remplace tout. L'ancienne version reste 90 jours dans `user_data_history`. Lot 5.                 |
+| Les votes sont liés à un identifiant de navigateur, pas à une personne.                     | `vote_shared_look`             | En vidant son navigateur, on peut revoter. Plafond de 500 votes par partage.                                          |
+| CORS ouvert à tous (`*`) sur les fonctions Gemini.                                          | `supabase/functions/_shared/`  | Faible : il faut un compte, et le quota borne le coût.                                                                |
+| Sauvegardes : PC d'Ayman et dépôt privé `cintre-sauvegardes` (90 jours).                    | `docs/runbooks/sauvegarder.md` | Jamais de sauvegarde dans `cintre`, qui est public.                                                                   |
+| Un ancien mot de passe est en clair dans `Projets/Archives/Cintré/Cintré.txt` (hors dépôt). | disque d'Ayman                 | Il n'ouvre plus la base (mot de passe changé le 17/12/2026). S'il sert au compte supabase.com, Ayman doit le changer. |
 
 ## Ce qui est en place
 

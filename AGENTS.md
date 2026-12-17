@@ -63,7 +63,7 @@ npm run test:e2e         # Playwright ; la première fois : npx playwright insta
 - `Projets/Archives/Cintré/Cintré.txt` contient un ancien mot de passe en clair : ne pas l'utiliser, ne pas l'afficher.
 - Tout changement de base passe par une migration dans `supabase/migrations/`, poussée avec `npx -y supabase@latest db push --remote=pdurljcnffavtqvgtqdj` (mode d'emploi : `docs/backend/supabase.md`). Reporter le changement dans `supabase/schema.sql`, qui garde l'état complet.
 - Fonctions Gemini : réservées aux comptes connectés, avec un quota par jour (`docs/backend/fonctions.md`). Déploiement : `docs/runbooks/deployer.md`.
-- Une copie de la base et des photos est faite chaque jour sur le PC (`docs/runbooks/sauvegarder.md`). Le dépôt est public : jamais de données ni de secret dans un artefact ou un workflow GitHub.
+- Une copie de la base et des photos est faite chaque jour sur le PC et dans le dépôt privé `cintre-sauvegardes` (`docs/runbooks/sauvegarder.md`). `cintre` est public : jamais de données ni de secret dans ses artefacts ou workflows.
 - Avant toute écriture dans `user_data`, garder quand même une copie de la ligne (l'historique `user_data_history` ne garde que 90 jours).
 
 ## Règles pour ne pas perdre de données

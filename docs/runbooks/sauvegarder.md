@@ -33,17 +33,22 @@ $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit
 Register-ScheduledTask -TaskName 'Cintre - sauvegarde Supabase' -Action $action -Trigger $trigger -Settings $settings -Force
 ```
 
+## Seconde copie, hors du PC : dépôt privé `cintre-sauvegardes`
+
+Depuis le 17/12/2026, le dépôt privé `aymanmechal/cintre-sauvegardes` lance chaque nuit (3 h 30 UTC) un workflow GitHub Actions :
+
+- `public.dump` : `pg_dump` du schéma `public` (structure et données).
+- `comptes-et-fichiers.dump` : données de `auth.users`, `auth.identities`, `storage.buckets` et `storage.objects`. Les comptes sont donc sauvegardés.
+- `photos/` : toutes les photos du bucket.
+- Une étape vérifie les deux archives (`pg_restore --list`) et le nombre de photos.
+
+Chaque exécution garde un artefact 90 jours (onglet Actions du dépôt). Secrets du dépôt : `SUPABASE_DB_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. Après un changement du mot de passe de la base, mettre à jour `SUPABASE_DB_URL` (`gh secret set SUPABASE_DB_URL -R aymanmechal/cintre-sauvegardes`).
+
+Rien de cela ne va dans `aymanmechal/cintre`, qui est public.
+
 ## Limites
 
-- Les copies ne sont que sur ce PC : OneDrive n'est pas actif. Copier de temps en temps le dossier ailleurs (clé USB, autre cloud).
-- Les comptes (`auth.users`) ne sont pas copiés. Si le projet Supabase était perdu, il faudrait recréer les comptes avec les mêmes identifiants pour relier les données.
-- Le schéma n'est pas dans la copie : il est dans `supabase/migrations/`.
-
-## Pourquoi pas GitHub Actions
-
-Le dépôt `aymanmechal/cintre` est public : un artefact y serait téléchargeable par tout compte GitHub. Deux options si on veut une copie hors du PC :
-
-- un dépôt privé à part (par exemple `cintre-sauvegardes`) avec un workflow planifié, un rôle Postgres en lecture seule et sa chaîne de connexion dans les secrets de ce dépôt ;
-- ou passer `cintre` en privé (Vercel l'accepte), puis y mettre ce workflow.
+- La copie du PC n'a pas les comptes ; celle du dépôt privé les a.
+- Le schéma complet est dans `supabase/migrations/`.
 
 Restaurer depuis une copie : `docs/runbooks/restaurer-donnees.md`.

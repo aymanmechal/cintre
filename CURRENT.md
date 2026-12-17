@@ -119,7 +119,8 @@ Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Aym
 - Sortie Python en cp1252 : commencer par `sys.stdout.reconfigure(encoding='utf-8')`.
 - Les tests supposent `VITE_SHOW_ALL_FEATURES=true`, fixé dans `vite.config.ts`.
 - Les données locales de Chrome sont lisibles hors navigateur : `localStorage` et IndexedDB dans `%LOCALAPPDATA%\Google\Chrome\User Data\Default\`. Copier le dossier avant lecture. Lecteur LevelDB écrit pour le lot 1 : `%LOCALAPPDATA%\Temp\cintre-recup\ldb_dump.py` (dépend de `cramjam`).
-- `Projets/Archives/Cintré/Cintré.txt` contient un mot de passe Supabase en clair. Ne pas l'utiliser ; Ayman doit le changer.
+- Mot de passe de la base changé le 17/12/2026 (API de gestion). Le mot de passe en clair de `Projets/Archives/Cintré/Cintré.txt` n'ouvre pas la base ; s'il sert au compte supabase.com, Ayman doit le changer.
+- Seconde sauvegarde chaque nuit dans le dépôt privé `aymanmechal/cintre-sauvegardes` (base, comptes, photos ; 90 jours). Voir `docs/runbooks/sauvegarder.md`.
 
 ## Chiffres de référence
 
