@@ -18,6 +18,7 @@ export const ROUTES = {
   lookbook: '/lookbook',
   compatibility: '/associations',
   account: '/compte',
+  dataStatus: '/mes-donnees',
   stylist: '/styliste',
   styleProfile: '/profil',
   me: '/moi',

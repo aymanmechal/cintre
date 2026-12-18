@@ -7,6 +7,7 @@ import {
   LinkSimpleIcon,
   MagicWandIcon,
   PaletteIcon,
+  ShieldCheckIcon,
   StorefrontIcon,
   SuitcaseIcon,
   TrashIcon,
@@ -117,6 +118,13 @@ export const ME_LINKS: readonly MeLink[] = [
     icon: UserCircleIcon,
     label: 'Mon compte',
     description: 'Connexion et synchro entre appareils',
+  },
+  {
+    section: MeSection.Settings,
+    to: ROUTES.dataStatus,
+    icon: ShieldCheckIcon,
+    label: 'État de mes données',
+    description: 'Ce qui est gardé, et où',
   },
   {
     section: MeSection.Settings,
