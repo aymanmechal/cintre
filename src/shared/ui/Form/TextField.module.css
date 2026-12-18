@@ -27,6 +27,18 @@
     box-shadow var(--dur-fast);
 }
 
+/* Safari iOS donne au champ date une largeur propre qui déborde de la colonne. */
+.input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-height: calc(1lh + 22px);
+}
+
+.input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 .input::placeholder {
   color: var(--muted);
 }
