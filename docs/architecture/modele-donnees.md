@@ -20,6 +20,7 @@ Tout passe par `src/shared/utils/storage.ts` (JSON dans `localStorage`). Une éc
 | `cintre.weatherPlace` | lieu choisi pour la météo                      | `weather`  | non           |
 | `cintre.votedShares`  | partages déjà votés                            | `sharing`  | non           |
 | `cintre.theme`        | clair ou sombre                                | `theme`    | non           |
+| `cintre.firstSteps`   | `"hidden"` si « Premiers pas » est masqué      | `home`     | non           |
 
 Photos : IndexedDB, base `cintre-photos`, magasin `photos`. Clé = identifiant de photo (`crypto.randomUUID()`), valeur = data URL (JPEG de 800 px maximum, ou WebP transparent après détourage). Code : `src/shared/photos/`.
 

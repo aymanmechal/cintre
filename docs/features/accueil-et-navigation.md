@@ -11,7 +11,8 @@ Dossiers : `home`, `me`, `shops`, `demo`, `theme`, plus `src/app/layout/` et `sr
 ## Ce que ça fait
 
 - En-tête : logo, menu principal (Ma garde-robe, Mes tenues, Calendrier, Catalogue, Moi), bouton thème, bouton Ajouter. Pied de page : indicateur d'enregistrement.
-- Accueil : carte météo, chiffres rapides, pièces « À ressortir cette semaine ». La carte du mode démo est masquée en V1 (`Demo`).
+- Accueil : carte météo, chiffres rapides, pièces « À ressortir cette semaine ». La carte du mode démo est masquée en V1 (`Demo`). Les chiffres sont cachés tant qu'il n'y a ni pièce ni tenue.
+- Premiers pas (`home/components/FirstSteps`), sous le titre de l'accueil : ajouter une pièce, composer une tenue (2 pièces au moins), noter un jour dans le calendrier. Chaque étape se coche seule d'après les données (`home/utils/firstSteps.ts`), corbeille et archives comprises, sans la démo. Le bloc disparaît quand les 3 sont faites, ou pour de bon sur l'appareil avec « Masquer » (`cintre.firstSteps`).
 - Page Moi : liens vers Mon style, Mes chiffres, Mon bilan, Mon lookbook (et Associations, Styliste, Valise quand ils sont visibles), puis Mon compte, Archives, Corbeille (et Sauvegarde). Bouton d'installation de l'app quand le navigateur le permet. Liens dans `me/constants/meLinks.ts`.
 - Catalogue (`shops`) : 18 boutiques qui ouvrent le site de l'enseigne. Icônes par le service de favicons de Google, lettre en secours.
 - Démo (`demo`, masquée) : 9 pièces fictives (id négatifs) et des tenues `demo-outfit-*`, retirables en un clic.
