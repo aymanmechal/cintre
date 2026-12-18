@@ -1,5 +1,6 @@
 import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
 import { SEASON_LABELS } from '../../../../entities/piece/constants/seasons';
+import { PIECE_SUBTYPE_LABELS } from '../../../../entities/piece/constants/subtypes';
 import {
   OWNERSHIP_STATUS_LABELS,
   OwnershipStatus,
@@ -20,6 +21,9 @@ export function PieceBadges({ item }: PieceBadgesProps) {
   return (
     <div className={styles.badges}>
       <Badge label={PIECE_TYPE_LABELS[piece.pieceType]} tone={BadgeTone.Accent} />
+      {piece.subtype && (
+        <Badge label={PIECE_SUBTYPE_LABELS[piece.subtype]} tone={BadgeTone.Accent} />
+      )}
       {piece.season && <Badge label={SEASON_LABELS[piece.season]} />}
       <Badge label={OWNERSHIP_STATUS_LABELS[item.status]} tone={statusTone} />
     </div>

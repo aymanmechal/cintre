@@ -2,14 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceSubtype } from '../../../entities/piece/constants/subtypes';
 import {
   areAllFavorites,
   formatSelectionCount,
+  listSharedSubtypes,
   selectItemsByIds,
   toggleId,
   withAvailability,
   withFavorite,
   withStatus,
+  withSubtype,
   withTags,
 } from './bulkEdit';
 
@@ -17,6 +21,24 @@ const ONE = makeWardrobeItem({ id: 1, tags: ['soiree'], isFavorite: true });
 const TWO = makeWardrobeItem({ id: 2 });
 
 describe('bulkEdit', () => {
+  it('pose une sous-catégorie seulement sur les pièces du bon type', () => {
+    const top = makeWardrobeItem({ id: 7, pieceType: PieceType.Tops });
+    const shoes = makeWardrobeItem({ id: 8, pieceType: PieceType.Shoes });
+    expect(withSubtype(top, PieceSubtype.FootballShirt).piece.subtype).toBe(
+      PieceSubtype.FootballShirt,
+    );
+    expect(withSubtype(shoes, PieceSubtype.FootballShirt)).toBe(shoes);
+    expect(withSubtype(top, null).piece.subtype).toBeNull();
+  });
+
+  it('propose les sous-catégories quand la sélection a un seul type', () => {
+    const top = makeWardrobeItem({ id: 7, pieceType: PieceType.Tops });
+    const shoes = makeWardrobeItem({ id: 8, pieceType: PieceType.Shoes });
+    expect(listSharedSubtypes([top, top])).toContain(PieceSubtype.FootballShirt);
+    expect(listSharedSubtypes([top, shoes])).toEqual([]);
+    expect(listSharedSubtypes([])).toEqual([]);
+  });
+
   it('change la disponibilité sans toucher au reste', () => {
     const item = withAvailability(ONE, Availability.Dirty);
     expect(item.availability).toBe(Availability.Dirty);

@@ -1,6 +1,8 @@
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
 import type { WardrobeViewState } from '../../hooks/useWardrobeView';
+import { WardrobeSubtypeChips } from '../TypeChips/WardrobeSubtypeChips';
 import { WardrobeTypeChips } from '../TypeChips/WardrobeTypeChips';
+import { listSubtypeFilters } from '../../utils/wardrobeView';
 import { SelectModeButton } from './SelectModeButton';
 import { StatusTabs } from './StatusTabs';
 import { WardrobeMoreFilters } from './WardrobeMoreFilters';
@@ -39,6 +41,12 @@ export function WardrobeToolbar({ viewState, selection }: WardrobeToolbarProps) 
           selectedTypes={view.pieceTypes}
           onToggle={viewState.togglePieceType}
           onClear={viewState.clearPieceTypes}
+        />
+        <WardrobeSubtypeChips
+          subtypes={listSubtypeFilters(view)}
+          selectedSubtypes={view.subtypes}
+          onToggle={viewState.toggleSubtype}
+          onClear={viewState.clearSubtypes}
         />
       </div>
     </div>

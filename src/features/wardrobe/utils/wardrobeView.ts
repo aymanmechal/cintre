@@ -1,5 +1,9 @@
 import { ALL_PIECE_TYPES, type PieceType } from '../../../entities/piece/constants/categories';
 import type { PieceColor } from '../../../entities/piece/constants/colors';
+import {
+  PIECE_SUBTYPES_BY_TYPE,
+  type PieceSubtype,
+} from '../../../entities/piece/constants/subtypes';
 import { Availability } from '../../../entities/piece/constants/wardrobe';
 import {
   INITIAL_WARDROBE_VIEW,
@@ -47,6 +51,12 @@ function matchesPieceTypes(item: WardrobeItem, pieceTypes: readonly PieceType[])
   return pieceTypes.length === 0 || pieceTypes.includes(item.piece.pieceType);
 }
 
+function matchesSubtypes(item: WardrobeItem, subtypes: readonly PieceSubtype[]): boolean {
+  return (
+    subtypes.length === 0 || (item.piece.subtype !== null && subtypes.includes(item.piece.subtype))
+  );
+}
+
 function matchesColors(item: WardrobeItem, colors: readonly PieceColor[]): boolean {
   return colors.length === 0 || listPieceColors(item).some((color) => colors.includes(color));
 }
@@ -55,6 +65,7 @@ function matchesView(item: WardrobeItem, view: WardrobeView): boolean {
   const { piece } = item;
   return (
     matchesPieceTypes(item, view.pieceTypes) &&
+    matchesSubtypes(item, view.subtypes) &&
     matchesColors(item, view.colors) &&
     matchesSearch(item, view.search) &&
     (view.season === null || piece.season === view.season) &&
@@ -68,6 +79,7 @@ export function hasActiveFilters(view: WardrobeView): boolean {
   return (
     view.search.trim() !== '' ||
     view.pieceTypes.length > 0 ||
+    view.subtypes.length > 0 ||
     view.colors.length > 0 ||
     view.season !== null ||
     view.tag !== null ||
@@ -80,6 +92,10 @@ export function toggleValue<Value>(values: readonly Value[], value: Value): Valu
   return values.includes(value)
     ? values.filter((current) => current !== value)
     : [...values, value];
+}
+
+export function listSubtypeFilters(view: WardrobeView): readonly PieceSubtype[] {
+  return view.pieceTypes.length === 1 ? PIECE_SUBTYPES_BY_TYPE[view.pieceTypes[0]] : [];
 }
 
 export function countActiveFilters(view: WardrobeView): number {

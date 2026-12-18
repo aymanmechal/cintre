@@ -8,6 +8,10 @@ import {
   AVAILABILITY_OPTIONS,
   OWNERSHIP_STATUS_OPTIONS,
 } from '../../../../entities/piece/constants/selectOptions';
+import {
+  PIECE_SUBTYPE_LABELS,
+  type PieceSubtype,
+} from '../../../../entities/piece/constants/subtypes';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
 import { formatSelectionCount } from '../../utils/bulkEdit';
 import { toAvailability, toOwnershipStatus } from '../../../../entities/piece/utils/wardrobe';
@@ -17,6 +21,15 @@ const NO_CHOICE = '';
 const CHOOSE_OPTION = { value: NO_CHOICE, label: 'Choisir…' };
 const AVAILABILITY_CHOICES = [CHOOSE_OPTION, ...AVAILABILITY_OPTIONS];
 const STATUS_CHOICES = [CHOOSE_OPTION, ...OWNERSHIP_STATUS_OPTIONS];
+const CLEAR_SUBTYPE = 'aucune';
+
+function listSubtypeChoices(subtypes: readonly PieceSubtype[]) {
+  return [
+    CHOOSE_OPTION,
+    ...subtypes.map((subtype) => ({ value: subtype, label: PIECE_SUBTYPE_LABELS[subtype] })),
+    { value: CLEAR_SUBTYPE, label: 'Pas précisée' },
+  ];
+}
 
 interface SelectionBarProps {
   selection: WardrobeSelection;
@@ -70,6 +83,20 @@ export function SelectionBar({ selection }: SelectionBarProps) {
               if (value !== NO_CHOICE) selection.applyStatus(toOwnershipStatus(value));
             }}
           />
+          {selection.sharedSubtypes.length > 0 && (
+            <SelectField
+              id="selection-subtype"
+              label="Sous-catégorie"
+              layout={FieldLayout.Stacked}
+              value={NO_CHOICE}
+              options={listSubtypeChoices(selection.sharedSubtypes)}
+              onChange={(value) => {
+                const subtype = selection.sharedSubtypes.find((candidate) => candidate === value);
+                if (subtype) selection.applySubtype(subtype);
+                if (value === CLEAR_SUBTYPE) selection.applySubtype(null);
+              }}
+            />
+          )}
           <TextField
             id="selection-tags"
             label="Ajouter des tags"

@@ -56,7 +56,7 @@ describe('Garde-robe : affichage', () => {
   it('préselectionne le type passé dans l’URL', () => {
     renderApp('/garde-robe?type=chaussures', { wardrobe: ITEMS });
     expect(screen.getByRole('button', { name: 'Chaussures', pressed: true })).toBeInTheDocument();
-    expect(screen.getByText('Baskets')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Baskets' })).toBeInTheDocument();
     expect(screen.queryByText('Chemise lin')).not.toBeInTheDocument();
   });
 
@@ -80,7 +80,7 @@ describe('Garde-robe : affichage', () => {
         name: 'Chaussures',
       }),
     );
-    expect(screen.getByText('Baskets')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Baskets' })).toBeInTheDocument();
     expect(screen.queryByText('Chemise lin')).not.toBeInTheDocument();
   });
 

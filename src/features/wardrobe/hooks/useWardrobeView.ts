@@ -5,6 +5,7 @@ import { NO_FILTERS, type WardrobeSortOrder } from '../constants/wardrobeView';
 import type { PieceType } from '../../../entities/piece/constants/categories';
 import type { PieceColor } from '../../../entities/piece/constants/colors';
 import type { Season } from '../../../entities/piece/constants/seasons';
+import type { PieceSubtype } from '../../../entities/piece/constants/subtypes';
 import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import type { WardrobeView } from '../types/wardrobeView';
@@ -20,6 +21,8 @@ export interface WardrobeViewState {
   changeSearch: (search: string) => void;
   togglePieceType: (pieceType: PieceType) => void;
   clearPieceTypes: () => void;
+  toggleSubtype: (subtype: PieceSubtype) => void;
+  clearSubtypes: () => void;
   toggleColor: (color: PieceColor) => void;
   clearColors: () => void;
   changeSeason: (season: Season | null) => void;
@@ -50,8 +53,15 @@ export function useWardrobeView(): WardrobeViewState {
       setView((currentView) => ({
         ...currentView,
         pieceTypes: toggleValue(currentView.pieceTypes, pieceType),
+        subtypes: [],
       })),
-    clearPieceTypes: () => updateView({ pieceTypes: [] }),
+    clearPieceTypes: () => updateView({ pieceTypes: [], subtypes: [] }),
+    toggleSubtype: (subtype) =>
+      setView((currentView) => ({
+        ...currentView,
+        subtypes: toggleValue(currentView.subtypes, subtype),
+      })),
+    clearSubtypes: () => updateView({ subtypes: [] }),
     toggleColor: (color) =>
       setView((currentView) => ({
         ...currentView,
