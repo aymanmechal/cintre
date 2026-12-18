@@ -19,6 +19,13 @@ html {
     color var(--dur-mid) var(--ease-out);
 }
 
+/* Sur téléphone, ce qui est amené à l'écran (champ, carte, ancre) ne finit pas sous l'en-tête ou les onglets. */
+@media (max-width: 899px) {
+  html {
+    scroll-padding: calc(72px + env(safe-area-inset-top)) 0 calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
 body {
   min-height: 100vh;
   font: 400 var(--text-md) / 1.55 var(--font-text);
