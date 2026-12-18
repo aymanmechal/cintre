@@ -1,4 +1,5 @@
 import { DemoModeCard } from '../../demo/components/DemoModeCard/DemoModeCard';
+import { FirstSteps } from '../components/FirstSteps/FirstSteps';
 import { ForgottenSpotlight } from '../components/ForgottenSpotlight/ForgottenSpotlight';
 import { HomeHero } from '../components/HomeHero/HomeHero';
 import { HomeStats } from '../components/HomeStats/HomeStats';
@@ -14,6 +15,7 @@ export function HomePage() {
       <div className={styles.top}>
         <div className={styles.intro}>
           <HomeHero />
+          <FirstSteps />
           <DemoModeCard />
         </div>
         <WeatherOutfit />
