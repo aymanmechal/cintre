@@ -1,4 +1,5 @@
 import { Season } from '../../../entities/piece/constants/seasons';
+import { PieceSubtype } from '../../../entities/piece/constants/subtypes';
 
 export const WEATHER_PLACE_STORAGE_KEY = 'cintre.weatherPlace';
 
@@ -18,6 +19,8 @@ export const HOT_FROM_TEMPERATURE = 22;
 
 export const COLD_BELOW_TEMPERATURE = 12;
 
+export const COLD_FROM_MIN_TEMPERATURE = 8;
+
 export const RAINY_FROM_PROBABILITY = 50;
 
 export enum WeatherFeel {
@@ -33,18 +36,93 @@ export const WEATHER_FEEL_LABELS: Record<WeatherFeel, string> = {
 };
 
 export const WEATHER_FEEL_TIPS: Record<WeatherFeel, string> = {
-  [WeatherFeel.Hot]: 'On met de côté les pièces d’hiver.',
-  [WeatherFeel.Mild]: 'Toute ta garde-robe peut sortir.',
-  [WeatherFeel.Cold]: 'On met de côté les pièces d’été.',
+  [WeatherFeel.Hot]: 'Pas de veste ni de pièces d’hiver aujourd’hui.',
+  [WeatherFeel.Mild]: 'Une veste légère suffit.',
+  [WeatherFeel.Cold]: 'Manteau et pull : on laisse de côté les pièces d’été.',
 };
 
-export const RAIN_TIP = 'Pluie probable : pas de chaussures d’été, pense au parapluie.';
+export const RAIN_TIP = 'Pluie probable : une veste, pas de chaussures d’été, pense au parapluie.';
 
-export const SEASON_SET_ASIDE_BY_FEEL: Record<WeatherFeel, Season | null> = {
-  [WeatherFeel.Hot]: Season.Winter,
-  [WeatherFeel.Mild]: null,
-  [WeatherFeel.Cold]: Season.Summer,
+export const NO_JACKET_TIP = 'Pense à une veste : il n’y en a pas dans ta garde-robe.';
+
+export enum PieceFit {
+  Good = 'bien',
+  Poor = 'moins-bien',
+  Never = 'jamais',
+}
+
+export const SEASON_FIT_BY_FEEL: Record<WeatherFeel, Partial<Record<Season, PieceFit>>> = {
+  [WeatherFeel.Hot]: { [Season.Summer]: PieceFit.Good, [Season.Winter]: PieceFit.Never },
+  [WeatherFeel.Mild]: { [Season.MidSeason]: PieceFit.Good },
+  [WeatherFeel.Cold]: {
+    [Season.Winter]: PieceFit.Good,
+    [Season.MidSeason]: PieceFit.Good,
+    [Season.Summer]: PieceFit.Never,
+  },
 };
+
+export const SUBTYPE_FIT_BY_FEEL: Record<WeatherFeel, Partial<Record<PieceSubtype, PieceFit>>> = {
+  [WeatherFeel.Hot]: {
+    [PieceSubtype.TShirt]: PieceFit.Good,
+    [PieceSubtype.TankTop]: PieceFit.Good,
+    [PieceSubtype.Polo]: PieceFit.Good,
+    [PieceSubtype.ShortSleeveShirt]: PieceFit.Good,
+    [PieceSubtype.Shorts]: PieceFit.Good,
+    [PieceSubtype.Sandals]: PieceFit.Good,
+    [PieceSubtype.Sweatshirt]: PieceFit.Poor,
+    [PieceSubtype.Joggers]: PieceFit.Poor,
+    [PieceSubtype.Sweater]: PieceFit.Never,
+    [PieceSubtype.Coat]: PieceFit.Never,
+    [PieceSubtype.PufferJacket]: PieceFit.Never,
+    [PieceSubtype.Boots]: PieceFit.Never,
+  },
+  [WeatherFeel.Mild]: {
+    [PieceSubtype.Sweatshirt]: PieceFit.Good,
+    [PieceSubtype.Overshirt]: PieceFit.Good,
+    [PieceSubtype.LightJacket]: PieceFit.Good,
+    [PieceSubtype.Coat]: PieceFit.Poor,
+    [PieceSubtype.PufferJacket]: PieceFit.Poor,
+    [PieceSubtype.TankTop]: PieceFit.Poor,
+  },
+  [WeatherFeel.Cold]: {
+    [PieceSubtype.Sweater]: PieceFit.Good,
+    [PieceSubtype.Sweatshirt]: PieceFit.Good,
+    [PieceSubtype.Overshirt]: PieceFit.Good,
+    [PieceSubtype.Coat]: PieceFit.Good,
+    [PieceSubtype.PufferJacket]: PieceFit.Good,
+    [PieceSubtype.Jeans]: PieceFit.Good,
+    [PieceSubtype.Trousers]: PieceFit.Good,
+    [PieceSubtype.Boots]: PieceFit.Good,
+    [PieceSubtype.TShirt]: PieceFit.Poor,
+    [PieceSubtype.Polo]: PieceFit.Poor,
+    [PieceSubtype.LightJacket]: PieceFit.Poor,
+    [PieceSubtype.TankTop]: PieceFit.Never,
+    [PieceSubtype.FootballShirt]: PieceFit.Never,
+    [PieceSubtype.ShortSleeveShirt]: PieceFit.Never,
+    [PieceSubtype.Shorts]: PieceFit.Never,
+    [PieceSubtype.Sandals]: PieceFit.Never,
+  },
+};
+
+export const RAIN_SUBTYPE_FIT: Partial<Record<PieceSubtype, PieceFit>> = {
+  [PieceSubtype.Raincoat]: PieceFit.Good,
+  [PieceSubtype.Boots]: PieceFit.Good,
+  [PieceSubtype.FootballShirt]: PieceFit.Never,
+  [PieceSubtype.Sandals]: PieceFit.Never,
+};
+
+// Hauts qui ne se portent pas seuls par temps froid : écartés s'il n'y a aucune veste.
+export const LIGHT_TOP_SUBTYPES: readonly PieceSubtype[] = [PieceSubtype.TShirt, PieceSubtype.Polo];
+
+// Vestes à prendre d'abord, par ordre de préférence. Une autre veste vient ensuite si
+// la météo en demande une (froid ou pluie).
+export const JACKET_TIERS_BY_FEEL: Record<WeatherFeel, readonly (readonly PieceSubtype[])[]> = {
+  [WeatherFeel.Hot]: [],
+  [WeatherFeel.Mild]: [[PieceSubtype.LightJacket]],
+  [WeatherFeel.Cold]: [[PieceSubtype.Coat, PieceSubtype.PufferJacket], [PieceSubtype.Raincoat]],
+};
+
+export const RAIN_JACKET_TIERS: readonly (readonly PieceSubtype[])[] = [[PieceSubtype.Raincoat]];
 
 export enum WeatherError {
   LocationDenied = 'position-refusee',

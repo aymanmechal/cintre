@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PieceType } from '../constants/categories';
 import { PieceColor } from '../constants/colors';
 import { Season } from '../constants/seasons';
+import { PieceSubtype } from '../constants/subtypes';
 import { toPiece } from './pieceMigration';
 
 const OLD_PIECE = {
@@ -25,6 +26,7 @@ describe('toPiece', () => {
   it('donne des valeurs vides aux nouveaux champs', () => {
     expect(toPiece(OLD_PIECE)).toMatchObject({
       title: 'Pull',
+      subtype: null,
       photoId: null,
       extraPhotoIds: [],
       color: null,
@@ -115,5 +117,16 @@ describe('toPiece', () => {
   it('ignore une couleur ou une saison inconnue', () => {
     const piece = toPiece({ ...OLD_PIECE, color: 'fluo', season: 'automne' });
     expect(piece).toMatchObject({ color: null, season: null });
+  });
+
+  it('garde un sous-type qui va avec le type', () => {
+    const piece = toPiece({ ...OLD_PIECE, subtype: PieceSubtype.FootballShirt });
+    expect(piece.subtype).toBe(PieceSubtype.FootballShirt);
+  });
+
+  it('lit un sous-type inconnu ou qui ne va pas avec le type comme absent, sans écarter la pièce', () => {
+    for (const subtype of ['cape', PieceSubtype.Coat, 3, null]) {
+      expect(toPiece({ ...OLD_PIECE, subtype })).toMatchObject({ id: 3, subtype: null });
+    }
   });
 });

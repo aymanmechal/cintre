@@ -75,6 +75,23 @@ describe('Ajouter une pièce : enregistrement', () => {
     expect(item.piece.id).toBeLessThan(0);
   });
 
+  it('enregistre la sous-catégorie et la vide si le type ne va plus', async () => {
+    const { user } = renderApp('/ajouter');
+    await user.type(nameField(), 'Maillot Barça');
+    await user.selectOptions(screen.getByLabelText('Sous-catégorie'), 'Maillot de foot');
+    await user.selectOptions(screen.getByLabelText('Type'), 'Vestes');
+    expect(screen.getByLabelText('Sous-catégorie')).toHaveValue('');
+    await user.selectOptions(screen.getByLabelText('Type'), 'Hauts');
+    await user.selectOptions(screen.getByLabelText('Sous-catégorie'), 'Maillot de foot');
+    await user.click(screen.getByRole('button', { name: 'Ajouter la pièce' }));
+
+    await within(sidebar()).findByText('Pièce ajoutée');
+    expect(readStoredWardrobe()[0].piece).toMatchObject({
+      pieceType: 'hauts',
+      subtype: 'maillot-foot',
+    });
+  });
+
   it('vide le formulaire après un ajout réussi', async () => {
     const { user } = renderApp('/ajouter');
     await user.type(nameField(), 'Veste en jean');

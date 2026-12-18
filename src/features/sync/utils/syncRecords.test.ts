@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { makeOutfit, makeWardrobeItem } from '../../../test/factories';
 import { RecordList, SyncTable } from '../types/sync';
-import { contentToRecords, fingerprint, readRecord, recordsToContent } from './syncRecords';
+import { PieceType } from '../../../entities/piece/constants/categories';
+import { PieceSubtype } from '../../../entities/piece/constants/subtypes';
+import {
+  contentToRecords,
+  fingerprint,
+  readRecord,
+  recordFingerprint,
+  recordsToContent,
+} from './syncRecords';
 
 const SHIRT = makeWardrobeItem({ id: 1 });
 const CONTENT = {
@@ -53,6 +61,18 @@ describe('syncRecords', () => {
       data: { piece: { id: 7, title: 'Veste', tags: [] }, status: 'owned', lastWornOn: null },
     });
     expect(record?.data).not.toHaveProperty('location');
+  });
+
+  it('garde la sous-catégorie, et une ligne sans elle ne change pas d’empreinte', () => {
+    const top = makeWardrobeItem({ id: 8, pieceType: PieceType.Tops });
+    const withSubtype = { ...top, piece: { ...top.piece, subtype: PieceSubtype.FootballShirt } };
+    const row = { table: SyncTable.Pieces, id: '8', list: RecordList.Active };
+    expect(readRecord({ ...row, data: withSubtype })?.data).toEqual(withSubtype);
+
+    const { subtype, ...oldPiece } = top.piece;
+    expect(subtype).toBeNull();
+    const oldRow = readRecord({ ...row, data: { ...top, piece: oldPiece } });
+    expect(oldRow && recordFingerprint(oldRow)).toBe(recordFingerprint({ ...row, data: top }));
   });
 
   it('refuse une ligne dont l’identifiant ne correspond pas', () => {

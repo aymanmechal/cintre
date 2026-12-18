@@ -7,6 +7,15 @@
   scrollbar-width: none;
 }
 
+.sub {
+  margin-top: var(--s-2);
+}
+
+.sub .chip {
+  padding: 4px 10px;
+  font-size: var(--text-xs);
+}
+
 .chips::-webkit-scrollbar {
   display: none;
 }

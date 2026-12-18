@@ -21,10 +21,18 @@ export const WARDROBE_SORT_ORDERS = Object.values(WardrobeSortOrder);
 
 export const NO_FILTERS: Pick<
   WardrobeView,
-  'search' | 'pieceTypes' | 'colors' | 'season' | 'tag' | 'onlyFavorites' | 'onlyAvailable'
+  | 'search'
+  | 'pieceTypes'
+  | 'subtypes'
+  | 'colors'
+  | 'season'
+  | 'tag'
+  | 'onlyFavorites'
+  | 'onlyAvailable'
 > = {
   search: '',
   pieceTypes: [],
+  subtypes: [],
   colors: [],
   season: null,
   tag: null,

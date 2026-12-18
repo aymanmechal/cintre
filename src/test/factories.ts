@@ -12,6 +12,7 @@ export function makePiece(overrides: Partial<Piece> = {}): Piece {
     title: 'Chemise en lin',
     brand: 'Norse Projects',
     pieceType: PieceType.Shirts,
+    subtype: null,
     price: 100,
     thumbnail: 'https://images.test/piece.png',
     photoId: null,

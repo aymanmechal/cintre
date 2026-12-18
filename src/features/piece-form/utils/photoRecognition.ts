@@ -1,6 +1,7 @@
 import { PIECE_TYPES } from '../../../entities/piece/constants/categories';
 import { toPieceColor } from '../../../entities/piece/utils/colors';
 import { toSeason } from '../../../entities/piece/utils/seasons';
+import { toPieceSubtype } from '../../../entities/piece/utils/subtypes';
 import { isRecord } from '../../../shared/utils/isRecord';
 import type { PhotoRecognition } from '../types/photoRecognition';
 import type { PieceFormValues } from '../types/pieceForm';
@@ -26,9 +27,11 @@ export function toRecognizedValues(
   recognition: PhotoRecognition,
 ): Partial<PieceFormValues> {
   const color = recognition.color ?? values.color;
+  const pieceType = recognition.pieceType ?? values.pieceType;
   return {
     title: values.title.trim() === '' && recognition.title ? recognition.title : values.title,
-    pieceType: recognition.pieceType ?? values.pieceType,
+    pieceType,
+    subtype: toPieceSubtype(pieceType, values.subtype),
     color,
     secondaryColor: values.secondaryColor === color ? null : values.secondaryColor,
     season: recognition.season ?? values.season,

@@ -1,4 +1,4 @@
-import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
+import { formatPieceKind } from '../../../../entities/piece/utils/subtypes';
 import type { WardrobeItem } from '../../../../entities/piece/types/wardrobe';
 import { formatBrand } from '../../../../shared/utils/format';
 import { Badge } from '../../../../shared/ui/Badge/Badge';
@@ -24,7 +24,10 @@ export function WardrobeItemCard({ item, selection }: WardrobeItemCardProps) {
     <article className={styles.card} data-piece-type={piece.pieceType}>
       <div className={styles.media}>
         <PieceImage imageUrl={piece.thumbnail} photoId={piece.photoId} />
-        <Badge label={PIECE_TYPE_LABELS[piece.pieceType]} className={styles.typeBadge} />
+        <Badge
+          label={formatPieceKind(piece.pieceType, piece.subtype)}
+          className={styles.typeBadge}
+        />
         <div className={styles.favorite}>
           <FavoriteButton piece={piece} isSmall />
         </div>

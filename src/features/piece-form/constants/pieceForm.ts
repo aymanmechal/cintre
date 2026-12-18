@@ -18,6 +18,7 @@ export const INITIAL_PIECE_FORM_VALUES: PieceFormValues = {
   title: '',
   brand: '',
   pieceType: DEFAULT_PIECE_TYPE,
+  subtype: null,
   price: '',
   imageUrl: '',
   photoId: null,

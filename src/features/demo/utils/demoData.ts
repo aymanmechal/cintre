@@ -23,6 +23,7 @@ function toDemoItem(spec: DemoPieceSpec, today: Date): WardrobeItem {
       title: spec.title,
       brand: spec.brand,
       pieceType: spec.pieceType,
+      subtype: null,
       price: spec.price,
       thumbnail: buildDemoIllustration(spec.pieceType, spec.color),
       photoId: null,

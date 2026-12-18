@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WEATHER_PLACE_STORAGE_KEY } from '../../constants/weather';
+import { NO_JACKET_TIP, WEATHER_PLACE_STORAGE_KEY } from '../../constants/weather';
 import { PieceType } from '../../../../entities/piece/constants/categories';
 import { Season } from '../../../../entities/piece/constants/seasons';
 import { makeWardrobeItem } from '../../../../test/factories';
@@ -73,6 +73,7 @@ describe('Accueil : tenue météo', () => {
 
     expect(await screen.findByText('Il fait froid à Lyon')).toBeInTheDocument();
     expect(screen.getByText('4 à 9 °C')).toBeInTheDocument();
+    expect(screen.getByText(NO_JACKET_TIP)).toBeInTheDocument();
     expect(screen.queryByRole('article', { name: 'Tenue conseillée' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Voir la tenue' }));
     const idea = screen.getByRole('article', { name: 'Tenue conseillée' });

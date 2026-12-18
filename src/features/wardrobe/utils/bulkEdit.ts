@@ -1,4 +1,9 @@
 import { parseTags } from '../../../entities/piece/utils/tags';
+import {
+  PIECE_SUBTYPES_BY_TYPE,
+  type PieceSubtype,
+} from '../../../entities/piece/constants/subtypes';
+import { toPieceSubtype } from '../../../entities/piece/utils/subtypes';
 import type { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
@@ -17,6 +22,17 @@ export function withFavorite(item: WardrobeItem, isFavorite: boolean): WardrobeI
 export function withTags(item: WardrobeItem, tagsText: string): WardrobeItem {
   const tags = [...new Set([...item.piece.tags, ...parseTags(tagsText)])];
   return { ...item, piece: { ...item.piece, tags } };
+}
+
+export function withSubtype(item: WardrobeItem, subtype: PieceSubtype | null): WardrobeItem {
+  if (subtype !== null && toPieceSubtype(item.piece.pieceType, subtype) === null) return item;
+  return { ...item, piece: { ...item.piece, subtype } };
+}
+
+export function listSharedSubtypes(items: readonly WardrobeItem[]): readonly PieceSubtype[] {
+  const pieceTypes = new Set(items.map((item) => item.piece.pieceType));
+  const [pieceType] = pieceTypes;
+  return pieceTypes.size === 1 ? PIECE_SUBTYPES_BY_TYPE[pieceType] : [];
 }
 
 export function areAllFavorites(items: readonly WardrobeItem[]): boolean {

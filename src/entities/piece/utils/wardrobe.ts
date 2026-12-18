@@ -8,7 +8,7 @@ import type { Piece } from '../types/piece';
 import type { WardrobeItem } from '../types/wardrobe';
 
 export function toPieceSnapshot(piece: Piece): Piece {
-  const { id, title, brand, pieceType, price, thumbnail } = piece;
+  const { id, title, brand, pieceType, subtype, price, thumbnail } = piece;
   const {
     photoId,
     extraPhotoIds,
@@ -27,6 +27,7 @@ export function toPieceSnapshot(piece: Piece): Piece {
     title,
     brand,
     pieceType,
+    subtype,
     price,
     thumbnail,
     photoId,
