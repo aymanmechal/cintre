@@ -11,15 +11,21 @@ Proposées dans `PLAN.md` (idées optionnelles), demandées par Ayman. Aucun for
 - **État de mes données** (`/mes-donnees`, lien dans Moi) : contenu de l'appareil, synchro (dernière réussie, changements en attente), copies mises de côté, corbeille, place utilisée, bouton pour demander un stockage persistant. Lecture seule.
 - Vérifié après fusion : lint, types, Prettier, Vitest (922 verts, 9 ignorés), build (JS principal 357,0 kB, 110,2 kB gzip).
 
+## Fin de matinée du 18/12 (en ligne)
+
+- **Zoom iPhone** : sur écran tactile, les champs ont un texte de 16 px (`base.css`). Safari ne zoome plus. Test E2E `mobile-fields.spec.ts`.
+- **Date d'achat** : la grille du formulaire a une colonne `minmax(0, 1fr)` sur téléphone. Le champ date ne déborde plus. Non reproduit sur PC (WebKit de Windows n'a pas le champ date de l'iPhone) : à confirmer par Ayman.
+- **Sous-catégories** : `Piece.subtype` facultatif (`entities/piece/constants/subtypes.ts`). Pas de nouveau `PieceType`. Champ dans le formulaire et l'import de plusieurs photos, puces dans la garde-robe, choix groupé dans la sélection. Une ancienne version garde la pièce mais peut perdre le sous-type (voir `modele-donnees.md`).
+- **Tenue météo** : froid (moyenne < 12 °C ou minimum ≤ 8 °C) ou pluie : une veste et pas de maillot, short ni sandales. Le cas d'Ayman (7 à 12 °C, pluie 100 %) est un test. Ses 6 maillots du Barça doivent recevoir le sous-type « Maillot de foot » (à faire par lui).
+- La barre de sélection ne montre plus « Disponibilité » (`SHOW_AVAILABILITY`).
+
 ## Matin du 18/12
 
 - Tout le travail de la nuit est sur `main` et en ligne (commits `b8c0c43` à `cc568e1`). CI verte sur chaque push.
 - **Partage** : `/partage/<id qui n'est pas un uuid>` n'appelle plus `get_shared_look` (plus d'erreur 400 dans la console). La page affiche toujours « Ce lien n'existe plus ».
 - **Sauvegardes** : le dépôt est dans `E:\AYMAN\Cintre`. Plus de tâche Windows ni de copie sur le PC (choix d'Ayman) : la copie de référence est celle du dépôt privé `cintre-sauvegardes` (dernière : 18/12 à 4 h 45 UTC, verte). Ses créneaux programmés ne sont pas encore partis seuls : à surveiller (prochain : 14 h 47 UTC). `cintre-db.txt` n'est pas sur ce PC (sans doute sur l'autre) : pas d'accès direct à la base pour l'instant.
 
-## Nuit du 17 au 18/12
-
-Poussé sur `main` le 18/12.
+## Nuit du 17 au 18/12 (en ligne)
 
 - **Goûts** : un changement de goût seul lance maintenant une synchro. Test d'intégration ajouté.
 - **Horloge** : l'heure des changements locaux est corrigée avec l'en-tête `Date` des réponses Supabase (`src/shared/supabase/serverClock.ts`). L'écart n'est gardé que s'il dépasse 2 s, plus l'incertitude de la mesure.
