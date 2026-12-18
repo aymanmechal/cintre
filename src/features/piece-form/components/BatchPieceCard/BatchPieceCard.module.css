@@ -1,0 +1,42 @@
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  min-width: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+}
+
+.thumb {
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--pedestal);
+}
+
+.main {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  align-items: start;
+  gap: var(--s-3);
+}

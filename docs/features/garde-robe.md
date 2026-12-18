@@ -6,6 +6,7 @@ Dossiers : `wardrobe`, `piece-form`, `trash`, `archive`. Visible en V1.
 | -------------------------- | --------------- |
 | `/garde-robe`              | `WardrobePage`  |
 | `/ajouter`                 | `AddPiecePage`  |
+| `/ajouter/plusieurs`       | `AddPiecesPage` |
 | `/garde-robe/:id/modifier` | `EditPiecePage` |
 | `/corbeille`               | `TrashPage`     |
 | `/archives`                | `ArchivePage`   |
@@ -16,6 +17,7 @@ Dossiers : `wardrobe`, `piece-form`, `trash`, `archive`. Visible en V1.
 - Mode « Sélectionner » : favoris et tags en une fois (`wardrobe/utils/bulkEdit.ts`), sur les pièces visibles.
 - Pièce oubliée : pas portée depuis 30 jours (`FORGOTTEN_AFTER_DAYS`).
 - Fiche d'une pièce (`piece-form`) : photo principale et 3 autres au plus, recadrage, détourage, « Remplir avec la photo » (fonction `recognize`, compte connecté nécessaire), coût par port, tenues qui l'utilisent, « Avant d'acheter » sur une envie (tenues rendues possibles, pièces proches déjà possédées).
+- Ajouter plusieurs photos (`/ajouter/plusieurs`, lien depuis Ajouter) : 20 photos au plus, une pièce par photo. Chaque photo est préparée comme dans l'ajout simple (`storePhotoFile`). Compte connecté : reconnaissance une photo après l'autre (`utils/recognitionQueue.ts`) ; la première erreur ou le quota du jour arrête la file, les pièces restantes se remplissent à la main. Une carte par pièce (nom, type, couleurs, « Je l'ai » ou envie). Le bouton ajoute tout par `useAddPiece` si chaque nom est valide, sinon rien n'est ajouté et les cartes « À compléter » sont signalées.
 - Partage d'un lien vers l'app installée : `share_target` du manifeste ouvre `/ajouter?title=&text=&url=`, qui préremplit une envie (`piece-form/utils/sharedPiece.ts`).
 - Supprimer envoie à la corbeille, gardée 30 jours puis purgée au chargement. Vendue ou donnée envoie aux archives, d'où la pièce peut revenir.
 - La disponibilité (à laver, au lavage, prêtée, en réparation) existe dans les données mais est masquée (`SHOW_AVAILABILITY = false`).

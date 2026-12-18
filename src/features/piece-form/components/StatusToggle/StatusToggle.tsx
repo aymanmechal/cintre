@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import {
   OWNERSHIP_STATUSES,
   type OwnershipStatus,
@@ -11,12 +12,14 @@ interface StatusToggleProps {
 }
 
 export function StatusToggle({ value, onChange }: StatusToggleProps) {
+  const labelId = useId();
+
   return (
     <div className={styles.field}>
-      <span className={styles.label} id="piece-status-label">
+      <span className={styles.label} id={labelId}>
         Statut
       </span>
-      <div className={styles.choices} role="group" aria-labelledby="piece-status-label">
+      <div className={styles.choices} role="group" aria-labelledby={labelId}>
         {OWNERSHIP_STATUSES.map((status) => (
           <button
             key={status}
