@@ -26,7 +26,7 @@ Photos : IndexedDB, base `cintre-photos`, magasin `photos`. Clé = identifiant d
 
 ## Les types principaux
 
-- `Piece` (`src/entities/piece/types/piece.ts`) : `id` (nombre), `title`, `brand`, `pieceType`, `price`, `thumbnail`, `photoId`, `extraPhotoIds` (3 max), `color`, `secondaryColor`, `season`, `size`, `material`, `boughtOn`, `productUrl`, `isFavorite`, `tags`.
+- `Piece` (`src/entities/piece/types/piece.ts`) : `id` (nombre), `title`, `brand`, `pieceType`, `subtype` (sous-catégorie ou `null`), `price`, `thumbnail`, `photoId`, `extraPhotoIds` (3 max), `color`, `secondaryColor`, `season`, `size`, `material`, `boughtOn`, `productUrl`, `isFavorite`, `tags`.
 - `WardrobeItem` : `piece`, `status` (`owned` « Je l'ai » ou `wanted` « Envie »), `availability` (masquée à l'écran par `SHOW_AVAILABILITY = false`), `lastWornOn`.
 - `TrashedItem` = `item` + `deletedOn`. `ArchivedItem` = `item` + `reason` (`vendue`, `donnee`) + `archivedOn`.
 - `Outfit` : `id` (UUID), `name`, `pieceIds`, `note`, `score`, `occasion`. `TrashedOutfit` = `outfit` + `deletedOn`.
@@ -38,6 +38,8 @@ Identifiants des pièces : `-Date.now()` pour une pièce créée (`piece-form/ut
 
 - `parseWardrobe`, `parseTrash`, `parseArchive` (`entities/piece/utils/wardrobeStorage.ts`) gardent une pièce seulement si `id` et `price` sont des nombres, `title` un texte, `pieceType` connu et `status` connu. Le reste est écarté sans message. C'est ce qui a vidé la garde-robe d'Ayman (voir `CURRENT.md`).
 - `toPiece` (`entities/piece/utils/pieceMigration.ts`) complète les anciens formats de pièce.
+- `subtype` (`entities/piece/constants/subtypes.ts`) dépend du type : `PIECE_SUBTYPES_BY_TYPE`. Absent, inconnu ou qui ne va pas avec le type : lu `null`, la pièce reste. Les maillots de foot sont des Hauts avec `subtype: "maillot-foot"`, jamais un nouveau `pieceType` (une ancienne version écarterait la pièce).
+- Une version sans `subtype` le retire en lisant la pièce. Elle ne renvoie pas la ligne pour autant (même empreinte qu'en ligne) ; mais si la pièce est modifiée sur cette version, ou si une version d'avant le lot 5 réécrit le bloc `user_data` (reprise par le déclencheur), le sous-type est perdu. La pièce, elle, reste.
 - Le type `vestes` existe dans l'app mais pas dans la fonction `recognize`.
 
 ## Format de sauvegarde (aussi utilisé par le miroir `user_data`)
