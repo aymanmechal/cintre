@@ -1,12 +1,14 @@
 import type { PieceType } from '../constants/categories';
 import type { PieceColor } from '../constants/colors';
 import type { Season } from '../constants/seasons';
+import type { PieceSubtype } from '../constants/subtypes';
 
 export interface Piece {
   id: number;
   title: string;
   brand: string | null;
   pieceType: PieceType;
+  subtype: PieceSubtype | null;
   price: number;
   thumbnail: string;
   photoId: string | null;

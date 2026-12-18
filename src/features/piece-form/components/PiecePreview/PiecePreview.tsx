@@ -1,9 +1,9 @@
-import { PIECE_TYPE_LABELS } from '../../../../entities/piece/constants/categories';
 import {
   PIECE_COLOR_LABELS,
   PIECE_COLOR_SWATCHES,
   type PieceColor,
 } from '../../../../entities/piece/constants/colors';
+import { formatPieceKind } from '../../../../entities/piece/utils/subtypes';
 import type { PieceFormValues } from '../../types/pieceForm';
 import { buildPiecePreview } from '../../utils/piecePreview';
 import { Badge } from '../../../../shared/ui/Badge/Badge';
@@ -24,7 +24,10 @@ export function PiecePreview({ values }: PiecePreviewProps) {
     <figure className={styles.card} data-piece-type={preview.pieceType}>
       <div className={styles.media}>
         <PieceImage imageUrl={preview.imageUrl} photoId={preview.photoId} />
-        <Badge className={styles.badge} label={PIECE_TYPE_LABELS[preview.pieceType]} />
+        <Badge
+          className={styles.badge}
+          label={formatPieceKind(preview.pieceType, values.subtype)}
+        />
       </div>
       <figcaption className={styles.body}>
         <div className={styles.meta}>

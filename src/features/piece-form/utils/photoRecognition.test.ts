@@ -43,6 +43,7 @@ describe('toRecognizedValues', () => {
   it('remplit le nom seulement s’il est vide', () => {
     expect(toRecognizedValues(INITIAL_PIECE_FORM_VALUES, RECOGNITION)).toEqual({
       ...RECOGNITION,
+      subtype: null,
       secondaryColor: null,
     });
     const typed = { ...INITIAL_PIECE_FORM_VALUES, title: 'Mon pull' };
