@@ -1,10 +1,16 @@
 # État courant
 
-Dernière mise à jour : 17 décembre 2026, lots 1 à 8 faits et en production. Le plan complet est dans `PLAN.md`.
+Dernière mise à jour : 18 décembre 2026, lots 1 à 8 faits et en production. Le plan complet est dans `PLAN.md`.
+
+## Matin du 18/12
+
+- Tout le travail de la nuit est sur `main` et en ligne (commits `b8c0c43` à `cc568e1`). CI verte sur chaque push.
+- **Partage** : `/partage/<id qui n'est pas un uuid>` n'appelle plus `get_shared_look` (plus d'erreur 400 dans la console). La page affiche toujours « Ce lien n'existe plus ».
+- **PC réorganisé** : le dépôt est maintenant dans `E:\AYMAN\Cintre`. N'existent plus sur ce PC : `C:\Users\ayman\Desktop\Projets\Cintré`, la tâche Windows « Cintre - sauvegarde Supabase », le dossier `Documents\Cintré-sauvegardes`, `C:\Users\ayman\cintre-db.txt` et le jeton `.supabase\access-token`. Donc pas de copie sur le PC et pas d'accès direct à la base pour l'instant. La copie du dépôt privé `cintre-sauvegardes` marche (dernière : 18/12 à 4 h 45 UTC, verte), mais ses créneaux programmés ne sont pas encore partis seuls : à surveiller (prochain : 14 h 47 UTC). À décider avec Ayman : recréer la tâche du PC avec le nouveau chemin, ou s'en passer.
 
 ## Nuit du 17 au 18/12
 
-Branche locale `nuit`, partie de `main`. Rien n'est poussé.
+Poussé sur `main` le 18/12.
 
 - **Goûts** : un changement de goût seul lance maintenant une synchro. Test d'intégration ajouté.
 - **Horloge** : l'heure des changements locaux est corrigée avec l'en-tête `Date` des réponses Supabase (`src/shared/supabase/serverClock.ts`). L'écart n'est gardé que s'il dépasse 2 s, plus l'incertitude de la mesure.
@@ -34,19 +40,17 @@ En production depuis le 17/12/2026. Détail : `docs/architecture/performance.md`
 - **E2E** : 39 sur 39 verts. Les pages cachées en V1 (associations, valise) sont testées sur un troisième serveur avec toutes les fonctions. Le lien « Mes associations » est dans Moi depuis le lot 7 : test corrigé.
 - **Base** : nouveau test, les migrations rejouées dans l'ordre donnent le même état que `schema.sql` (Postgres en mémoire).
 
-À faire valider par Ayman : pousser `lot8` ; regarder le premier passage de la CI dans l'onglet Actions.
-
 ## Lot 5 : ce qui est fait
 
-Branche locale `lot5`, non poussée. Plan et choix : `docs/architecture/synchro-v2.md` ; fonctionnement : `docs/architecture/synchro.md`. Copie de la base avant changement : `%TEMP%\cintre-lot5\`.
+En production. Plan et choix : `docs/architecture/synchro-v2.md` ; fonctionnement : `docs/architecture/synchro.md`. Copie de la base avant changement : `%TEMP%\cintre-lot5\`.
 
 - **Base** (migration `20261217210000_synchro_v2.sql`, appliquée en ligne le 17/12/2026, ajouts seulement) : tables `pieces`, `outfits`, `worn_entries`, `user_settings` (une ligne par élément, `deleted_at`, `updated_at` posé par la base), `sync_migrations`, `legacy_writes`. Règles : chaque compte lit, crée et modifie ses lignes ; pas de suppression ; rien pour `anon`. `user_data` n'est pas modifié.
-- **Migration des données** : `migrate_user_data` (rejouable), lancée par `supabase/migrer-donnees-v2.sql`. **Pas encore lancée.** Essai dans une transaction annulée sur la vraie base : 5 comptes identiques au bloc, pièce par pièce et tenue par tenue (Ayman : 24 pièces, 9 tenues, 9 jours ; `9a25118a…` : 9 pièces avec `location` gardé, 1 tenue).
+- **Migration des données** : `migrate_user_data` (rejouable), lancée par `supabase/migrer-donnees-v2.sql`, faite le 17/12/2026. Avant, essai dans une transaction annulée sur la vraie base : 5 comptes identiques au bloc, pièce par pièce et tenue par tenue (Ayman : 24 pièces, 9 tenues, 9 jours ; `9a25118a…` : 9 pièces avec `location` gardé, 1 tenue).
 - **Anciennes versions** : la v2 réécrit `user_data` en miroir (`syncVersion: 2`) ; le déclencheur `import_legacy_user_data` reprend dans les lignes ce qu'une ancienne version écrit (ajouts, modifications sans conflit), sans jamais effacer. Trace dans `legacy_writes`.
 - **App** : synchro ligne par ligne (`rowSync.ts`, `mergeRecords.ts`, `cintre.sync`), le dernier écrit gagne par ligne, copies `cintre.snapshots` gardées. Corbeille des tenues (`cintre.outfitTrash`, 30 jours) dans la page Corbeille ; sauvegarde avec `outfitTrash`.
 - **Tests** : SQL de la migration et de la reprise sur une vraie base Postgres en mémoire (`@electric-sql/pglite`, `src/test/synchroV2Sql.test.ts`), fusion, état de synchro, corbeille des tenues.
 
-Reste : lancer la migration des données, puis pousser `lot5` sur `main`. Plus tard, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.
+Plus tard, quand `legacy_writes` ne bouge plus : arrêter le miroir et retirer le déclencheur.
 
 ## Lot 7 : ce qui est fait
 
