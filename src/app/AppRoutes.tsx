@@ -41,6 +41,10 @@ const AddPiecePage = lazyPage(
   () => import('../features/piece-form/pages/AddPiecePage'),
   'AddPiecePage',
 );
+const AddPiecesPage = lazyPage(
+  () => import('../features/piece-form/pages/AddPiecesPage'),
+  'AddPiecesPage',
+);
 const EditPiecePage = lazyPage(
   () => import('../features/piece-form/pages/EditPiecePage'),
   'EditPiecePage',
@@ -81,6 +85,7 @@ export function AppRoutes() {
           <Route path={ROUTES.catalog} element={<ShopsPage />} />
           <Route path={ROUTES.wardrobe} element={<WardrobePage />} />
           <Route path={ROUTES.addPiece} element={<AddPiecePage />} />
+          <Route path={ROUTES.addPieces} element={<AddPiecesPage />} />
           <Route path={ROUTES.piece} element={<PieceDetailPage />} />
           <Route path={ROUTES.editPiece} element={<EditPiecePage />} />
           <Route path={ROUTES.outfits} element={<OutfitsPage />} />

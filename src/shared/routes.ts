@@ -3,6 +3,7 @@ export const ROUTES = {
   catalog: '/catalogue',
   wardrobe: '/garde-robe',
   addPiece: '/ajouter',
+  addPieces: '/ajouter/plusieurs',
   piece: '/garde-robe/:id',
   editPiece: '/garde-robe/:id/modifier',
   outfits: '/tenues',
