@@ -10,6 +10,8 @@ export function HomeStats() {
   const { items } = useWardrobe();
   const { outfits } = useOutfits();
 
+  if (items.length === 0 && outfits.length === 0) return null;
+
   return (
     <section className={styles.stats} aria-label="Ta garde-robe en chiffres">
       <StatCard
