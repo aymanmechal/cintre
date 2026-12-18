@@ -17,6 +17,7 @@ import type { BatchPiece } from '../types/batchImport';
 import type { PieceFormValues } from '../types/pieceForm';
 import { isBatchPieceComplete } from '../utils/batchImport';
 import { toRecognizedValues } from '../utils/photoRecognition';
+import { changePieceFormValues } from '../utils/pieceFormChange';
 import { recognizeInTurn } from '../utils/recognitionQueue';
 import { useAddPiece } from './useAddPiece';
 
@@ -76,7 +77,10 @@ export function useBatchImport(): BatchImportState {
 
   const changeField: ChangeBatchPieceField = useCallback(
     (key, field, value) =>
-      updatePiece(key, (piece) => ({ ...piece, values: { ...piece.values, [field]: value } })),
+      updatePiece(key, (piece) => ({
+        ...piece,
+        values: changePieceFormValues(piece.values, field, value),
+      })),
     [updatePiece],
   );
 

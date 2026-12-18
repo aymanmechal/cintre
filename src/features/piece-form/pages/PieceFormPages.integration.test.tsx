@@ -92,6 +92,15 @@ describe('Ajouter une pièce : enregistrement', () => {
     });
   });
 
+  it('devine la sous-catégorie depuis le nom sans écraser un choix', async () => {
+    const { user } = renderApp('/ajouter');
+    await user.type(nameField(), 'Maillot Barça domicile');
+    expect(screen.getByLabelText('Sous-catégorie')).toHaveValue('maillot-foot');
+    await user.selectOptions(screen.getByLabelText('Sous-catégorie'), 'Sweat');
+    await user.type(nameField(), ' pull');
+    expect(screen.getByLabelText('Sous-catégorie')).toHaveValue('sweat');
+  });
+
   it('vide le formulaire après un ajout réussi', async () => {
     const { user } = renderApp('/ajouter');
     await user.type(nameField(), 'Veste en jean');

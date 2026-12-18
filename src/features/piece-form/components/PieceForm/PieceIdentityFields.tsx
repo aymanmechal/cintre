@@ -2,7 +2,6 @@ import { PIECE_TYPE_OPTIONS } from '../../../../entities/piece/constants/pieceTy
 import type { PieceFormErrors, PieceFormValues, ChangePieceFormField } from '../../types/pieceForm';
 import { PIECE_SUBTYPES_BY_TYPE } from '../../../../entities/piece/constants/subtypes';
 import { toPieceType } from '../../../../entities/piece/utils/categories';
-import { toPieceSubtype } from '../../../../entities/piece/utils/subtypes';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
 import { TextField } from '../../../../shared/ui/Form/TextField';
@@ -19,12 +18,6 @@ interface PieceIdentityFieldsProps {
 
 export function PieceIdentityFields({ values, errors, onChange }: PieceIdentityFieldsProps) {
   const hasSubtypes = PIECE_SUBTYPES_BY_TYPE[values.pieceType].length > 0;
-
-  function changePieceType(value: string) {
-    const pieceType = toPieceType(value);
-    onChange('pieceType', pieceType);
-    onChange('subtype', toPieceSubtype(pieceType, values.subtype));
-  }
 
   return (
     <>
@@ -44,7 +37,7 @@ export function PieceIdentityFields({ values, errors, onChange }: PieceIdentityF
           layout={FieldLayout.Stacked}
           value={values.pieceType}
           options={PIECE_TYPE_OPTIONS}
-          onChange={changePieceType}
+          onChange={(value) => onChange('pieceType', toPieceType(value))}
         />
         <SubtypeField
           id="piece-subtype"

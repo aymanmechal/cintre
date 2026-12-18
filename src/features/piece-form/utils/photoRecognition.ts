@@ -1,10 +1,10 @@
 import { PIECE_TYPES } from '../../../entities/piece/constants/categories';
 import { toPieceColor } from '../../../entities/piece/utils/colors';
 import { toSeason } from '../../../entities/piece/utils/seasons';
-import { toPieceSubtype } from '../../../entities/piece/utils/subtypes';
 import { isRecord } from '../../../shared/utils/isRecord';
 import type { PhotoRecognition } from '../types/photoRecognition';
 import type { PieceFormValues } from '../types/pieceForm';
+import { followSubtype } from './pieceFormChange';
 
 function readText(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
@@ -28,10 +28,12 @@ export function toRecognizedValues(
 ): Partial<PieceFormValues> {
   const color = recognition.color ?? values.color;
   const pieceType = recognition.pieceType ?? values.pieceType;
+  const title =
+    values.title.trim() === '' && recognition.title ? recognition.title : values.title;
   return {
-    title: values.title.trim() === '' && recognition.title ? recognition.title : values.title,
+    title,
     pieceType,
-    subtype: toPieceSubtype(pieceType, values.subtype),
+    subtype: followSubtype(values, { pieceType, title }),
     color,
     secondaryColor: values.secondaryColor === color ? null : values.secondaryColor,
     season: recognition.season ?? values.season,

@@ -4,6 +4,7 @@ import type { Piece } from '../../../entities/piece/types/piece';
 import type { ChangePieceFormField, PieceFormErrors, PieceFormValues } from '../types/pieceForm';
 import type { PhotoRecognition } from '../types/photoRecognition';
 import { toRecognizedValues } from '../utils/photoRecognition';
+import { changePieceFormValues } from '../utils/pieceFormChange';
 import { hasErrors, validatePieceForm } from '../utils/pieceFormValidation';
 
 const NO_ERRORS: PieceFormErrors = {};
@@ -39,7 +40,7 @@ export function usePieceForm({
   const errors = hasTriedToSubmit ? validatePieceForm(values) : NO_ERRORS;
 
   const changeField: ChangePieceFormField = (field, value) => {
-    setValues((currentValues) => ({ ...currentValues, [field]: value }));
+    setValues((currentValues) => changePieceFormValues(currentValues, field, value));
   };
 
   function applyRecognition(recognition: PhotoRecognition) {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PieceType } from '../../../entities/piece/constants/categories';
 import { PieceColor } from '../../../entities/piece/constants/colors';
 import { Season } from '../../../entities/piece/constants/seasons';
+import { PieceSubtype } from '../../../entities/piece/constants/subtypes';
 import { INITIAL_PIECE_FORM_VALUES } from '../constants/pieceForm';
 import { parsePhotoRecognition, toRecognizedValues } from './photoRecognition';
 
@@ -43,7 +44,7 @@ describe('toRecognizedValues', () => {
   it('remplit le nom seulement s’il est vide', () => {
     expect(toRecognizedValues(INITIAL_PIECE_FORM_VALUES, RECOGNITION)).toEqual({
       ...RECOGNITION,
-      subtype: null,
+      subtype: PieceSubtype.Sweater,
       secondaryColor: null,
     });
     const typed = { ...INITIAL_PIECE_FORM_VALUES, title: 'Mon pull' };

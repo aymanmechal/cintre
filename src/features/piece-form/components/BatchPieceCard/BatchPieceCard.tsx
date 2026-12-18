@@ -3,7 +3,6 @@ import { memo } from 'react';
 import { PIECE_TYPE_OPTIONS } from '../../../../entities/piece/constants/pieceTypeOptions';
 import { toPieceType } from '../../../../entities/piece/utils/categories';
 import { toPieceColor } from '../../../../entities/piece/utils/colors';
-import { toPieceSubtype } from '../../../../entities/piece/utils/subtypes';
 import { Badge } from '../../../../shared/ui/Badge/Badge';
 import { FieldLayout } from '../../../../shared/ui/Form/fieldLayout';
 import { SelectField } from '../../../../shared/ui/Form/SelectField';
@@ -81,11 +80,7 @@ export const BatchPieceCard = memo(function BatchPieceCard({
           layout={FieldLayout.Stacked}
           value={values.pieceType}
           options={PIECE_TYPE_OPTIONS}
-          onChange={(value) => {
-            const pieceType = toPieceType(value);
-            onChange(key, 'pieceType', pieceType);
-            onChange(key, 'subtype', toPieceSubtype(pieceType, values.subtype));
-          }}
+          onChange={(value) => onChange(key, 'pieceType', toPieceType(value))}
         />
         <SubtypeField
           id={`${key}-subtype`}

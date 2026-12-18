@@ -61,6 +61,7 @@ describe('Ajouter plusieurs photos', () => {
     expect(recognizePhoto).toHaveBeenCalledTimes(2);
     expect(within(card(1)).getByLabelText(/^Nom/)).toHaveValue('Pull gris');
     expect(within(card(1)).getByLabelText('Couleur')).toHaveValue('gris');
+    expect(within(card(1)).getByLabelText('Sous-catégorie')).toHaveValue('pull');
     expect(within(card(3)).getByText('À compléter')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Ajouter les 3 pièces' }));
@@ -68,14 +69,18 @@ describe('Ajouter plusieurs photos', () => {
     expect(readStoredWardrobe()).toEqual([]);
 
     await user.type(within(card(2)).getByLabelText(/^Nom/), 'Jean brut');
+    await user.selectOptions(within(card(2)).getByLabelText('Type'), 'Bas');
+    expect(within(card(2)).getByLabelText('Sous-catégorie')).toHaveValue('jean');
     await user.click(within(card(2)).getByRole('button', { name: /^J.en ai envie$/ }));
     await user.click(within(card(3)).getByRole('button', { name: 'Retirer la photo 3' }));
     await user.click(screen.getByRole('button', { name: 'Ajouter les 2 pièces' }));
 
     await waitFor(() => expect(readStoredWardrobe()).toHaveLength(2));
-    expect(readStoredWardrobe().map(({ piece, status }) => [piece.title, status])).toEqual([
-      ['Pull gris', OwnershipStatus.Owned],
-      ['Jean brut', OwnershipStatus.Wanted],
+    expect(
+      readStoredWardrobe().map(({ piece, status }) => [piece.title, piece.subtype, status]),
+    ).toEqual([
+      ['Pull gris', 'pull', OwnershipStatus.Owned],
+      ['Jean brut', 'jean', OwnershipStatus.Wanted],
     ]);
     expect(readStoredWardrobe()[0].piece).toMatchObject({
       pieceType: 'hauts',
