@@ -17,6 +17,7 @@ Dossiers : `home`, `me`, `shops`, `demo`, `theme`, plus `src/app/layout/` et `sr
 - Catalogue (`shops`) : 18 boutiques qui ouvrent le site de l'enseigne. Icônes par le service de favicons de Google, lettre en secours.
 - Démo (`demo`, masquée) : 9 pièces fictives (id négatifs) et des tenues `demo-outfit-*`, retirables en un clic.
 - Thème clair ou sombre (`theme`), gardé dans `cintre.theme`.
+- iPhone : `viewport-fit=cover` dans `index.html`, donc les zones sûres (`env(safe-area-inset-*)`) comptent. Les onglets du bas, l'en-tête, le pied de page et `Layout` en tiennent compte. `scroll-padding` (`app/styles/base.css`) garde un champ amené à l'écran hors de l'en-tête et des onglets. Une fenêtre `ConfirmDialog` ouverte bloque le défilement de la page (écran tactile).
 - PWA : `public/manifest.webmanifest` et le service worker (gabarit `src/app/sw.js`, écrit au build), enregistré en production seulement. Chaque build a son propre cache. Détail : `docs/architecture/performance.md`.
 
 ## Fonctions visibles en V1
