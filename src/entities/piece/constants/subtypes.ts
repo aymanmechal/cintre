@@ -83,3 +83,28 @@ export const PIECE_SUBTYPES_BY_TYPE: Record<PieceType, readonly PieceSubtype[]> 
   [PieceType.Jewellery]: [],
   [PieceType.Sunglasses]: [],
 };
+
+// Mots du nom qui désignent une sous-catégorie (mots entiers, pluriel accepté).
+export const PIECE_SUBTYPE_KEYWORDS: Record<PieceSubtype, readonly string[]> = {
+  [PieceSubtype.TShirt]: ['t-shirt', 'tshirt', 'tee-shirt', 'tee'],
+  [PieceSubtype.TankTop]: ['débardeur', 'tank top', 'marcel'],
+  [PieceSubtype.Polo]: ['polo'],
+  [PieceSubtype.Sweater]: ['pull', 'pullover', 'sweater', 'tricot', 'col roulé'],
+  [PieceSubtype.Sweatshirt]: ['sweat', 'sweatshirt', 'hoodie', 'capuche'],
+  [PieceSubtype.FootballShirt]: ['maillot', 'jersey'],
+  [PieceSubtype.ShortSleeveShirt]: ['chemisette', 'manche courte'],
+  [PieceSubtype.Overshirt]: ['surchemise', 'overshirt'],
+  [PieceSubtype.LightJacket]: ['veste légère', 'bomber'],
+  [PieceSubtype.Coat]: ['manteau', 'parka', 'caban', 'trench', 'pardessus'],
+  [PieceSubtype.PufferJacket]: ['doudoune', 'puffer'],
+  [PieceSubtype.Raincoat]: ['imperméable', 'k-way', 'kway', 'coupe-vent', 'ciré'],
+  [PieceSubtype.Jeans]: ['jean', 'denim'],
+  [PieceSubtype.Trousers]: ['pantalon', 'chino', 'cargo'],
+  [PieceSubtype.Shorts]: ['short', 'bermuda'],
+  [PieceSubtype.Joggers]: ['jogging', 'jogger', 'survêtement', 'pantalon de jogging'],
+  [PieceSubtype.Skirt]: ['jupe'],
+  [PieceSubtype.Sneakers]: ['basket', 'sneaker', 'air force', 'air max', 'stan smith', 'converse'],
+  [PieceSubtype.Boots]: ['botte', 'boots', 'bottine'],
+  [PieceSubtype.DressShoes]: ['mocassin', 'derby', 'derbies', 'richelieu'],
+  [PieceSubtype.Sandals]: ['sandale', 'tong', 'claquette', 'nu-pieds'],
+};
