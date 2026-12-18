@@ -61,10 +61,14 @@ Garder une copie de la ligne avant d'écrire.
 
 L'import d'une sauvegarde par l'app est masqué en V1 (`AppFeature.Backup`). Il ne sert pas sans changer `V1_FEATURES`.
 
-## 5. Depuis une sauvegarde du PC
+## 5. Depuis le dépôt privé `cintre-sauvegardes`
 
-Une copie est faite chaque jour dans `C:\Users\ayman\Documents\Cintré-sauvegardes\` (voir `sauvegarder.md`). Supabase n'en fait aucune sur l'offre gratuite.
+Copie automatique deux fois par jour (voir `sauvegarder.md`). Supabase n'en fait aucune sur l'offre gratuite.
 
-1. Choisir le dossier du jour voulu. `user_data.json` contient une ligne par compte (`user_id`, `content`, `updated_at`).
-2. Reprendre le `content` du compte, puis suivre l'étape 4 ci-dessus (copie de la ligne actuelle, un seul `UPDATE`).
-3. Une photo perdue du bucket se renvoie depuis `photos\photos\<user_id>\<photoId>`, au même chemin dans le bucket `photos`.
+1. Télécharger la copie voulue : `gh run list -R aymanmechal/cintre-sauvegardes`, puis `gh run download <id> -R aymanmechal/cintre-sauvegardes -D <dossier hors dépôt>`. Jamais dans `cintre`, qui est public.
+2. Lire `user_data` sans rien restaurer en ligne : `pg_restore -f - --data-only -t user_data public.dump` (même idée pour `pieces`, `outfits`, `worn_entries`). Ou restaurer `public.dump` dans un Postgres local.
+3. Reprendre les données du compte, puis suivre l'étape 4 ci-dessus (copie de la ligne actuelle, un seul `UPDATE`).
+4. Une photo perdue du bucket se renvoie depuis `photos/photos/<user_id>/<photoId>`, au même chemin dans le bucket `photos`.
+5. Un compte perdu est dans `comptes-et-fichiers.dump` (`auth.users`, `auth.identities`).
+
+Une copie faite à la main sur le PC (`node scripts/sauvegarde-supabase.mjs`) a le même contenu en JSON, sans les comptes : `user_data.json` contient une ligne par compte (`user_id`, `content`, `updated_at`).

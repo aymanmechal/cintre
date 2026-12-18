@@ -6,7 +6,7 @@ Dernière mise à jour : 18 décembre 2026, lots 1 à 8 faits et en production. 
 
 - Tout le travail de la nuit est sur `main` et en ligne (commits `b8c0c43` à `cc568e1`). CI verte sur chaque push.
 - **Partage** : `/partage/<id qui n'est pas un uuid>` n'appelle plus `get_shared_look` (plus d'erreur 400 dans la console). La page affiche toujours « Ce lien n'existe plus ».
-- **PC réorganisé** : le dépôt est maintenant dans `E:\AYMAN\Cintre`. N'existent plus sur ce PC : `C:\Users\ayman\Desktop\Projets\Cintré`, la tâche Windows « Cintre - sauvegarde Supabase », le dossier `Documents\Cintré-sauvegardes`, `C:\Users\ayman\cintre-db.txt` et le jeton `.supabase\access-token`. Donc pas de copie sur le PC et pas d'accès direct à la base pour l'instant. La copie du dépôt privé `cintre-sauvegardes` marche (dernière : 18/12 à 4 h 45 UTC, verte), mais ses créneaux programmés ne sont pas encore partis seuls : à surveiller (prochain : 14 h 47 UTC). À décider avec Ayman : recréer la tâche du PC avec le nouveau chemin, ou s'en passer.
+- **Sauvegardes** : le dépôt est dans `E:\AYMAN\Cintre`. Plus de tâche Windows ni de copie sur le PC (choix d'Ayman) : la copie de référence est celle du dépôt privé `cintre-sauvegardes` (dernière : 18/12 à 4 h 45 UTC, verte). Ses créneaux programmés ne sont pas encore partis seuls : à surveiller (prochain : 14 h 47 UTC). `cintre-db.txt` n'est pas sur ce PC (sans doute sur l'autre) : pas d'accès direct à la base pour l'instant.
 
 ## Nuit du 17 au 18/12
 
