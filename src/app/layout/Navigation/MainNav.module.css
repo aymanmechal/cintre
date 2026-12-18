@@ -5,7 +5,8 @@
   bottom: 0;
   left: 0;
   z-index: 20;
-  padding: 6px var(--s-2) max(10px, env(safe-area-inset-bottom));
+  padding: 6px max(var(--s-2), env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+    max(var(--s-2), env(safe-area-inset-left));
   background: color-mix(in srgb, var(--surface) 80%, transparent);
   border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   backdrop-filter: blur(18px) saturate(1.4);

@@ -7,7 +7,7 @@
   max-width: var(--page-max);
   margin: 0 auto;
   /* Laisse la place aux onglets fixés en bas. */
-  padding: 0 var(--s-4) calc(var(--s-5) + 72px);
+  padding: 0 var(--s-4) calc(var(--s-5) + 72px + env(safe-area-inset-bottom));
   color: var(--muted);
   font-size: var(--text-sm);
 }

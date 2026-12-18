@@ -2,6 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Le flou vit sur un pseudo-élément : sur l'en-tête lui-même, il piégerait
