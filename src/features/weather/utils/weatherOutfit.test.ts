@@ -96,6 +96,17 @@ describe('buildWeatherIdeas', () => {
     expect(ideas).toEqual([[12, 11, 13, 14]]);
   });
 
+  it('7 à 12 °C et pluie : devine la sous-catégorie depuis le nom quand elle manque', () => {
+    const named = [
+      makeWardrobeItem({ id: 20, pieceType: PieceType.Tops, title: 'Maillot Barça' }),
+      makeWardrobeItem({ id: 21, pieceType: PieceType.Tops, title: 'Pull marin' }),
+      makeWardrobeItem({ id: 22, pieceType: PieceType.Jackets, title: 'Manteau laine' }),
+      makeWardrobeItem({ id: 23, pieceType: PieceType.Bottoms, title: 'Jean brut' }),
+      makeWardrobeItem({ id: 24, pieceType: PieceType.Shoes, title: 'Baskets blanches' }),
+    ];
+    expect(ideaIds(named, AYMAN_DAY)).toEqual([[22, 21, 23, 24]]);
+  });
+
   it('par froid, prend le manteau avant une autre veste', () => {
     const [first] = ideaIds([LIGHT_JACKET, COAT, PULL, JEAN], COLD_DRY);
     expect(first).toEqual([12, 11, 13]);

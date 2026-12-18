@@ -18,6 +18,7 @@ import type { Outfit, OutfitIdea } from '../../../entities/outfit/types/outfit';
 import { buildOutfitIdeas, isWearable } from '../../../entities/outfit/utils/combinations';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import { Season } from '../../../entities/piece/constants/seasons';
+import { subtypeOrGuess } from '../../../entities/piece/utils/subtypeGuess';
 
 export interface WeatherIdeas {
   ideas: OutfitIdea[];
@@ -48,7 +49,8 @@ function slotOf(item: WardrobeItem): OutfitSlot {
 }
 
 function listFits(item: WardrobeItem, weather: WeatherSummary): (PieceFit | undefined)[] {
-  const { season, subtype } = item.piece;
+  const { season } = item.piece;
+  const subtype = subtypeOrGuess(item.piece);
   const feel = toWeatherFeel(weather);
   const fits = [
     season === null ? undefined : SEASON_FIT_BY_FEEL[feel][season],
@@ -89,7 +91,7 @@ function jacketTier(item: WardrobeItem, weather: WeatherSummary): number | null 
   const feel = toWeatherFeel(weather);
   const tiers =
     isRainy(weather) && feel !== WeatherFeel.Cold ? RAIN_JACKET_TIERS : JACKET_TIERS_BY_FEEL[feel];
-  const { subtype } = item.piece;
+  const subtype = subtypeOrGuess(item.piece);
   const index = tiers.findIndex((tier) => subtype !== null && tier.includes(subtype));
   if (index >= 0) return index;
   return needsJacket(weather) ? tiers.length : null;
@@ -121,7 +123,7 @@ export function hasJacketForWeather(
 }
 
 function isLightTopAlone(item: WardrobeItem, hasJacket: boolean, weather: WeatherSummary): boolean {
-  const { subtype } = item.piece;
+  const subtype = subtypeOrGuess(item.piece);
   return (
     !hasJacket &&
     toWeatherFeel(weather) === WeatherFeel.Cold &&
