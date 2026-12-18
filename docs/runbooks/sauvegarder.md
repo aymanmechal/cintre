@@ -35,7 +35,7 @@ Register-ScheduledTask -TaskName 'Cintre - sauvegarde Supabase' -Action $action 
 
 ## Seconde copie, hors du PC : dépôt privé `cintre-sauvegardes`
 
-Depuis le 17/12/2026, le dépôt privé `aymanmechal/cintre-sauvegardes` lance chaque nuit (3 h 30 UTC) un workflow GitHub Actions :
+Depuis le 17/12/2026, le dépôt privé `aymanmechal/cintre-sauvegardes` lance un workflow GitHub Actions deux fois par jour (3 h 17 et 14 h 47 UTC). GitHub peut retarder ou sauter un créneau programmé : le 18/12, celui de la nuit n'est pas parti et la copie a été lancée à la main. Les deux créneaux évitent un jour sans copie.
 
 - `public.dump` : `pg_dump` du schéma `public` (structure et données).
 - `comptes-et-fichiers.dump` : données de `auth.users`, `auth.identities`, `storage.buckets` et `storage.objects`. Les comptes sont donc sauvegardés.
