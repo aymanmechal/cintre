@@ -55,4 +55,4 @@ docs/
 
 ## Idées optionnelles
 
-Hors lots, à proposer à Ayman le moment venu : import de plusieurs photos d'un coup avec reconnaissance, premier lancement guidé, écran « État de mes données ».
+Faites le 18/12/2026 : import de plusieurs photos d'un coup avec reconnaissance, premier lancement guidé, écran « État de mes données ».

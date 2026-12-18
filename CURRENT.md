@@ -2,6 +2,15 @@
 
 Dernière mise à jour : 18 décembre 2026, lots 1 à 8 faits et en production. Le plan complet est dans `PLAN.md`.
 
+## 18/12 : trois nouvelles fonctions
+
+Proposées dans `PLAN.md` (idées optionnelles), demandées par Ayman. Aucun format stocké ni synchro changés.
+
+- **Ajouter plusieurs photos** (`/ajouter/plusieurs`, lien dans Ajouter) : 20 photos au plus, reconnaissance une par une si connecté (arrêt propre au quota), une carte par pièce, puis « Ajouter les N pièces ». Les ids des pièces créées à la suite ne se répètent plus (`createCustomPieceId`). Voir `docs/features/garde-robe.md`.
+- **Premiers pas** (accueil) : 3 étapes qui se cochent seules (pièce, tenue, jour noté), « Masquer » garde `cintre.firstSteps` sur l'appareil. Invisible pour qui a déjà tout fait. Chiffres de l'accueil cachés pour un compte vide.
+- **État de mes données** (`/mes-donnees`, lien dans Moi) : contenu de l'appareil, synchro (dernière réussie, changements en attente), copies mises de côté, corbeille, place utilisée, bouton pour demander un stockage persistant. Lecture seule.
+- Vérifié après fusion : lint, types, Prettier, Vitest (922 verts, 9 ignorés), build (JS principal 357,0 kB, 110,2 kB gzip).
+
 ## Matin du 18/12
 
 - Tout le travail de la nuit est sur `main` et en ligne (commits `b8c0c43` à `cc568e1`). CI verte sur chaque push.
@@ -176,7 +185,7 @@ Lu en lecture seule dans `public.user_data`, compte `e5358cdd…` (pseudo « Aym
 
 ## Chiffres de référence
 
-- Vitest : 137 fichiers, 887 tests verts, 9 ignorés (disponibilité masquée par `SHOW_AVAILABILITY`).
+- Vitest : 922 tests verts, 9 ignorés (18/12/2026) (disponibilité masquée par `SHOW_AVAILABILITY`).
 - Lint : 0 erreur, 0 avertissement.
 - Build avant refonte : `index.js` 459 ko (144 ko gzip), `index.css` 78 ko, plus le moteur de détourage (wasm de 24 Mo, chargé à la demande).
 - Playwright : 39 tests verts, environ 40 s (Chromium installé avec `npx playwright install chromium`).
