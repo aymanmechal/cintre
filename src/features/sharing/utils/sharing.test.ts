@@ -5,6 +5,7 @@ import {
   buildVoteChoices,
   countVotes,
   formatVoteSummary,
+  isShareId,
   parseMyShares,
   parseSharedOutfit,
 } from './sharing';
@@ -26,6 +27,13 @@ describe('parseSharedOutfit', () => {
   it('refuse une réponse vide ou sans tenue', () => {
     expect(parseSharedOutfit(null)).toBeNull();
     expect(parseSharedOutfit({ id: 'a', title: 'x', looks: [] })).toBeNull();
+  });
+});
+
+describe('isShareId', () => {
+  it('ne reconnaît que les identifiants de partage', () => {
+    expect(isShareId('3f6c2a1e-8b4d-4c2a-9f1e-2b7d5c9a0e14')).toBe(true);
+    expect(isShareId('vieux')).toBe(false);
   });
 });
 

@@ -5,6 +5,12 @@ import type { MyShare, SharedLook, SharedOutfit, VoteChoice } from '../types/sha
 
 export class TooManySharesError extends Error {}
 
+const SHARE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isShareId(value: string): boolean {
+  return SHARE_ID_PATTERN.test(value);
+}
+
 function toStrings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((entry) => typeof entry === 'string') : [];
 }

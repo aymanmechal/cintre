@@ -6,7 +6,7 @@ import {
   VOTE_SHARED_LOOK_FUNCTION,
 } from '../constants/sharing';
 import type { SharedLook } from '../types/sharing';
-import { TooManySharesError } from '../utils/sharing';
+import { isShareId, TooManySharesError } from '../utils/sharing';
 
 async function requireSupabase() {
   const supabase = await getSupabase();
@@ -27,6 +27,7 @@ export async function createShare(title: string, looks: readonly SharedLook[]): 
 }
 
 export async function fetchSharedOutfit(shareId: string): Promise<unknown> {
+  if (!isShareId(shareId)) return null;
   const supabase = await requireSupabase();
   const { data, error } = await supabase.rpc(GET_SHARED_LOOK_FUNCTION, {
     look_id: shareId,
