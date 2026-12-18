@@ -20,7 +20,7 @@ La carte météo n'a pas de route : elle est sur l'accueil, visible en V1.
   - Froid : une veste (manteau ou doudoune d'abord, puis imperméable, puis une autre). Ni débardeur, ni maillot de foot, ni chemisette, ni short, ni sandales, ni pièce d'été. T-shirt et polo seulement avec une veste, après pull et sweat.
   - Pluie : une veste (imperméable d'abord), ni sandales, ni chaussures d'été, ni maillot de foot.
   - Doux : une veste légère si elle existe. Chaud : pas de veste (sauf pluie), pas de pièce d'hiver.
-  - Saison et sous-catégorie donnent un score. Une pièce sans l'une ni l'autre reste possible, après celles qui vont avec la météo. Une idée par haut, la première parmi les meilleures (change chaque jour), « Une autre tenue » passe à la suivante.
+  - Saison et sous-catégorie donnent un score. Sans sous-catégorie, celle devinée depuis le nom sert (rien n'est écrit). Une pièce sans l'une ni l'autre reste possible, après celles qui vont avec la météo. Une idée par haut, la première parmi les meilleures (change chaque jour), « Une autre tenue » passe à la suivante.
   - Pas de veste alors qu'il en faut une : la tenue est proposée quand même et un conseil dit « Pense à une veste ».
 - Valise (masquée) : destination, départ, 1 à 14 jours. Un haut pour 2 jours, un bas pour 3, une paire de chaussures, une tenue par jour. Données dans `cintre.suitcase`.
 
