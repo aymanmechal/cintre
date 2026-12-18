@@ -21,11 +21,11 @@ export function useWeatherOutfit(weather: WeatherSummary): WeatherOutfitState {
   const today = useToday();
   const { keptOutfitName, keepIdea } = useKeepOutfitIdea();
   const [shuffleCount, setShuffleCount] = useState(0);
-  const ideas = buildWeatherIdeas(items, outfits, weather);
+  const weatherIdeas = buildWeatherIdeas(items, outfits, weather);
 
   return {
-    idea: pickWeatherIdea(ideas, today, shuffleCount),
-    canShuffle: ideas.length > 1,
+    idea: pickWeatherIdea(weatherIdeas, today, shuffleCount),
+    canShuffle: weatherIdeas.ideas.length > 1,
     keptOutfitName,
     shuffle: () => setShuffleCount((count) => count + 1),
     keepIdea,
