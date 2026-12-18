@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 
 const PIXEL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+const BRUNCH_ID = '3f6c2a1e-8b4d-4c2a-9f1e-2b7d5c9a0e14';
+const DUEL_ID = '7a1d9c3b-2e5f-4b8a-a6c4-1f0e9d8b7c26';
 const CORS_HEADERS = {
   'access-control-allow-origin': '*',
   'access-control-allow-headers': '*',
@@ -29,13 +31,13 @@ async function mockSupabase(page: Page, sharedLook: object): Promise<string[]> {
 test('un ami vote pour une tenue partagée', async ({ page }) => {
   const look = { name: 'Brunch', image: PIXEL };
   const votes = await mockSupabase(page, {
-    id: 'abc',
+    id: BRUNCH_ID,
     title: 'Brunch',
     looks: [look],
     votes: ['love'],
   });
 
-  await page.goto('/partage/abc');
+  await page.goto(`/partage/${BRUNCH_ID}`);
   await expect(page.getByRole('heading', { name: 'Brunch' })).toBeVisible();
   await page.getByRole('button', { name: /Trop stylé/ }).click();
 
@@ -50,13 +52,13 @@ test('un ami départage deux tenues', async ({ page }) => {
     { name: 'Soirée', image: PIXEL },
   ];
   const votes = await mockSupabase(page, {
-    id: 'duel',
+    id: DUEL_ID,
     title: 'Brunch ou Soirée ?',
     looks,
     votes: [],
   });
 
-  await page.goto('/partage/duel');
+  await page.goto(`/partage/${DUEL_ID}`);
   await page.getByRole('button', { name: /Soirée/ }).click();
 
   await expect(page.getByText('Merci pour ton avis')).toBeVisible();
@@ -65,13 +67,13 @@ test('un ami départage deux tenues', async ({ page }) => {
 
 test('un vote ne se fait qu’une fois, même après rechargement', async ({ page }) => {
   await mockSupabase(page, {
-    id: 'abc',
+    id: BRUNCH_ID,
     title: 'Brunch',
     looks: [{ name: 'Brunch', image: PIXEL }],
     votes: [],
   });
 
-  await page.goto('/partage/abc');
+  await page.goto(`/partage/${BRUNCH_ID}`);
   await page.getByRole('button', { name: /J’adore/ }).click();
   await page.reload();
 
