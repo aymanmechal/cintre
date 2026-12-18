@@ -100,6 +100,11 @@ export function SelectionBar({ selection }: SelectionBarProps) {
               }}
             />
           )}
+          {selection.guessableCount > 0 && (
+            <Button onClick={selection.applyGuessedSubtypes}>
+              Ranger d’après le nom ({selection.guessableCount})
+            </Button>
+          )}
           <TextField
             id="selection-tags"
             label="Ajouter des tags"

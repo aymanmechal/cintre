@@ -5,11 +5,13 @@ import { useWardrobe } from '../../../entities/piece/context/useWardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 import {
   areAllFavorites,
+  listGuessableItems,
   listSharedSubtypes,
   selectItemsByIds,
   toggleId,
   withAvailability,
   withFavorite,
+  withGuessedSubtype,
   withStatus,
   withSubtype,
   withTags,
@@ -20,6 +22,7 @@ export interface WardrobeSelection {
   selectedCount: number;
   allAreFavorites: boolean;
   sharedSubtypes: readonly PieceSubtype[];
+  guessableCount: number;
   isSelected: (pieceId: number) => boolean;
   toggleSelecting: () => void;
   toggleItem: (pieceId: number) => void;
@@ -30,6 +33,7 @@ export interface WardrobeSelection {
   applyFavorite: () => void;
   applyTags: (tagsText: string) => void;
   applySubtype: (subtype: PieceSubtype | null) => void;
+  applyGuessedSubtypes: () => void;
 }
 
 export function useWardrobeSelection(visibleItems: readonly WardrobeItem[]): WardrobeSelection {
@@ -38,6 +42,7 @@ export function useWardrobeSelection(visibleItems: readonly WardrobeItem[]): War
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const selectedItems = selectItemsByIds(visibleItems, selectedIds);
   const allAreFavorites = areAllFavorites(selectedItems);
+  const guessableItems = listGuessableItems(selectedItems);
 
   function updateSelectedItems(change: (item: WardrobeItem) => WardrobeItem) {
     selectedItems.forEach((item) => updateItem(change(item)));
@@ -48,6 +53,7 @@ export function useWardrobeSelection(visibleItems: readonly WardrobeItem[]): War
     selectedCount: selectedItems.length,
     allAreFavorites,
     sharedSubtypes: listSharedSubtypes(selectedItems),
+    guessableCount: guessableItems.length,
     isSelected: (pieceId) => selectedIds.includes(pieceId),
     toggleSelecting: () => {
       setIsSelecting((current) => !current);
@@ -62,5 +68,7 @@ export function useWardrobeSelection(visibleItems: readonly WardrobeItem[]): War
     applyFavorite: () => updateSelectedItems((item) => withFavorite(item, !allAreFavorites)),
     applyTags: (tagsText) => updateSelectedItems((item) => withTags(item, tagsText)),
     applySubtype: (subtype) => updateSelectedItems((item) => withSubtype(item, subtype)),
+    applyGuessedSubtypes: () =>
+      guessableItems.forEach((item) => updateItem(withGuessedSubtype(item))),
   };
 }

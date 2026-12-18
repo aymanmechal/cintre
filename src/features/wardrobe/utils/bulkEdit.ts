@@ -4,6 +4,7 @@ import {
   type PieceSubtype,
 } from '../../../entities/piece/constants/subtypes';
 import { toPieceSubtype } from '../../../entities/piece/utils/subtypes';
+import { subtypeOrGuess } from '../../../entities/piece/utils/subtypeGuess';
 import type { Availability, OwnershipStatus } from '../../../entities/piece/constants/wardrobe';
 import type { WardrobeItem } from '../../../entities/piece/types/wardrobe';
 
@@ -27,6 +28,14 @@ export function withTags(item: WardrobeItem, tagsText: string): WardrobeItem {
 export function withSubtype(item: WardrobeItem, subtype: PieceSubtype | null): WardrobeItem {
   if (subtype !== null && toPieceSubtype(item.piece.pieceType, subtype) === null) return item;
   return { ...item, piece: { ...item.piece, subtype } };
+}
+
+export function listGuessableItems(items: readonly WardrobeItem[]): WardrobeItem[] {
+  return items.filter((item) => item.piece.subtype === null && subtypeOrGuess(item.piece) !== null);
+}
+
+export function withGuessedSubtype(item: WardrobeItem): WardrobeItem {
+  return withSubtype(item, subtypeOrGuess(item.piece));
 }
 
 export function listSharedSubtypes(items: readonly WardrobeItem[]): readonly PieceSubtype[] {

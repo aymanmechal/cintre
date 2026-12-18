@@ -14,7 +14,9 @@ interface KeywordMatch {
 }
 
 function toWords(text: string): string {
-  return ` ${normalizeForSearch(text).replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  return ` ${normalizeForSearch(text)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()} `;
 }
 
 function findKeyword(words: string, keyword: string): number {

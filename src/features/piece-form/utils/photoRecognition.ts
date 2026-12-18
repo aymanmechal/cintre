@@ -28,8 +28,7 @@ export function toRecognizedValues(
 ): Partial<PieceFormValues> {
   const color = recognition.color ?? values.color;
   const pieceType = recognition.pieceType ?? values.pieceType;
-  const title =
-    values.title.trim() === '' && recognition.title ? recognition.title : values.title;
+  const title = values.title.trim() === '' && recognition.title ? recognition.title : values.title;
   return {
     title,
     pieceType,

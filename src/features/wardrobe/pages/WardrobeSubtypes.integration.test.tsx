@@ -54,4 +54,23 @@ describe('Garde-robe : sous-catégories', () => {
     expect(isShown('Barça extérieur')).toBe(true);
     expect(isShown('Pull marin')).toBe(false);
   });
+
+  it('range d’après le nom les pièces sans sous-catégorie', async () => {
+    const named = [
+      makeWardrobeItem({ id: 1, title: 'Maillot Barça', pieceType: PieceType.Tops }),
+      makeWardrobeItem({ id: 2, title: 'Haut rayé', pieceType: PieceType.Tops }),
+      makeWardrobeItem({ id: 3, title: 'Jean brut', pieceType: PieceType.Bottoms }),
+    ].map((item) => ({ ...item, piece: { ...item.piece, thumbnail: '' } }));
+    const { user } = renderApp('/garde-robe', { wardrobe: named });
+    await user.click(screen.getByRole('button', { name: 'Sélectionner' }));
+    await user.click(screen.getByRole('button', { name: 'Tout sélectionner' }));
+    await user.click(screen.getByRole('button', { name: 'Ranger d’après le nom (2)' }));
+
+    expect(readStoredWardrobe().map((item) => item.piece.subtype)).toEqual([
+      PieceSubtype.FootballShirt,
+      null,
+      PieceSubtype.Jeans,
+    ]);
+    expect(screen.queryByRole('button', { name: /Ranger d’après le nom/ })).not.toBeInTheDocument();
+  });
 });

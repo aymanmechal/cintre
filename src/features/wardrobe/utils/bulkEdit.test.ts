@@ -7,11 +7,13 @@ import { PieceSubtype } from '../../../entities/piece/constants/subtypes';
 import {
   areAllFavorites,
   formatSelectionCount,
+  listGuessableItems,
   listSharedSubtypes,
   selectItemsByIds,
   toggleId,
   withAvailability,
   withFavorite,
+  withGuessedSubtype,
   withStatus,
   withSubtype,
   withTags,
@@ -29,6 +31,19 @@ describe('bulkEdit', () => {
     );
     expect(withSubtype(shoes, PieceSubtype.FootballShirt)).toBe(shoes);
     expect(withSubtype(top, null).piece.subtype).toBeNull();
+  });
+
+  it('range d’après le nom les pièces sans sous-catégorie', () => {
+    const barca = makeWardrobeItem({ id: 7, pieceType: PieceType.Tops, title: 'Maillot Barça' });
+    const chosen = makeWardrobeItem({
+      id: 8,
+      pieceType: PieceType.Tops,
+      title: 'Maillot PSG',
+      subtype: PieceSubtype.TShirt,
+    });
+    const plain = makeWardrobeItem({ id: 9, pieceType: PieceType.Tops, title: 'Haut rayé' });
+    expect(listGuessableItems([barca, chosen, plain])).toEqual([barca]);
+    expect(withGuessedSubtype(barca).piece.subtype).toBe(PieceSubtype.FootballShirt);
   });
 
   it('propose les sous-catégories quand la sélection a un seul type', () => {
