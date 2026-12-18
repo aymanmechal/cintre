@@ -15,6 +15,10 @@ import { lazyPage } from './lazyPage';
 const AccountPage = lazyPage(() => import('../features/auth/pages/AccountPage'), 'AccountPage');
 const ArchivePage = lazyPage(() => import('../features/archive/pages/ArchivePage'), 'ArchivePage');
 const BackupPage = lazyPage(() => import('../features/backup/pages/BackupPage'), 'BackupPage');
+const DataStatusPage = lazyPage(
+  () => import('../features/sync/pages/DataStatusPage'),
+  'DataStatusPage',
+);
 const CalendarPage = lazyPage(
   () => import('../features/calendar/pages/CalendarPage'),
   'CalendarPage',
@@ -134,6 +138,7 @@ export function AppRoutes() {
               />
             }
           />
+          <Route path={ROUTES.dataStatus} element={<DataStatusPage />} />
           <Route path={ROUTES.me} element={<MePage accountStatus={<AccountStatusBadge />} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
