@@ -14,6 +14,7 @@ import {
 } from '../../../../entities/piece/constants/subtypes';
 import type { WardrobeSelection } from '../../hooks/useWardrobeSelection';
 import { formatSelectionCount } from '../../utils/bulkEdit';
+import { SHOW_AVAILABILITY } from '../../../../entities/piece/constants/wardrobe';
 import { toAvailability, toOwnershipStatus } from '../../../../entities/piece/utils/wardrobe';
 import styles from './SelectionBar.module.css';
 
@@ -63,16 +64,18 @@ export function SelectionBar({ selection }: SelectionBarProps) {
           <Button variant={ButtonVariant.Primary} onClick={selection.applyFavorite}>
             {selection.allAreFavorites ? 'Retirer des favoris' : 'Mettre en favoris'}
           </Button>
-          <SelectField
-            id="selection-availability"
-            label="Disponibilité"
-            layout={FieldLayout.Stacked}
-            value={NO_CHOICE}
-            options={AVAILABILITY_CHOICES}
-            onChange={(value) => {
-              if (value !== NO_CHOICE) selection.applyAvailability(toAvailability(value));
-            }}
-          />
+          {SHOW_AVAILABILITY && (
+            <SelectField
+              id="selection-availability"
+              label="Disponibilité"
+              layout={FieldLayout.Stacked}
+              value={NO_CHOICE}
+              options={AVAILABILITY_CHOICES}
+              onChange={(value) => {
+                if (value !== NO_CHOICE) selection.applyAvailability(toAvailability(value));
+              }}
+            />
+          )}
           <SelectField
             id="selection-status"
             label="Statut"

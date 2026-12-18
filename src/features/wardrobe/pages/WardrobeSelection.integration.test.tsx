@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { makeWardrobeItem } from '../../../test/factories';
 import { readStoredWardrobe, renderApp } from '../../../test/renderApp';
-import { Availability } from '../../../entities/piece/constants/wardrobe';
+import { Availability, SHOW_AVAILABILITY } from '../../../entities/piece/constants/wardrobe';
 
 const WARDROBE = [
   makeWardrobeItem({ id: 1, title: 'Chemise lin', tags: ['ete'] }),
@@ -46,7 +46,7 @@ describe('Garde-robe : sélection multiple', () => {
     expect(readStoredWardrobe().every((item) => !item.piece.isFavorite)).toBe(true);
   });
 
-  it('change la disponibilité des pièces choisies', async () => {
+  it.skipIf(!SHOW_AVAILABILITY)('change la disponibilité des pièces choisies', async () => {
     const user = await startSelecting();
     await user.click(screen.getByLabelText('Sélectionner Jean brut'));
     await user.click(screen.getByLabelText('Sélectionner Pull marin'));
