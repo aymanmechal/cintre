@@ -2,9 +2,11 @@ import { PieceType } from './categories';
 
 export enum PieceSubtype {
   TShirt = 't-shirt',
+  Longsleeve = 'longsleeve',
   TankTop = 'debardeur',
   Polo = 'polo',
   Sweater = 'pull',
+  Cardigan = 'cardigan',
   Sweatshirt = 'sweat',
   FootballShirt = 'maillot-foot',
   ShortSleeveShirt = 'chemisette',
@@ -26,9 +28,11 @@ export enum PieceSubtype {
 
 export const PIECE_SUBTYPE_LABELS: Record<PieceSubtype, string> = {
   [PieceSubtype.TShirt]: 'T-shirt',
+  [PieceSubtype.Longsleeve]: 'Longsleeve',
   [PieceSubtype.TankTop]: 'Débardeur',
   [PieceSubtype.Polo]: 'Polo',
   [PieceSubtype.Sweater]: 'Pull',
+  [PieceSubtype.Cardigan]: 'Cardigan',
   [PieceSubtype.Sweatshirt]: 'Sweat',
   [PieceSubtype.FootballShirt]: 'Maillot de foot',
   [PieceSubtype.ShortSleeveShirt]: 'Chemisette',
@@ -51,9 +55,11 @@ export const PIECE_SUBTYPE_LABELS: Record<PieceSubtype, string> = {
 export const PIECE_SUBTYPES_BY_TYPE: Record<PieceType, readonly PieceSubtype[]> = {
   [PieceType.Tops]: [
     PieceSubtype.TShirt,
+    PieceSubtype.Longsleeve,
     PieceSubtype.TankTop,
     PieceSubtype.Polo,
     PieceSubtype.Sweater,
+    PieceSubtype.Cardigan,
     PieceSubtype.Sweatshirt,
     PieceSubtype.FootballShirt,
   ],
@@ -87,9 +93,18 @@ export const PIECE_SUBTYPES_BY_TYPE: Record<PieceType, readonly PieceSubtype[]> 
 // Mots du nom qui désignent une sous-catégorie (mots entiers, pluriel accepté).
 export const PIECE_SUBTYPE_KEYWORDS: Record<PieceSubtype, readonly string[]> = {
   [PieceSubtype.TShirt]: ['t-shirt', 'tshirt', 'tee-shirt', 'tee'],
+  [PieceSubtype.Longsleeve]: [
+    'longsleeve',
+    'long sleeve',
+    'manche longue',
+    't-shirt manche longue',
+    'tee-shirt manche longue',
+    'tee manche longue',
+  ],
   [PieceSubtype.TankTop]: ['débardeur', 'tank top', 'marcel'],
   [PieceSubtype.Polo]: ['polo'],
   [PieceSubtype.Sweater]: ['pull', 'pullover', 'sweater', 'tricot', 'col roulé'],
+  [PieceSubtype.Cardigan]: ['cardigan', 'gilet'],
   [PieceSubtype.Sweatshirt]: ['sweat', 'sweatshirt', 'hoodie', 'capuche'],
   [PieceSubtype.FootballShirt]: ['maillot', 'jersey'],
   [PieceSubtype.ShortSleeveShirt]: ['chemisette', 'manche courte'],
