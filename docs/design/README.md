@@ -32,7 +32,7 @@ L'app suit la DA Ay depuis le lot 7.
 
 ## Écarts avec la maquette (lot 7)
 
-Choix faits pendant l'intégration, à valider par Ayman :
+Choix faits pendant l'intégration, validés par Ayman le 18/12/2026. Il préfère qu'on s'écarte de la maquette quand c'est mieux pour l'utilisateur :
 
 - « Enregistré sur cet appareil » est dans le pied de page, pas dans la barre latérale.
 - Accueil : la tenue météo reste derrière « Voir la tenue » ; les conseils sont visibles tout de suite. Les boutons de la météo et de la démo sont doux : une seule action corail par écran.

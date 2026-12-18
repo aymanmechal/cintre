@@ -15,7 +15,7 @@ Poussé sur `main` le 18/12.
 - **Goûts** : un changement de goût seul lance maintenant une synchro. Test d'intégration ajouté.
 - **Horloge** : l'heure des changements locaux est corrigée avec l'en-tête `Date` des réponses Supabase (`src/shared/supabase/serverClock.ts`). L'écart n'est gardé que s'il dépasse 2 s, plus l'incertitude de la mesure.
 - **Icônes** : les graisses Phosphor `thin` et `light` sont retirées au build. JS principal : 392,5 kB → 372,7 kB (122,0 → 116,0 kB gzip). 15 captures identiques avant et après. Détail : `docs/architecture/performance.md`.
-- **npm audit** : vite 8.3.5 → 8.3.8 (faille critique du serveur de dev) et react-router 8.5.0 → 8.5.5 (2 failles hautes). `npm audit fix` montait vite en 8.4.4 : les E2E ne démarraient plus (nouveau verrou entre serveurs vite) et un test Vitest dépassait le temps. On a donc pris la dernière 8.3. Reste : zod 3 dans `@imgly/background-removal` (2 alertes hautes). Seule correction proposée : `--force`, qui revient à `@imgly/background-removal` 1.1.5. Non fait. Risque faible : zod y valide la configuration écrite par l'app, pas des données venues d'ailleurs.
+- **npm audit** : vite 8.3.5 → 8.3.8 (faille critique du serveur de dev) et react-router 8.5.0 → 8.5.5 (2 failles hautes). `npm audit fix` montait vite en 8.4.4 : les E2E ne démarraient plus (nouveau verrou entre serveurs vite) et un test Vitest dépassait le temps. On a donc pris la dernière 8.3. Reste : zod 3 dans `@imgly/background-removal` (2 alertes hautes). Seule correction proposée : `--force`, qui revient à `@imgly/background-removal` 1.1.5. Non fait, décision d'Ayman le 18/12 : attendre une mise à jour de `@imgly`. Risque faible : zod y valide la configuration écrite par l'app, pas des données venues d'ailleurs.
 - **Relecture en ligne** (Playwright, téléphone 390 px et ordinateur 1366 px, 24 adresses) : sans compte, le site ne montre que l'écran de création de compte et la page de partage. Aucune erreur JS, aucun débordement, aucun lien interne cassé. Les pages de l'app ont été relues sur le build local avec des données de test : rien de cassé. Seul point : `/partage/<id qui n'est pas un uuid>` fait un appel `get_shared_look` qui répond 400 (une erreur dans la console). La page affiche bien « Ce lien n'existe plus ». Non corrigé : sans effet pour l'utilisateur. Les liens vers les sites de marques (H&M, Uniqlo…) répondent 403 ou 429 aux robots ; ils s'ouvrent dans un navigateur.
 
 ## Où on en est
@@ -63,7 +63,7 @@ En production depuis le 17/12/2026. Toute l'interface suit la DA Ay et la maquet
 - **Aucun changement** de format stocké, de clé, de synchro ni de backend.
 - **Vérifié** : contraste AA calculé sur tous les couples texte/fond des jetons (le plus bas : 4,55:1) ; captures de 390 à 1440 px en clair et en sombre, sans débordement.
 
-À faire valider par Ayman : voir la liste « Écarts avec la maquette » dans `docs/design/README.md`.
+Écarts avec la maquette (`docs/design/README.md`) validés par Ayman le 18/12/2026.
 
 ## Lot 6 : ce qui est fait
 
