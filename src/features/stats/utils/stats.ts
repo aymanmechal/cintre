@@ -51,7 +51,11 @@ export function buildWardrobeStats(
     averageCostPerWear: computeCostPerWear(totalSpent, totalWears),
     neverWornCount: stats.length - worn.length,
     mostWorn: worn.toSorted(byMostWorn).slice(0, RANKING_SIZE),
-    bestValue: worn.toSorted(byCheapestPerWear).slice(0, RANKING_SIZE),
+    // Une pièce à 0 € (offerte, prix non noté) serait toujours en tête : on l'écarte.
+    bestValue: worn
+      .filter((stat) => stat.item.piece.price > 0)
+      .toSorted(byCheapestPerWear)
+      .slice(0, RANKING_SIZE),
     toAmortize: stats
       .filter((stat) => stat.item.piece.price > 0)
       .toSorted(byLeastAmortized)

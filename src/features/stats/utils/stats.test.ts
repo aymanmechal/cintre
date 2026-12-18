@@ -31,6 +31,13 @@ describe('buildWardrobeStats', () => {
     expect(stats.bestValue.map((stat) => stat.item.piece.id)).toEqual([1, 2]);
   });
 
+  it('écarte les pièces à 0 € des plus rentables', () => {
+    const gift = makeWardrobeItem({ id: 5, price: 0 });
+    const withGift = buildWardrobeStats([JEANS, SHIRT, gift], new Map([...COUNTS, [5, 10]]));
+    expect(withGift.bestValue.map((stat) => stat.item.piece.id)).toEqual([1, 2]);
+    expect(withGift.mostWorn.map((stat) => stat.item.piece.id)).toEqual([1, 5, 2]);
+  });
+
   it('met en tête les pièces pas encore rentabilisées', () => {
     expect(stats.toAmortize.map((stat) => stat.item.piece.id)).toEqual([3, 2, 1]);
   });

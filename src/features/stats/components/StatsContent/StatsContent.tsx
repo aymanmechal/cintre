@@ -25,7 +25,7 @@ export function StatsContent({ stats }: StatsContentProps) {
         />
         <PieceRanking
           title="Les plus rentables"
-          emptyMessage="Pas encore de pièce portée."
+          emptyMessage="Pas encore de pièce portée avec un prix."
           pieceStats={stats.bestValue}
         />
         <PieceRanking
