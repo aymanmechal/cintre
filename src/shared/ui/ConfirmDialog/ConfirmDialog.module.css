@@ -9,6 +9,13 @@
   box-shadow: var(--shadow-3);
 }
 
+/* Sur iPhone, la page derrière la fenêtre ne défile plus. */
+@media (pointer: coarse) {
+  :global(html):has(.dialog[open]) {
+    overflow: hidden;
+  }
+}
+
 .dialog::backdrop {
   background: rgb(var(--shadow-rgb) / 0.35);
 }

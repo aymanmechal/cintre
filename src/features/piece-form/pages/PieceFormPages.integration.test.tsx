@@ -36,6 +36,7 @@ describe('Ajouter une pièce : formulaire', () => {
     const { user } = renderApp('/ajouter');
     await user.click(screen.getByRole('button', { name: 'Ajouter la pièce' }));
     expect(screen.getByText(/Le nom doit faire au moins 2/)).toBeInTheDocument();
+    await waitFor(() => expect(nameField()).toHaveFocus());
     expect(readStoredWardrobe()).toEqual([]);
   });
 
