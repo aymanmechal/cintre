@@ -1,12 +1,18 @@
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--s-3);
+  gap: var(--s-1);
+}
+
+.pagination > button {
+  padding-inline: 10px;
 }
 
 .position {
   color: var(--muted);
+  white-space: nowrap;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
